@@ -221,7 +221,7 @@ def mobile_nav(current):
 
 def header_html(current):
     return """
-<header class="site-header" data-header>
+<header class="site-header" data-header data-ftab-header>
   <div class="shell header__inner">
     <a class="brand" href="index.html" aria-label="%(site)s — accueil">
       <img class="brand__mark" src="assets/img/logo.png" alt="" width="46" height="46">
@@ -230,12 +230,12 @@ def header_html(current):
         <span class="brand__tag">Reconnue d'utilité publique · Sénégal</span>
       </span>
     </a>
-    <nav class="nav" aria-label="Navigation principale" role="menubar">%(nav)s</nav>
+    <nav class="nav" aria-label="Navigation principale" role="menubar"><button class="nav-close" type="button" data-nav-close aria-label="Fermer le menu">%(close)s</button>%(nav)s</nav>
     <div class="header__actions">
       <a class="header__search" href="contact.html#formulaire" aria-label="Rechercher / contacter">%(sicon)s<span>Rechercher</span></a>
       <a class="lang-switch" href="https://fondationthiernobarro.org/" hreflang="fr" lang="fr">FR</a>
       <a class="btn btn--ochre btn--sm" href="agir.html">Soutenir la Fondation %(arrow)s</a>
-      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Ouvrir le menu">
+      <button class="menu-toggle" id="menu-burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Ouvrir le menu">
         %(menu)s%(close)s
       </button>
     </div>
@@ -400,6 +400,7 @@ def page(filename, title, description, body, current=None, extra_head=""):
   <link rel="stylesheet" href="assets/css/styles.css?v=1.0">
   <link rel="stylesheet" href="assets/css/system.css?v=1.2">
   <link rel="stylesheet" href="assets/css/header-menu.css?v=1.0">
+  <script src="assets/js/header.js?v=1.0" defer></script>
   <link rel="stylesheet" href="assets/css/assistant.css?v=1.0">
 %(extra)s
 </head>
