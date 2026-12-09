@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    14. SYSTÈME FTAB 2026 — en-tête, mega-menu, sections (inspiré du GoHUB)
    ========================================================================== */
 
@@ -81,7 +81,7 @@ body:not(.has-hero) main { padding-top: var(--header-h); }
   box-shadow: 0 34px 70px -28px rgba(15, 23, 42, .45);
   padding: clamp(26px, 3.4vw, 44px) clamp(24px, 6vw, 110px) clamp(30px, 4vw, 52px);
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr 330px;
+  grid-template-columns: minmax(200px, 1fr) minmax(200px, 1fr) minmax(200px, 1fr) 330px;
   gap: clamp(24px, 3.6vw, 56px);
   background: var(--paper);
   opacity: 0;
@@ -577,3 +577,148 @@ body:not(.has-hero) .site-header .header__search { color: var(--muted); border-c
 .contact-card .callout { margin-top: 24px; background: rgba(193, 134, 82, .12); color: rgba(246, 249, 252, .82); border-left-color: var(--ochre); }
 .contact-card .callout strong { color: var(--ochre-soft); }
 @media (max-width: 700px) { .form-row { grid-template-columns: 1fr; } }
+
+/* --- Mega-menu : vraies colonnes par groupe ------------------------------ */
+.nav__panel .nav__links { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  align-items: start; gap: 28px clamp(36px, 5vw, 90px); flex: 1 1 auto; min-width: 0; }
+.nav__panel .nav__links--one { grid-template-columns: minmax(220px, 340px); }
+.nav__col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.nav__col .nav__group { margin-bottom: 2px; }
+.nav__panel .nav__all { grid-column: 1 / -1; margin-top: 4px; }
+.nav__panel { padding-top: clamp(26px, 3.4vw, 44px); }
+.nav__promo img { height: 175px; }
+
+/* --- Mega-menu : colonnes explicites et carte promo contenue ------------- */
+@media (min-width: 981px) {
+  .nav__panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 280px) 320px; align-items: start; }
+  .nav__panel .nav__links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px clamp(28px, 3.4vw, 56px); }
+  .nav__panel .nav__links--one { grid-template-columns: minmax(0, 1fr); }
+  .nav__promo { width: 320px; min-height: 0; height: auto; align-self: start; }
+  .nav__promo img, .nav__promo > img { position: relative; inset: auto; width: 100%; height: 168px; object-fit: cover; }
+  .nav__promo-body { position: relative; padding: 16px 18px 20px; }
+}
+
+/* --- Mega-menu : version finale (grille, cartes promo, colonnes) --------- */
+.nav__panel { align-items: start; }
+.nav__panel > .nav__links { min-width: 0; }
+.nav__link { position: relative; }
+@media (min-width: 981px) {
+  .nav__panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(170px, .7fr) 320px; }
+  .nav__panel .nav__links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .nav__panel .nav__links--one { grid-template-columns: minmax(0, 1fr); }
+  .nav__col > a { display: flex; flex-direction: column; gap: 4px; padding: 6px 0; border-radius: 0; }
+  .nav__col > a:hover { background: transparent; }
+  .nav__col > a strong { font-family: var(--font-display); font-size: 1.04rem; font-weight: 500; line-height: 1.3; color: var(--ink); transition: color .2s; }
+  .nav__col > a span { font-size: .8rem; line-height: 1.4; color: var(--muted); }
+  .nav__col > a:hover strong { color: var(--ochre-deep); }
+  .nav__panel .nav__all { grid-column: 1 / -1; display: inline-flex; align-self: start; margin-top: 2px; padding: 8px 0 2px; }
+  .nav__promo { width: 320px; max-width: 320px; height: 250px; min-height: 250px; flex: none; align-self: start; }
+}
+
+/* --- Mega-menu : base neutralisée au profit de la mise en page système --- */
+@media (min-width: 981px) {
+  .nav .nav__panel { display: grid; width: auto; padding: clamp(26px, 3.4vw, 44px) clamp(24px, 6vw, 110px) clamp(30px, 4vw, 52px);
+    gap: clamp(24px, 3.6vw, 56px); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(170px, .7fr) 320px; }
+  .nav .nav__panel--sm { grid-template-columns: minmax(0, 1fr) 320px; }
+  .nav .nav__links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px clamp(28px, 3.4vw, 56px);
+    align-content: start; min-width: 0; padding-bottom: 0; }
+  .nav .nav__links--one { grid-template-columns: minmax(0, 1fr); }
+  .nav .nav__col .nav__group { margin: 0 0 8px; padding: 0; }
+  .nav .nav__col > a { margin: 0; }
+  .nav .nav__all { grid-column: 1 / -1; margin-top: 8px; padding: 12px 0 0; border-top: 1px solid var(--line); }
+  .nav .nav__promo { width: 320px; min-height: 260px; height: 260px; flex: none; align-self: start; }
+  .nav .nav__promo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .nav .nav__promo-body { position: relative; padding: 18px 20px 22px; }
+  .nav .nav__promo-body strong { font-size: 1.12rem; line-height: 1.28; }
+}
+
+/* --- Mega-menu : une seule catégorie = une seule colonne ----------------- */
+@media (min-width: 981px) {
+  .nav .nav__links.nav__links--single { grid-template-columns: minmax(0, 1fr); }
+  .nav .nav__links--single .nav__col { display: block; }
+  .nav .nav__links--single .nav__col > a { display: block; }
+  .nav .nav__links--one { grid-template-columns: minmax(0, 1fr); }
+}
+.nav__links--single { grid-template-columns: 1fr; }
+
+/* --- Mega-menu : correction finale des colonnes --------------------------- */
+.nav .nav__links.nav__links--single,
+.nav .nav__links.nav__links--single .nav__col { display: block; }
+.nav .nav__links.nav__links--single { grid-template-columns: minmax(0, 1fr); }
+.nav .nav__links--single .nav__col { display: flex; flex-direction: column; gap: 10px; }
+.nav .nav__links--single .nav__col > a { display: block; }
+.nav .nav__links--single .nav__col > a strong { white-space: normal; word-break: normal; overflow-wrap: normal; }
+.nav .nav__links .nav__col > a strong { white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; }
+.nav .nav__links .nav__col > a span { white-space: normal; }
+.nav .nav__col > a { min-width: 0; max-width: 34ch; }
+@media (max-width: 1180px) and (min-width: 981px) { .nav .nav__col > a { max-width: none; } }
+
+/* --- Mega-menu : nettoyage final des règles parasites ---------------------- */
+.nav .nav__links .nav__col > a { max-width: none; min-width: 0; }
+.nav .nav__links .nav__col > a strong { font-family: var(--font-display); font-size: 1.05rem; font-weight: 500; line-height: 1.3; color: var(--ink); }
+.nav .nav__links .nav__col > a span { font-size: .8rem; line-height: 1.45; color: var(--muted); }
+.nav .nav__links .nav__col > a:hover strong { color: var(--ochre-deep); }
+.nav .nav__promo::before { content: none; }
+
+/* --- Mega-menu : neutralisation de la grille héritée --------------------- */
+.nav .nav__panel { display: grid; }
+.nav .nav__panel--sm { display: grid; }
+@media (min-width: 981px) {
+  .nav .nav__panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(170px, .7fr) 320px; }
+  .nav .nav__panel--sm { grid-template-columns: minmax(0, 1fr) 320px; }
+}
+
+/* --- Conteneur : marge intérieure portée par la section, pas le .shell --- */
+:root { --container-w: 1240px; }
+.section > .shell,
+.image-band > .shell,
+.page-hero > .shell,
+.site-footer > .shell { max-width: var(--container-w); }
+.hero--full { width: 100%; }
+.page-hero { width: 100%; }
+.image-band { width: 100%; }
+.site-footer { width: 100%; }
+
+/* --- Mega-menu : le panneau sort du flux de l'élément de menu ------------ */
+.nav__panel-box { position: fixed; inset: var(--header-h) 0 auto 0; z-index: 60; display: none; }
+.nav__item.is-open > .nav__panel-box,
+.nav__item:focus-within > .nav__panel-box,
+.nav__item:hover > .nav__panel-box { display: block; }
+.nav__panel-box > .nav__panel { position: relative; top: 0; left: 0; right: auto; width: 100%; }
+
+/* --- Mega-menu : seuls les liens directs d'une colonne sont empilés ------ */
+.nav .nav__panel .nav__col .nav__col { display: block; }
+.nav .nav__links .nav__col .nav__col { flex: none; }
+.nav .nav__panel .nav__links .nav__col { align-items: stretch; }
+.nav .nav__panel .nav__links .nav__col > a,
+.nav .nav__panel .nav__links .nav__col > a > strong,
+.nav .nav__panel .nav__links .nav__col > a > span { min-width: 0; }
+.nav .nav__panel .nav__links .nav__col > a > * { display: block; }
+@media (min-width: 981px) {
+  .nav .nav__panel .nav__links { grid-auto-flow: row; align-items: start; }
+  .nav .nav__panel .nav__links .nav__col { display: flex; flex-direction: column; gap: 14px; }
+}
+
+/* --- Mega-menu : dimensionnement explicite de la grille ------------------ */
+@media (min-width: 981px) {
+  .nav .nav__panel .nav__links { grid-template-columns: repeat(auto-fit, 100px); justify-content: start; }
+}
+
+/* --- Mega-menu : grille fluide ------------------------------------------- */
+@media (min-width: 981px) {
+  .nav .nav__panel .nav__links { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 26px 32px; }
+  .nav .nav__panel .nav__links > .nav__col { flex: 1 1 170px; min-width: 170px; max-width: 280px; }
+  .nav .nav__panel .nav__links > .nav__all { flex: 1 1 100%; }
+}
+
+/* --- Mega-menu : disposition finale des grandes entrées ------------------ */
+@media (min-width: 981px) {
+  .nav .nav__panel:not(.nav__panel--single) { display: block; }
+  .nav .nav__panel:not(.nav__panel--single) > .nav__links {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 26px clamp(32px, 4vw, 72px); padding-right: 340px; align-items: start;
+  }
+  .nav .nav__panel:not(.nav__panel--single) .nav__promo {
+    position: absolute; top: clamp(26px, 3.4vw, 44px); right: clamp(24px, 6vw, 110px); width: 300px;
+  }
+}

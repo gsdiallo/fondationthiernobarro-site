@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """Génère les pages HTML du site Fondation Thierno Ahmad Barro.
 
 Un seul endroit pour l'en-tête (mega-menu), le pied de page et les symboles SVG,
@@ -48,7 +48,7 @@ SYMBOLS = """
 """
 
 ICONS = """
-<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">%s</svg>
+<svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">%s</svg>
 """ % SYMBOLS
 
 
@@ -165,17 +165,18 @@ def nav_html(current):
         is_current = current == entry["href"]
         groups = ""
         for gname, links in entry["groups"]:
-            groups += '<span class="nav__group">%s</span>' % gname
+            groups += '<div class="nav__col"><span class="nav__group">%s</span>' % gname
             for label, href, desc in links:
                 groups += (
                     '<a href="%s" role="menuitem"><strong>%s</strong><span>%s</span></a>'
                     % (href, label, desc)
                 )
+            groups += '</div>'
         groups += '<a class="nav__all" href="%s" role="menuitem"><strong>%s</strong>%s</a>' % (
             entry["all"][1], entry["all"][0], icon("arrow"))
         img, em, strong, sub = entry["promo"]
         panel_cls = "nav__panel nav__panel--sm" if entry["cols"] == 1 else "nav__panel"
-        links_cls = "nav__links nav__links--one" if entry["cols"] == 1 else "nav__links"
+        links_cls = "nav__links nav__links--single" if len(entry["groups"]) == 1 else "nav__links"
         promo = (
             '<a class="nav__promo" href="%s" tabindex="0">'
             '<img src="assets/img/%s" alt="" loading="lazy">'
@@ -359,7 +360,7 @@ def page(filename, title, description, body, current=None, extra_head=""):
 <script>document.documentElement.className = document.documentElement.className.replace("no-js","js");</script>
 <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/styles.css?v=1.0">
-  <link rel="stylesheet" href="assets/css/system.css?v=1.0">
+  <link rel="stylesheet" href="assets/css/system.css?v=1.2">
 %(extra)s
 </head>
 <body class="%(bodycls)s">
