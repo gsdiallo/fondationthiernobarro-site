@@ -434,3 +434,88 @@ body.has-hero .site-header .lang-switch { color: var(--muted); }
     border-color: rgba(15, 23, 42, .28) !important;
   }
 }
+
+
+/* ==========================================================================
+   Mega-menu : géométrie finale (surcharge toutes les règles précédentes)
+   ========================================================================== */
+.nav .nav__panel,
+.nav .nav__panel--sm,
+.nav .nav__panel:not(.nav__panel--single) {
+  width: fit-content !important;
+  min-width: 0 !important;
+  max-width: calc(100vw - 40px) !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  gap: 16px !important;
+  padding: 20px !important;
+}
+.nav .nav__panel > .nav__links,
+.nav .nav__panel--sm > .nav__links {
+  flex: 0 0 322px !important;
+  width: 322px !important;
+  max-width: 322px !important;
+  display: block !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  grid-template-columns: none !important;
+}
+.nav .nav__panel > .nav__links > .nav__col { display: block !important; }
+.nav .nav__panel > .nav__links > .nav__col > .nav__group,
+.nav .nav__panel > .nav__links > .nav__group {
+  display: block;
+  margin: 12px 12px 4px;
+  padding: 0;
+  font-size: .6rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.nav .nav__panel > .nav__links > .nav__col > .nav__group:first-child,
+.nav .nav__panel > .nav__links > .nav__group:first-child { margin-top: 0; }
+.nav .nav__panel > .nav__links > .nav__col > a,
+.nav .nav__panel > .nav__links > a {
+  display: block !important;
+  width: 322px !important;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 8px 12px !important;
+  border-radius: 8px;
+}
+.nav .nav__panel > .nav__links > .nav__col > a > strong,
+.nav .nav__panel > .nav__links > a > strong {
+  display: block; width: auto;
+  font-family: var(--font-sans);
+  font-size: .82rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.35;
+  color: var(--ink);
+  margin: 0 0 2px;
+}
+.nav .nav__panel > .nav__links > .nav__col > a > span,
+.nav .nav__panel > .nav__links > a > span {
+  display: block; width: auto;
+  font-size: .7rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.nav .nav__panel > .nav__links > .nav__all {
+  display: inline-flex !important;
+  width: auto !important;
+  margin: 10px 0 0 !important;
+  padding: 12px 12px 0 !important;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}
+.nav .nav__panel > .nav__column {
+  flex: 0 0 218px !important;
+  width: 218px !important;
+  display: flex !important;
+}
+.nav .nav__panel > .nav__column .nav__promo {
+  width: 218px !important;
+  max-width: 218px !important;
+  min-height: 250px;
+  align-self: stretch;
+}

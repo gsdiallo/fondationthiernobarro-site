@@ -943,3 +943,47 @@ body.gh-open { overflow: hidden; }
 
 /* Panneau mega-menu centré sous son lien mais jamais à gauche de la zone de menu */
 .nav .nav__panel { max-width: calc(100vw - 40px); }
+
+/* Panneau mega-menu : largeur proportionnelle aux liens (colonne 1) + carte 218px */
+.nav .nav__panel,
+.nav .nav__panel--sm {
+  width: fit-content;
+  min-width: 0;
+  max-width: calc(100vw - 40px);
+}
+.nav .nav__panel .nav__links {
+  flex: 0 1 auto;
+  width: max-content;
+  min-width: 240px;
+  max-width: 420px;
+}
+
+
+/* Largeur définitive du mega-menu : liens (1re colonne) + carte 218px */
+.nav .nav__panel,
+.nav .nav__panel--sm,
+.nav .nav__panel:not(.nav__panel--single) {
+  width: fit-content !important;
+  min-width: 0 !important;
+  max-width: calc(100vw - 40px) !important;
+}
+.nav .nav__panel > .nav__links {
+  flex: 0 0 330px !important;
+  width: 330px !important;
+  max-width: 330px !important;
+  padding-right: 14px;
+}
+.nav .nav__panel--sm { width: 600px !important; }
+
+
+/* Liens du mega-menu : pleine largeur de leur colonne (fin des retours à la ligne) */
+.nav .nav__panel .nav__links { display: block; width: 330px; }
+.nav .nav__panel .nav__links > .nav__col { display: block; }
+.nav .nav__panel .nav__links > .nav__col > a,
+.nav .nav__panel .nav__links > a {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+.nav .nav__panel .nav__links > .nav__col > a > strong,
+.nav .nav__panel .nav__links > .nav__col > a > span { display: block; width: auto; }
