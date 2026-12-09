@@ -184,19 +184,18 @@ def nav_html(current):
             '</a>'
         ) % (entry["href"], img, em, strong, sub)
         items.append(
-            '<div class="nav__item has-panel" role="none" tabindex="0">'
+            '<div class="nav__item has-panel" data-has-panel role="none" tabindex="0">'
             '<a class="nav__link" href="%s" role="menuitem" aria-haspopup="true" aria-expanded="false"%s>%s%s</a>'
             '<div class="%s" role="menu" aria-label="%s">'
-            '<div class="%s">%s</div>%s</div></div>' % (
+            '<div class="nav__links">%s</div>%s</div></div>' % (
             entry["href"],
             ' aria-current="page"' if is_current else "",
             entry["label"],
             icon("chevron-down", "chev"),
             panel_cls,
             entry["label"],
-            links_cls,
             groups,
-            promo,
+            promo and ('<div class="nav__column">' + promo + '</div>') or '',
         ))
     for label, href in PLAIN:
         cur = ' aria-current="page"' if current == href else ""
@@ -262,6 +261,45 @@ def header_html(current):
         "email": EMAIL,
         "phone": PHONE,
     }
+
+
+def assistant_html():
+    return """
+<div class="gh" data-assistant data-delay="6000">
+  <button class="gh-launcher" type="button" data-gh-launcher aria-expanded="false" aria-controls="gh-assistant" aria-label="Ouvrir l'assistante virtuelle" aria-hidden="true" tabindex="0">
+    <img src="assets/img/assistant/animation.png" alt="" width="264" height="600" loading="lazy">
+    <span class="gh-launcher__label">Une question ? Je vous guide.</span>
+  </button>
+  <section class="gh-panel" id="gh-assistant" data-gh-panel aria-hidden="true" aria-label="Assistante virtuelle de la Fondation" hidden>
+    <div class="gh-panel__figure" aria-hidden="true">
+      <img data-gh-figure src="assets/img/assistant/debout.png" data-stand="assets/img/assistant/debout.png" data-read="assets/img/assistant/lit.png" data-write="assets/img/assistant/ecrit.png" data-walk="assets/img/assistant/marche.png" data-call="assets/img/assistant/repond.png" alt="" width="264" height="600" loading="lazy">
+    </div>
+    <div class="gh-chat">
+      <header class="gh-chat__head">
+        <span class="gh-chat__avatar" aria-hidden="true"><img src="assets/img/assistant/debout.png" alt="" width="26" height="59"></span>
+        <span class="gh-chat__meta">
+          <strong>Aminata — assistante virtuelle</strong>
+          <span>Fondation Thierno Ahmad Barro</span>
+        </span>
+        <button class="gh-chat__close" type="button" aria-label="Fermer l'assistante">%(close)s</button>
+      </header>
+      <div class="gh-chat__body" data-gh-body role="log" aria-live="polite" aria-label="Conversation"></div>
+      <div class="gh-chat__chips" data-gh-chips>
+        <button class="gh-chip" type="button" data-q="Quels programmes proposez-vous ?">Quels programmes proposez-vous ?</button>
+        <button class="gh-chip" type="button" data-q="Comment soutenir la Fondation ?">Comment soutenir la Fondation ?</button>
+        <button class="gh-chip" type="button" data-q="Comment mesurez-vous votre impact ?">Comment mesurez-vous votre impact ?</button>
+        <button class="gh-chip" type="button" data-q="Où se trouve la Fondation ?">Où se trouve la Fondation ?</button>
+      </div>
+      <form class="gh-chat__form" data-gh-form novalidate>
+        <label class="sr-only" for="gh-input">Posez votre question</label>
+        <input class="gh-chat__input" id="gh-input" type="text" data-gh-input placeholder="Posez votre question…" autocomplete="off" maxlength="240">
+        <button class="gh-chat__send" type="submit" aria-label="Envoyer">%(send)s</button>
+      </form>
+      <p class="gh-chat__note">Réponses indicatives. Ne partagez pas de données sensibles. Pour un engagement, <a href="contact.html#formulaire">écrivez à la Fondation</a>.</p>
+    </div>
+  </section>
+</div>
+""" % {"close": icon("close"), "send": icon("arrow")}
 
 
 def footer_html():
@@ -361,6 +399,8 @@ def page(filename, title, description, body, current=None, extra_head=""):
 <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/styles.css?v=1.0">
   <link rel="stylesheet" href="assets/css/system.css?v=1.2">
+  <link rel="stylesheet" href="assets/css/header-menu.css?v=1.0">
+  <link rel="stylesheet" href="assets/css/assistant.css?v=1.0">
 %(extra)s
 </head>
 <body class="%(bodycls)s">
@@ -370,8 +410,10 @@ def page(filename, title, description, body, current=None, extra_head=""):
 <main id="main">
 %(body)s
 </main>
+%(assistant)s
 %(footer)s
 <script src="assets/js/main.js?v=1.0" defer></script>
+<script src="assets/js/assistant.js?v=1.0" defer></script>
 </body>
 </html>
 """ % {
@@ -384,6 +426,7 @@ def page(filename, title, description, body, current=None, extra_head=""):
         "body": body,
         "bodycls": "has-hero" if "hero--full" in body else "",
         "footer": footer_html(),
+        "assistant": assistant_html(),
     }
     (ROOT / filename).write_text(html, encoding="utf-8")
     print("écrit :", filename)
