@@ -291,6 +291,13 @@
   function restorePos() {
     var raw;
     try { raw = window.localStorage.getItem(POS_KEY); } catch (e) { raw = null; }
+    if (raw) {
+      try {
+        var p = JSON.parse(raw);
+        var maxX = window.innerWidth - 60, maxY = window.innerHeight - 60;
+        if (typeof p.x !== "number" || typeof p.y !== "number" || p.x < 0 || p.y < 0 || p.x > maxX || p.y > maxY) raw = null;
+      } catch (e2) { raw = null; }
+    }
     if (!raw) return;
     try {
       var p = JSON.parse(raw);
@@ -370,6 +377,15 @@
     }
   });
 
+  /* si le visuel du lanceur ne se charge pas, on bascule sur l'image de secours */
+  var launcherImg = launcher.querySelector("img");
+  if (launcherImg) {
+    launcherImg.addEventListener("error", function () {
+      var fb = "assets/img/assistant/debout.png";
+      if (launcherImg.getAttribute("src") !== fb) launcherImg.setAttribute("src", fb);
+    });
+  }
+
   anchorLauncher();
   window.addEventListener("resize", anchorLauncher);
   window.addEventListener("orientationchange", anchorLauncher);
@@ -381,8 +397,10 @@
   }
 
   function schedule() {
+    /* L'assistante apparaît toujours après le délai, quel que soit l'état
+       enregistré lors d'une visite précédente. L'état ne sert qu'à rouvrir
+       le panneau de lui-même si le visiteur l'avait laissé ouvert. */
     var state = readState();
-    if (state === "closed") return; // déjà fermé lors d'une visite précédente
     window.clearTimeout(timer);
     timer = window.setTimeout(function () {
       reveal();
