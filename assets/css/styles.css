@@ -399,7 +399,7 @@ h4 { font-size: var(--step-1); line-height: 1.25; letter-spacing: -0.01em; margi
 .breadcrumb [aria-current] { color: var(--ink); }
 
 /* 6. HEADER & NAVIGATION --------------------------------------------------- */
-.site-header {
+/* DESACTIVE (bandeau reconstruit) : .site-header { */
   position: sticky;
   top: 0;
   z-index: 100;
@@ -409,10 +409,10 @@ h4 { font-size: var(--step-1); line-height: 1.25; letter-spacing: -0.01em; margi
   border-bottom: 1px solid transparent;
   transition: border-color 0.3s var(--ease), background 0.3s var(--ease), transform 0.4s var(--ease);
 }
-.site-header.is-scrolled { border-bottom-color: var(--line); background: rgba(246, 249, 252, 0.96); }
-.site-header.is-hidden { transform: translateY(-100%); }
+/* DESACTIVE (bandeau reconstruit) : .site-header.is-scrolled { border-bottom-color: var(--line); background: rgba(246, 249, 252, 0.96);  */
+/* DESACTIVE (bandeau reconstruit) : .site-header.is-hidden { transform: translateY(-100%); } */
 
-.header__inner {
+/* DESACTIVE (bandeau reconstruit) : .header__inner { */
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -420,7 +420,7 @@ h4 { font-size: var(--step-1); line-height: 1.25; letter-spacing: -0.01em; margi
   height: var(--header-h);
 }
 
-.brand { display: inline-flex; align-items: center; gap: 12px; flex: none; }
+/* DESACTIVE (bandeau reconstruit) : .brand { display: inline-flex; align-items: center; gap: 12px; flex: none; } */
 .brand__mark { width: 38px; height: 38px; flex: none; }
 .brand__text { display: flex; flex-direction: column; line-height: 1; }
 .brand__name {
@@ -502,9 +502,9 @@ h4 { font-size: var(--step-1); line-height: 1.25; letter-spacing: -0.01em; margi
   font-weight: 500;
 }
 
-.header__actions { display: flex; align-items: center; gap: 10px; flex: none; }
+/* DESACTIVE (bandeau reconstruit) : .header__actions { display: flex; align-items: center; gap: 10px; flex: none; } */
 
-.menu-toggle {
+/* DESACTIVE (bandeau reconstruit) : .menu-toggle { */
   display: none;
   width: 42px; height: 42px;
   align-items: center;
@@ -514,10 +514,10 @@ h4 { font-size: var(--step-1); line-height: 1.25; letter-spacing: -0.01em; margi
   background: transparent;
   cursor: pointer;
 }
-.menu-toggle svg { width: 18px; height: 18px; }
-.menu-toggle .icon-close { display: none; }
-.menu-toggle[aria-expanded="true"] .icon-menu { display: none; }
-.menu-toggle[aria-expanded="true"] .icon-close { display: block; }
+/* DESACTIVE (bandeau reconstruit) : .menu-toggle svg { width: 18px; height: 18px; } */
+/* DESACTIVE (bandeau reconstruit) : .menu-toggle .icon-close { display: none; } */
+/* DESACTIVE (bandeau reconstruit) : .menu-toggle[aria-expanded="true"] .icon-menu { display: none; } */
+/* DESACTIVE (bandeau reconstruit) : .menu-toggle[aria-expanded="true"] .icon-close { display: block; } */
 
 .mobile-nav {
   position: fixed;
@@ -1385,13 +1385,13 @@ tr:last-child td { border-bottom: 0; }
 
 @media (max-width: 1180px) {
   .nav__link { padding: 9px 8px; font-size: 0.8rem; }
-  .header__actions .btn { display: none; }
+/* DESACTIVE (bandeau reconstruit) : .header__actions .btn { display: none; } */
 }
 
 @media (max-width: 1024px) {
   .nav { display: none; }
-  .menu-toggle { display: inline-flex; }
-  .header__actions .btn { display: inline-flex; }
+/* DESACTIVE (bandeau reconstruit) : .menu-toggle { display: inline-flex; } */
+/* DESACTIVE (bandeau reconstruit) : .header__actions .btn { display: inline-flex; } */
   .hero__grid { grid-template-columns: 1fr; gap: 44px; }
   .hero__copy { max-width: 720px; }
   .hero__frame { aspect-ratio: 16/10; }
@@ -1472,7 +1472,7 @@ tr:last-child td { border-bottom: 0; }
 }
 
 @media print {
-  .site-header, .site-footer, .mobile-nav, .menu-toggle, .cta-band, .btn { display: none !important; }
+/* DESACTIVE (bandeau reconstruit) : .site-header, .site-footer, .mobile-nav, .menu-toggle, .cta-band, .btn { display: none !important; } */
   body { background: #fff; }
   .section { padding-block: 24px; }
 }
@@ -1542,7 +1542,7 @@ tr:last-child td { border-bottom: 0; }
 @media (max-width: 760px) {
   .to-top { right: 14px; bottom: 14px; width: 40px; height: 40px; }
   .page-hero { padding-top: 30px; }
-  .header__actions .btn--sm { display: none; }
+/* DESACTIVE (bandeau reconstruit) : .header__actions .btn--sm { display: none; } */
 }
 .hero__stamp { z-index: 3; }
 .hero__frame { z-index: 1; }
@@ -1844,8 +1844,8 @@ a.method-card:hover .link-arrow { color: var(--ochre-deep); }
 .proverb-band { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: clamp(56px, 7vw, 96px) 0; text-align: center; }
 .proverb-band__text { font-family: var(--font-display); font-size: clamp(1.7rem, 3vw, 2.6rem); line-height: 1.25; letter-spacing: -.02em; color: var(--ink); max-width: 820px; margin: 0 auto 14px; font-style: italic; }
 .proverb-band__source { font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--ochre-deep); }
-.lang-switch { display: inline-flex; align-items: center; justify-content: center; min-width: 38px; height: 34px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; font-size: .64rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); text-decoration: none; }
-.lang-switch:hover { border-color: var(--ochre); color: var(--ochre-deep); }
+/* DESACTIVE (bandeau reconstruit) : .lang-switch { display: inline-flex; align-items: center; justify-content: center; min-width: 38px;  */
+/* DESACTIVE (bandeau reconstruit) : .lang-switch:hover { border-color: var(--ochre); color: var(--ochre-deep); } */
 
 /* Hero « grain et Afrique » — voile bleu nuit sur image floutée */
 .hero--sunset::before {

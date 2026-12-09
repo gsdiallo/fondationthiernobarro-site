@@ -1,72 +1,125 @@
-/* Header & mega-menu FTAB — réplique du comportement GoHUB */
+/* Navigation FTAB — un seul système.
+   - bandeau fixe de 64 px ;
+   - menu posé en pixels sur la zone réservée (.nav-slot) ;
+   - sous-menu en fixed : top 50 px, left calculé et borné à la fenêtre ;
+   - mobile : tiroir latéral, un seul niveau ouvert.                        */
 (function () {
   "use strict";
+
   var header = document.querySelector(".site-header");
-  var nav = document.querySelector(".site-header .nav");
-  if (!nav) return;
+  var nav = document.querySelector(".nav");
+  var slot = document.querySelector(".site-header .nav-slot");
+  if (!header || !nav) return;
 
-  // Neutralise les anciens mécanismes de main.js (spy de sections, état compact).
-  document.querySelectorAll("[data-header-spy]").forEach(function (el) { el.removeAttribute("data-header-spy"); });
-  if (header) {
-    header.removeAttribute("data-compact");
-    header.classList.remove("is-compact", "is-solid");
-  }
-  nav.querySelectorAll(".nav__item").forEach(function (it) {
-    it.removeAttribute("data-open");
-    it.classList.remove("is-open");
+  /* main.js conservait des mécanismes de l'ancien bandeau : on les neutralise */
+  document.querySelectorAll("[data-header-spy]").forEach(function (el) {
+    el.removeAttribute("data-header-spy");
   });
+  header.removeAttribute("data-compact");
+  header.classList.remove("is-compact", "is-solid");
 
+  var root = document.documentElement;
+  var mqMobile = window.matchMedia("(max-width: 860px)");
   var items = Array.prototype.slice.call(nav.querySelectorAll(".nav__item.has-panel"));
 
+  function px(v) { return Math.round(v) + "px"; }
+
+  /* --------------------------------------------------- coordonnées pixels */
+  function positionNav() {
+    if (!slot) return;
+    var r = slot.getBoundingClientRect();
+    root.style.setProperty("--nav-x", px(r.left));
+    root.style.setProperty("--nav-y", px(r.top));
+    var acts = header.querySelector(".header__actions");
+    if (acts) {
+      var ar = acts.getBoundingClientRect();
+      if (ar.width) root.style.setProperty("--actions-w", px(ar.width));
+    }
+  }
+
+  function positionPanel(item) {
+    var panel = item.querySelector(".nav__panel");
+    var link = item.querySelector(".nav__link");
+    if (!panel || !link) return;
+    var l = link.getBoundingClientRect();
+    var w = panel.offsetWidth || 700;
+    var margin = 16;
+    var x = Math.min(l.left, window.innerWidth - w - margin);
+    x = Math.max(margin, x);
+    root.style.setProperty("--panel-x", px(x));
+  }
+
+  /* ------------------------------------------------------ ouverture/fermeture */
   function closeAll(except) {
-    items.forEach(function (it) { if (it !== except) it.classList.remove("is-open"); });
+    items.forEach(function (it) {
+      if (it !== except) {
+        it.classList.remove("is-open");
+        var link = it.querySelector(".nav__link");
+        if (link) link.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  function openItem(item) {
+    closeAll(item);
+    positionPanel(item);
+    item.classList.add("is-open");
+    var link = item.querySelector(".nav__link");
+    if (link) link.setAttribute("aria-expanded", "true");
+  }
+
+  function closeItem(item) {
+    item.classList.remove("is-open");
+    var link = item.querySelector(".nav__link");
+    if (link) link.setAttribute("aria-expanded", "false");
   }
 
   items.forEach(function (item) {
     var link = item.querySelector(".nav__link");
     var panel = item.querySelector(".nav__panel");
     var timer = null;
-    function open() { clearTimeout(timer); closeAll(item); item.classList.add("is-open"); }
-    function close() { clearTimeout(timer); item.classList.remove("is-open"); item.removeAttribute("data-open"); }
-    function closeSoon() { clearTimeout(timer); timer = setTimeout(close, 150); }
 
-    item.addEventListener("mouseenter", open);
-    item.addEventListener("mouseleave", closeSoon);
-    item.addEventListener("focusin", open);
-    item.addEventListener("focusout", function (e) { if (!item.contains(e.relatedTarget)) close(); });
-    item.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") { close(); if (link) link.focus(); }
-    });
+    function open() { clearTimeout(timer); openItem(item); }
+    function close() { clearTimeout(timer); closeItem(item); }
+    function closeSoon() { clearTimeout(timer); timer = setTimeout(close, 140); }
+
+    item.addEventListener("mouseenter", function () { if (!mqMobile.matches) open(); });
+    item.addEventListener("mouseleave", function () { if (!mqMobile.matches) closeSoon(); });
     if (panel) {
-      panel.addEventListener("mouseenter", open);
-      panel.addEventListener("mouseleave", closeSoon);
+      panel.addEventListener("mouseenter", function () { if (!mqMobile.matches) open(); });
+      panel.addEventListener("mouseleave", function () { if (!mqMobile.matches) closeSoon(); });
     }
+    item.addEventListener("focusin", function () { if (!mqMobile.matches) open(); });
+    item.addEventListener("focusout", function (e) {
+      if (!mqMobile.matches && !item.contains(e.relatedTarget)) close();
+    });
+    item.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        close();
+        if (link) link.focus();
+      }
+    });
+
     if (link) {
+      link.setAttribute("aria-haspopup", "true");
+      link.setAttribute("aria-expanded", "false");
       link.addEventListener("click", function (e) {
-        var mobile = window.matchMedia("(max-width: 860px)").matches;
-        if (mobile) {
+        if (mqMobile.matches) {
           e.preventDefault();
-          var on = item.classList.contains("is-open");
+          var wasOpen = item.classList.contains("is-open");
           closeAll(null);
-          if (!on) item.classList.add("is-open");
-        } else if (link.getAttribute("href") === "#" || link.getAttribute("href") === "") {
+          if (!wasOpen) openItem(item);
+        } else if (!link.getAttribute("href") || link.getAttribute("href") === "#") {
           e.preventDefault();
-          item.classList.contains("is-open") ? close() : open();
+          item.classList.contains("is-open") ? close() : openItem(item);
         }
       });
-      link.setAttribute("aria-haspopup", "true");
     }
   });
 
-  document.addEventListener("click", function (e) {
-    if (!nav.contains(e.target) && !(e.target.closest && e.target.closest(".menu-toggle"))) {
-      closeAll(null);
-      var t = document.querySelector(".menu-toggle");
-      if (nav.classList.contains("is-open")) setMenu(false);
-    }
-  });
-
+  /* ------------------------------------------------------------- tiroir mobile */
   var toggle = document.querySelector(".menu-toggle");
+
   function setMenu(open) {
     nav.classList.toggle("is-open", open);
     document.body.classList.toggle("nav-open", open);
@@ -76,6 +129,7 @@
     }
     if (!open) closeAll(null);
   }
+
   if (toggle) {
     toggle.addEventListener("click", function (e) {
       e.preventDefault();
@@ -83,29 +137,58 @@
       setMenu(!nav.classList.contains("is-open"));
     });
   }
-  var navClose = nav.querySelector("[data-nav-close]");
-  if (navClose) navClose.addEventListener("click", function () { setMenu(false); });
-  nav.querySelectorAll(".nav__item > .nav__panel a").forEach(function (a) {
-    a.addEventListener("click", function () {
-      if (window.matchMedia("(max-width: 860px)").matches) setMenu(false);
-    });
-  });
-  window.addEventListener("resize", function () {
-    if (!window.matchMedia("(max-width: 860px)").matches) setMenu(false);
+
+  nav.querySelectorAll(".nav__panel a, .nav__all").forEach(function (a) {
+    a.addEventListener("click", function () { if (mqMobile.matches) setMenu(false); });
   });
 
+  document.addEventListener("click", function (e) {
+    if (mqMobile.matches && nav.classList.contains("is-open") && !nav.contains(e.target) &&
+        !(e.target.closest && e.target.closest(".menu-toggle"))) {
+      setMenu(false);
+    }
+    if (!mqMobile.matches && nav.contains(e.target) === false && !(e.target.closest && e.target.closest(".nav"))) {
+      closeAll(null);
+    }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      if (nav.classList.contains("is-open")) setMenu(false);
+      closeAll(null);
+    }
+  });
+
+  /* --------------------------------------------------------- mise à jour */
+  function refresh() {
+    positionNav();
+    if (!mqMobile.matches) {
+      var opened = nav.querySelector(".nav__item.is-open");
+      if (opened) positionPanel(opened);
+    } else {
+      setMenu(false);
+    }
+  }
+
+  positionNav();
+  requestAnimationFrame(positionNav);
+  setTimeout(refresh, 120);
+  setTimeout(refresh, 600);
+  window.addEventListener("resize", refresh);
+  window.addEventListener("orientationchange", refresh);
+  window.addEventListener("load", positionNav);
+  if (window.ResizeObserver) {
+    new ResizeObserver(positionNav).observe(slot || document.body);
+  }
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(positionNav);
+  }
+
+  /* hauteur réelle du bandeau exposée au reste du site */
   function setHeaderHeight() {
-    if (!header) return;
-    document.documentElement.style.setProperty("--header-h", header.offsetHeight + "px");
+    root.style.setProperty("--header-h", header.offsetHeight + "px");
   }
   setHeaderHeight();
   window.addEventListener("resize", setHeaderHeight);
-  window.addEventListener("load", setHeaderHeight);
-  if (header && window.ResizeObserver) new ResizeObserver(setHeaderHeight).observe(header);
-
-  if (header) {
-    var onScroll = function () { header.classList.toggle("is-scrolled", window.scrollY > 10); };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-  }
+  if (window.ResizeObserver) new ResizeObserver(setHeaderHeight).observe(header);
 })();

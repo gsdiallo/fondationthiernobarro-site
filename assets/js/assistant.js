@@ -31,13 +31,40 @@
     try { window.localStorage.setItem(store, v); } catch (e) {}
   }
 
+
+  /* hauteur réelle de l'en-tête exposée au fil de conversation */
+  function syncHeadHeight() {
+    var head = panel.querySelector(".gh-chat__head");
+    if (!head) return;
+    panel.style.setProperty("--gh-head-h", head.offsetHeight + "px");
+  }
+
+
+  /* Défilement au dernier échange, borné sous l'en-tête du panneau */
+  function scrollToLatest(node) {
+    if (!body || !node) return;
+    var head = panel ? panel.querySelector(".gh-chat__head") : null;
+    var headBottom = head ? head.getBoundingClientRect().bottom : 0;
+    /* on remonte juste assez pour que le haut du dernier bloc passe sous l'en-tête */
+    var top = node.getBoundingClientRect().top;
+    var visibleTop = Math.max(headBottom, body.getBoundingClientRect().top);
+    var delta = top - visibleTop;
+    if (delta > 0) body.scrollTop += delta;
+    /* et on ne laisse jamais un bloc clignoter au-dessus de la zone visible */
+    var first = body.firstElementChild;
+    if (first) {
+      var over = first.getBoundingClientRect().top - visibleTop;
+      if (over < 0) body.scrollTop = Math.max(0, body.scrollTop + over);
+    }
+  }
+
   /* ----------------------------------------------------------- messages */
   function addMessage(text, who) {
     var el = document.createElement("div");
     el.className = "gh-msg gh-msg--" + (who || "bot");
     el.innerHTML = text;
     body.appendChild(el);
-    body.scrollTop = body.scrollHeight;
+    scrollToLatest(el);
     return el;
   }
 
@@ -46,7 +73,7 @@
     el.className = "gh-msg gh-msg--bot gh-msg--typing";
     el.innerHTML = "<span></span><span></span><span></span>";
     body.appendChild(el);
-    body.scrollTop = body.scrollHeight;
+    scrollToLatest(el);
     return el;
   }
 
@@ -174,7 +201,8 @@
     launcher.setAttribute("aria-expanded", "true");
     document.body.classList.add("gh-open");
     greet();
-    window.requestAnimationFrame(function () { panel.classList.add("is-open"); });
+    window.requestAnimationFrame(function () { panel.classList.add("is-open");
+    syncHeadHeight(); });
     window.setTimeout(function () { if (input) input.focus(); }, 260);
     setFigure("stand");
     writeState("open");
@@ -195,6 +223,16 @@
     open();
   });
   panel.querySelector(".gh-chat__close").addEventListener("click", close);
+
+  /* Le fil ne doit jamais défiler sous l'en-tête du panneau */
+  function keepHeadVisible() {
+    var body = panel.querySelector(".gh-chat__body");
+    if (!body) return;
+    var head = panel.querySelector(".gh-chat__head");
+    var offset = head ? head.offsetHeight : 0;
+    if (body.scrollTop > 0 && body.scrollTop < offset) body.scrollTop = offset;
+  }
+
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && panel.classList.contains("is-open")) close();
   });
@@ -225,11 +263,24 @@
 
   function clamp(v, min, max) { return Math.min(Math.max(v, min), max); }
 
-  function placeLauncher(x, y) {
-    launcher.style.left = clamp(x, 6, window.innerWidth - launcher.offsetWidth - 6) + "px";
-    launcher.style.top = clamp(y, 6, window.innerHeight - launcher.offsetHeight - 6) + "px";
+  var PANEL_W = 884, PANEL_H = 664, HEADER_H = 64;
+
+  function freeAbove(h) { return h >= PANEL_H + 120; }
+
+  /* place le personnage en pixels depuis le haut de la fenêtre :
+     - posture « debout » (ou « assise » si la place manque),
+     - aligné à gauche, dans la zone du hero. */
+  function anchorLauncher() {
+    var vh = window.innerHeight;
+    var launcherH = launcher.offsetHeight || 202;
+    var standing = freeAbove(vh);
+    launcher.style.left = "20px";
     launcher.style.right = "auto";
+    launcher.style.top = (standing ? Math.max(HEADER_H + 40, Math.min(vh - 262, HEADER_H + 300)) : Math.max(HEADER_H + 12, vh - 170)) + "px";
     launcher.style.bottom = "auto";
+    if (seated !== !standing) applyPose(standing);
+    panel.style.left = "20px";
+    panel.style.top = (standing ? HEADER_H + 46 : 12) + "px";
   }
 
   function savePos() {
@@ -249,6 +300,22 @@
       if (window.innerWidth < 861) x = Math.min(p.x, window.innerWidth - launcher.offsetWidth - 6);
       placeLauncher(x, y);
     } catch (e) {}
+  }
+
+  /* Deux postures : debout (offre la main) et assise (quand la hauteur
+     de la fenêtre ne permet pas d'ouvrir le panneau au-dessus). */
+  var POSTURES = {
+    standing: "assets/img/assistant/debout.png",
+    seated: "assets/img/assistant/assise.png"
+  };
+  var seated = false;
+  function applyPose(standing) {
+    seated = !standing;
+    var img = launcher.querySelector("img");
+    if (img) {
+      img.src = standing ? POSTURES.standing : POSTURES.seated;
+      img.alt = standing ? "Aminata, assistante virtuelle de la Fondation, debout" : "Aminata, assistante virtuelle de la Fondation, assise";
+    }
   }
 
   launcher.style.touchAction = "none";
@@ -296,13 +363,16 @@
   launcher.addEventListener("pointercancel", endDrag);
 
   window.addEventListener("resize", function () {
+    syncHeadHeight();
     if (launcher.style.left) {
       var r = launcher.getBoundingClientRect();
       placeLauncher(r.left, r.top);
     }
   });
 
-  restorePos();
+  anchorLauncher();
+  window.addEventListener("resize", anchorLauncher);
+  window.addEventListener("orientationchange", anchorLauncher);
 
   /* ------------------------------------------------------- apparition 6 s */
   function reveal() {

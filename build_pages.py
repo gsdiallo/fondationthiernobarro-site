@@ -232,47 +232,32 @@ def mobile_nav(current):
 
 
 def header_html(current):
-    return """
+    return f"""
 <header class="site-header" data-header data-ftab-header>
   <div class="shell header__inner">
-    <a class="brand" href="index.html" aria-label="%(site)s — accueil">
-      <img class="brand__mark" src="assets/img/logo.png" alt="" width="46" height="46">
+    <a class="brand" href="index.html" aria-label="{SITE_NAME} — accueil">
+      <img class="brand__mark" src="assets/img/logo.png" alt="" width="38" height="38">
       <span class="brand__text">
         <span class="brand__name">Fondation Thierno Ahmad Barro</span>
         <span class="brand__tag">Reconnue d'utilité publique · Sénégal</span>
       </span>
     </a>
-    <nav class="nav" aria-label="Navigation principale" role="menubar"><button class="nav-close" type="button" data-nav-close aria-label="Fermer le menu">%(close)s</button>%(nav)s</nav>
+    <div class="nav-slot" aria-hidden="true"></div>
     <div class="header__actions">
-      <a class="header__search" href="contact.html#formulaire" aria-label="Rechercher / contacter">%(sicon)s<span>Rechercher</span></a>
+      <a class="header__search" href="contact.html#formulaire" aria-label="Rechercher / contacter">{icon("search")}<span>Rechercher</span></a>
       <a class="lang-switch" href="https://fondationthiernobarro.org/" hreflang="fr" lang="fr">FR</a>
-      <a class="btn btn--ochre btn--sm" href="agir.html">Soutenir %(arrow)s</a>
-      <button class="menu-toggle" id="menu-burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Ouvrir le menu">
-        %(menu)s%(close)s
+      <a class="btn btn--ochre btn--sm" href="agir.html">Soutenir {icon("arrow")}</a>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Ouvrir le menu">
+        {icon("menu", "icon icon-menu")}{icon("close", "icon icon-close")}
       </button>
     </div>
   </div>
 </header>
-<div class="mobile-nav" id="mobile-nav" data-mobile-nav>
-  <nav aria-label="Navigation mobile">%(mobile)s</nav>
-  <a class="btn btn--ochre" href="agir.html">Soutenir la Fondation %(arrow)s</a>
-  <div class="mobile-nav__meta">
-    <a href="mailto:%(email)s">%(email)s</a>
-    <a href="tel:+221338254813">%(phone)s</a>
-    <span>Mbour, Sénégal</span>
-  </div>
-</div>
-""" % {
-        "site": SITE_NAME,
-        "nav": nav_html(current),
-        "arrow": icon("arrow"),
-        "sicon": icon("search"),
-        "menu": icon("menu", "icon icon-menu"),
-        "close": icon("close", "icon icon-close"),
-        "mobile": mobile_nav(current),
-        "email": EMAIL,
-        "phone": PHONE,
-    }
+<nav class="nav site-nav" id="site-nav" aria-label="Navigation principale">
+  {nav_html(current)}
+</nav>
+
+"""
 
 
 def assistant_html():

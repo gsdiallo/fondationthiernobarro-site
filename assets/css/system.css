@@ -9,7 +9,7 @@
 }
 
 /* --- En-tête fixe transparent puis plein ---------------------------------- */
-.site-header {
+/* DESACTIVE (bandeau reconstruit) : .site-header { */
   position: fixed;
   inset: 0 0 auto;
   z-index: 100;
@@ -35,40 +35,40 @@ body:not(.has-hero) main { padding-top: var(--header-h); }
 @media (min-width: 981px) {
   .site-header:not(.is-scrolled) .brand,
   .site-header:not(.is-scrolled) .nav__link,
-  .site-header:not(.is-scrolled) .lang-switch { color: var(--sand); }
-  .site-header:not(.is-scrolled) .brand__mark { box-shadow: 0 0 0 2px rgba(255, 255, 255, .35); }
-  .site-header:not(.is-scrolled) .nav__link:hover { background: rgba(255, 255, 255, .1); color: var(--paper); }
-  .site-header:not(.is-scrolled) .nav__link[aria-current="page"] { color: var(--sand); background: rgba(255, 255, 255, .1); }
-  .site-header:not(.is-scrolled) .menu-toggle { color: var(--sand); border-color: rgba(255, 255, 255, .34); }
+/* DESACTIVE (bandeau reconstruit) : .site-header:not(.is-scrolled) .lang-switch { color: var(--sand); } */
+/* DESACTIVE (bandeau reconstruit) : .site-header:not(.is-scrolled) .brand__mark { box-shadow: 0 0 0 2px rgba(255, 255, 255, .35); } */
+/* LIGNE DESACTIVEE — .site-header:not(.is-scrolled) .nav__link:hover { background: rgba(255, 255, 255, .1); color: var(--paper); } */
+/* LIGNE DESACTIVEE — .site-header:not(.is-scrolled) .nav__link[aria-current="page"] { color: var(--sand); background: rgba(255, 255 */
+/* DESACTIVE (bandeau reconstruit) : .site-header:not(.is-scrolled) .menu-toggle { color: var(--sand); border-color: rgba(255, 255, 255,  */
   body.nav-home .site-header .brand,
   body.nav-home .site-header .nav__link,
   body.nav-home .site-header .lang-switch,
   body.has-hero .site-header .brand,
   body.has-hero .site-header .nav__link,
-  body.has-hero .site-header .lang-switch { color: var(--sand); }
-  body.has-hero .site-header .brand__mark { box-shadow: 0 0 0 2px rgba(255, 255, 255, .35); }
-  body.has-hero .site-header .nav__link:hover { color: var(--paper); background: rgba(255, 255, 255, .1); }
+/* DESACTIVE (bandeau reconstruit) : body.has-hero .site-header .lang-switch { color: var(--sand); } */
+/* DESACTIVE (bandeau reconstruit) : body.has-hero .site-header .brand__mark { box-shadow: 0 0 0 2px rgba(255, 255, 255, .35); } */
+/* LIGNE DESACTIVEE — body.has-hero .site-header .nav__link:hover { color: var(--paper); background: rgba(255, 255, 255, .1); } */
 }
-.header__inner { display: flex; align-items: center; gap: 24px; height: var(--header-h); }
-.brand { display: inline-flex; align-items: center; gap: 12px; flex: none; }
+/* DESACTIVE (bandeau reconstruit) : .header__inner { display: flex; align-items: center; gap: 24px; height: var(--header-h); } */
+/* DESACTIVE (bandeau reconstruit) : .brand { display: inline-flex; align-items: center; gap: 12px; flex: none; } */
 .brand__mark { width: 44px; height: 44px; object-fit: contain; border-radius: 50%; background: var(--paper); }
 .brand__text { display: flex; flex-direction: column; line-height: 1; }
 .brand__name { font-family: var(--font-sans); font-size: .9rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--ink); }
 .brand__tag { font-size: .55rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: 6px; font-weight: 500; }
-.nav { display: flex; align-items: center; gap: 2px; margin-left: auto; }
-.nav__link { position: relative; }
-.nav__link::after {
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav { display: flex; align-items: center; gap: 2px; margin-left: auto; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__link { position: relative; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__link::after { */
   content: ""; position: absolute; left: 11px; right: 11px; bottom: 4px; height: 2px;
   background: var(--ochre); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease);
 }
-.nav__item.is-open > .nav__link::after,
-.nav__link[aria-current="page"]::after { transform: scaleX(1); }
-.lang-switch { font-size: .72rem; letter-spacing: .12em; font-weight: 600; color: var(--ink); padding: 8px 10px; border-radius: 8px; border: 1px solid currentColor; opacity: .8; }
-.lang-switch:hover { opacity: 1; }
-.header__actions { display: flex; align-items: center; gap: 10px; flex: none; }
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__item.is-open > .nav__link::after, */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__link[aria-current="page"]::after { transform: scaleX(1); } */
+/* DESACTIVE (bandeau reconstruit) : .lang-switch { font-size: .72rem; letter-spacing: .12em; font-weight: 600; color: var(--ink); paddin */
+/* DESACTIVE (bandeau reconstruit) : .lang-switch:hover { opacity: 1; } */
+/* DESACTIVE (bandeau reconstruit) : .header__actions { display: flex; align-items: center; gap: 10px; flex: none; } */
 
 /* --- Mega-menu pleine largeur -------------------------------------------- */
-.nav__panel {
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__panel { */
   position: fixed;
   top: var(--header-h);
   left: 0; right: 0;
@@ -89,54 +89,54 @@ body:not(.has-hero) main { padding-top: var(--header-h); }
   pointer-events: none;
   transition: opacity .22s var(--ease), transform .28s var(--ease), visibility .22s;
 }
-.nav__item.is-open > .nav__panel,
-.nav__item:focus-within > .nav__panel { opacity: 1; visibility: visible; pointer-events: auto; transform: none; }
-.nav__item:hover > .nav__panel { opacity: 1; visibility: visible; pointer-events: auto; transform: none; }
-.nav__panel[hidden] { display: none; }
-.nav__links { display: flex; flex-direction: column; gap: 4px; }
-.nav__group {
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__item.is-open > .nav__panel, */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__item:focus-within > .nav__panel { opacity: 1; visibility: visible; pointer-events: auto; transform: none */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__item:hover > .nav__panel { opacity: 1; visibility: visible; pointer-events: auto; transform: none; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__panel[hidden] { display: none; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__links { display: flex; flex-direction: column; gap: 4px; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__group { */
   font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted);
   font-weight: 600; margin: 0 0 10px;
 }
-.nav__links > a {
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__links > a { */
   display: flex; flex-direction: column; gap: 3px;
   padding: 9px 12px; border-radius: 10px; font-size: .96rem; line-height: 1.3;
   transition: background .2s var(--ease);
 }
-.nav__links > a:hover { background: var(--sand); }
-.nav__links > a strong {
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__links > a:hover { background: var(--sand); } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__links > a strong { */
   display: block; margin: 0;
   font-family: var(--font-display); font-size: 1.05rem; font-weight: 500;
   letter-spacing: -.01em; line-height: 1.3; color: var(--ink);
   transition: color .2s var(--ease);
 }
-.nav__links > a span { display: block; font-size: .78rem; color: var(--muted); }
-.nav__links > a:hover strong,
-.nav__links > a.is-active strong { color: var(--ochre-deep); }
-.nav__links > a.nav__all {
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__links > a span { display: block; font-size: .78rem; color: var(--muted); } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__links > a:hover strong, */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__links > a.is-active strong { color: var(--ochre-deep); } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__links > a.nav__all { */
   flex-direction: row; align-items: center; gap: 6px;
   margin-top: 12px; padding: 6px 12px;
   font-size: .82rem; font-weight: 600; color: var(--ochre-deep);
 }
-.nav__links > a.nav__all strong { font-family: var(--font-sans); font-size: .82rem; font-weight: 600; color: inherit; }
-.nav__all svg { width: 15px; height: 15px; }
-.nav__all:hover strong { color: var(--ochre-deep); }
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__links > a.nav__all strong { font-family: var(--font-sans); font-size: .82rem; font-weight: 600; color: i */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__all svg { width: 15px; height: 15px; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__all:hover strong { color: var(--ochre-deep); } */
 
-.nav__promo {
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__promo { */
   position: relative; display: flex; flex-direction: column; justify-content: flex-end;
   width: auto; min-height: 250px; flex: none;
   border-radius: var(--radius-2); overflow: hidden;
   background: var(--ink); color: var(--sand); isolation: isolate;
   transition: transform .3s var(--ease), box-shadow .3s var(--ease);
 }
-.nav__promo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; background: var(--ink); opacity: .82; transition: transform .6s var(--ease), opacity .3s; }
-.nav__promo::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(15,23,42,0) 28%, rgba(15,23,42,.92) 100%); }
-.nav__promo:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
-.nav__promo:hover img { transform: scale(1.06); opacity: 1; }
-.nav__promo-body { padding: 20px; }
-.nav__promo-body em { display: block; font-style: normal; font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; color: var(--ochre-soft); }
-.nav__promo-body strong { display: block; margin-top: 8px; font-family: var(--font-display); font-size: 1.18rem; font-weight: 500; line-height: 1.28; color: var(--sand); }
-.nav__promo-body > span { display: block; margin-top: 8px; font-size: .78rem; color: rgba(246, 249, 252, .78); }
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__promo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; bac */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__promo::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180de */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__promo:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__promo:hover img { transform: scale(1.06); opacity: 1; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__promo-body { padding: 20px; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__promo-body em { display: block; font-style: normal; font-size: .6rem; letter-spacing: .2em; text-transfo */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__promo-body strong { display: block; margin-top: 8px; font-family: var(--font-display); font-size: 1.18re */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__promo-body > span { display: block; margin-top: 8px; font-size: .78rem; color: rgba(246, 249, 252, .78); */
 
 /* --- Navigation mobile ---------------------------------------------------- */
 .mobile-nav {
@@ -161,7 +161,7 @@ body.menu-open .menu-toggle .icon-close { display: block; }
 .mobile-group__body { padding: 4px 0 16px; display: grid; gap: 2px; }
 .mobile-group__body a { padding: 9px 0; color: rgba(246,249,252,.82); font-size: .95rem; }
 .mobile-group__body a:hover { color: var(--sand); }
-.mobile-group__body .nav__group { color: rgba(246,249,252,.5); margin: 12px 0 4px; }
+/* LIGNE DESACTIVEE — .mobile-group__body .nav__group { color: rgba(246,249,252,.5); margin: 12px 0 4px; } */
 .mobile-nav > .btn { margin-top: 22px; width: 100%; }
 
 /* --- Héros ---------------------------------------------------------------- */
@@ -334,14 +334,14 @@ body.menu-open .menu-toggle .icon-close { display: block; }
 
 /* --- Responsive du système ----------------------------------------------- */
 @media (max-width: 1180px) {
-  .nav__panel { grid-template-columns: 1fr 1fr 300px; }
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__panel { grid-template-columns: 1fr 1fr 300px; } */
   .domains { grid-template-columns: repeat(2, 1fr); }
   .logo-grid { grid-template-columns: repeat(3, 1fr); }
   .team-grid { grid-template-columns: repeat(3, 1fr); }
 }
 @media (max-width: 980px) {
-  .nav, .lang-switch { display: none; }
-  .menu-toggle { display: inline-flex; }
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav, .lang-switch { display: none; } */
+/* DESACTIVE (bandeau reconstruit) : .menu-toggle { display: inline-flex; } */
   .stats { grid-template-columns: 1fr 1fr; }
   .stat:nth-child(2) { border-right: 0; }
   .stat:nth-child(1), .stat:nth-child(2) { border-bottom: 1px solid var(--line); }
@@ -366,14 +366,14 @@ body.menu-open .menu-toggle .icon-close { display: block; }
   .hero--full { min-height: auto; padding-top: calc(var(--header-h) + 56px); padding-bottom: 56px; }
   .hero--full::before { background: linear-gradient(180deg, rgba(15,23,42,.92), rgba(15,23,42,.94)); }
   .brand__mark { width: 36px; height: 36px; }
-  .header__actions .btn--sm { padding: 9px 14px; font-size: .74rem; }
+/* DESACTIVE (bandeau reconstruit) : .header__actions .btn--sm { padding: 9px 14px; font-size: .74rem; } */
 }
 @media (max-width: 460px) {
   .domains, .team-grid, .logo-grid { grid-template-columns: 1fr; }
   .program-grid { grid-template-columns: 1fr; }
   .program--large { grid-column: span 1; }
   .brand__name { font-size: .74rem; }
-  .header__actions .btn--sm span { display: none; }
+/* DESACTIVE (bandeau reconstruit) : .header__actions .btn--sm span { display: none; } */
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
@@ -381,16 +381,16 @@ body.menu-open .menu-toggle .icon-close { display: block; }
 
 
 /* --- Recherche dans l'en-tête (espace réservé) ---------------------------- */
-.header__search {
+/* DESACTIVE (bandeau reconstruit) : .header__search { */
   display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px;
   border-radius: 8px; font-size: .8rem; color: var(--muted);
   border: 1px solid var(--line-strong); background: transparent; cursor: pointer;
   transition: background .2s var(--ease), color .2s var(--ease), border-color .2s;
 }
-.header__search svg { width: 14px; height: 14px; }
-.header__search:hover { background: rgba(15,23,42,.05); color: var(--ink); }
-body.has-hero .site-header:not(.is-scrolled) .header__search { color: rgba(246,249,252,.78); border-color: rgba(255,255,255,.28); }
-body.has-hero .site-header:not(.is-scrolled) .header__search:hover { background: rgba(255,255,255,.1); color: var(--paper); }
+/* DESACTIVE (bandeau reconstruit) : .header__search svg { width: 14px; height: 14px; } */
+/* DESACTIVE (bandeau reconstruit) : .header__search:hover { background: rgba(15,23,42,.05); color: var(--ink); } */
+/* DESACTIVE (bandeau reconstruit) : body.has-hero .site-header:not(.is-scrolled) .header__search { color: rgba(246,249,252,.78); border- */
+/* DESACTIVE (bandeau reconstruit) : body.has-hero .site-header:not(.is-scrolled) .header__search:hover { background: rgba(255,255,255,.1 */
 @media (max-width: 1080px) { .header__search span { display: none; } .header__search { padding: 9px 10px; } }
 @media (max-width: 980px) { .header__search { display: none; } }
 
@@ -429,35 +429,35 @@ body.has-hero .site-header:not(.is-scrolled) .header__search:hover { background:
 .d-none { display: none !important; }
 
 /* --- Correctifs de mise en page ------------------------------------------ */
-.nav { display: flex; }
-.menu-toggle { display: none; }
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav { display: flex; } */
+/* DESACTIVE (bandeau reconstruit) : .menu-toggle { display: none; } */
 @media (max-width: 980px) {
-  .nav { display: none; }
-  .menu-toggle { display: inline-flex; }
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav { display: none; } */
+/* DESACTIVE (bandeau reconstruit) : .menu-toggle { display: inline-flex; } */
 }
 /* Le bouton de l'en-tête reste compact, jamais pleine largeur */
 .site-header .btn,
-.site-header .btn--sm { width: auto; padding: 12px 20px; font-size: .84rem; white-space: nowrap; }
-.site-header .btn svg { width: 15px; height: 15px; }
-.header__actions .btn { display: inline-flex; }
+/* DESACTIVE (bandeau reconstruit) : .site-header .btn--sm { width: auto; padding: 12px 20px; font-size: .84rem; white-space: nowrap; } */
+/* DESACTIVE (bandeau reconstruit) : .site-header .btn svg { width: 15px; height: 15px; } */
+/* DESACTIVE (bandeau reconstruit) : .header__actions .btn { display: inline-flex; } */
 @media (max-width: 1080px) { .site-header .btn span, .site-header .btn .btn__label { display: inline; } }
 @media (max-width: 900px) { .site-header .header__actions .btn { display: none; } }
 /* La barre d'en-tête garde son fond clair une fois défilée */
-.site-header.is-scrolled { background: rgba(246, 249, 252, .97); box-shadow: 0 10px 30px rgba(15, 23, 42, .08); border-bottom-color: var(--line); }
+/* DESACTIVE (bandeau reconstruit) : .site-header.is-scrolled { background: rgba(246, 249, 252, .97); box-shadow: 0 10px 30px rgba(15, 23 */
 .site-header.is-scrolled .brand__name,
 .site-header.is-scrolled .nav__link,
-.site-header.is-scrolled .lang-switch { color: var(--ink); }
-.site-header.is-scrolled .nav__link:hover { background: rgba(15, 23, 42, .05); color: var(--ink); }
+/* DESACTIVE (bandeau reconstruit) : .site-header.is-scrolled .lang-switch { color: var(--ink); } */
+/* LIGNE DESACTIVEE — .site-header.is-scrolled .nav__link:hover { background: rgba(15, 23, 42, .05); color: var(--ink); } */
 /* Accueil : en-tête transparent sur le héros */
-body.has-hero .site-header:not(.is-scrolled) { background: linear-gradient(180deg, rgba(15,23,42,.55), rgba(15,23,42,0)); border-bottom-color: transparent; }
+/* DESACTIVE (bandeau reconstruit) : body.has-hero .site-header:not(.is-scrolled) { background: linear-gradient(180deg, rgba(15,23,42,.55 */
 
 /* --- Contraste de l'en-tête sur fond sombre ------------------------------ */
-body.has-hero .site-header:not(.is-scrolled) .brand__name { color: var(--sand); }
-body.has-hero .site-header:not(.is-scrolled) .brand__tag { color: rgba(246, 249, 252, .72); }
-body.has-hero .site-header:not(.is-scrolled) .brand__mark { background: transparent; box-shadow: 0 0 0 2px rgba(255, 255, 255, .4); }
-body.has-hero .site-header.is-scrolled .brand__mark { background: var(--paper); box-shadow: none; }
+/* DESACTIVE (bandeau reconstruit) : body.has-hero .site-header:not(.is-scrolled) .brand__name { color: var(--sand); } */
+/* DESACTIVE (bandeau reconstruit) : body.has-hero .site-header:not(.is-scrolled) .brand__tag { color: rgba(246, 249, 252, .72); } */
+/* DESACTIVE (bandeau reconstruit) : body.has-hero .site-header:not(.is-scrolled) .brand__mark { background: transparent; box-shadow: 0 0 */
+/* DESACTIVE (bandeau reconstruit) : body.has-hero .site-header.is-scrolled .brand__mark { background: var(--paper); box-shadow: none; } */
 .site-header:not(.is-scrolled) .brand__name,
-body.has-hero .site-header:not(.is-scrolled) .brand__name { color: inherit; }
+/* DESACTIVE (bandeau reconstruit) : body.has-hero .site-header:not(.is-scrolled) .brand__name { color: inherit; } */
 
 /* --- Filets de sécurité des titres --------------------------------------- */
 .hero--full h1 { color: var(--sand); max-width: 17ch; }
@@ -503,16 +503,16 @@ body.has-hero .site-header:not(.is-scrolled) .brand__name { color: inherit; }
 /* --- En-tête mobile ------------------------------------------------------ */
 @media (max-width: 980px) {
   body.has-hero .site-header:not(.is-scrolled) .brand,
-  .site-header:not(.is-scrolled) .brand { color: var(--sand); }
-  body.has-hero .site-header:not(.is-scrolled) .brand__name { color: var(--sand); }
-  body.has-hero .site-header:not(.is-scrolled) .brand__tag { display: none; }
-  body.has-hero .site-header:not(.is-scrolled) .menu-toggle { color: var(--sand); border-color: rgba(255,255,255,.4); }
-  body.has-hero .site-header:not(.is-scrolled) .menu-toggle svg { stroke: currentColor; }
-  .site-header .menu-toggle { color: var(--ink); border-color: var(--line-strong); background: transparent; }
-  .header__inner { height: var(--header-h); }
+/* DESACTIVE (bandeau reconstruit) : .site-header:not(.is-scrolled) .brand { color: var(--sand); } */
+/* DESACTIVE (bandeau reconstruit) : body.has-hero .site-header:not(.is-scrolled) .brand__name { color: var(--sand); } */
+/* DESACTIVE (bandeau reconstruit) : body.has-hero .site-header:not(.is-scrolled) .brand__tag { display: none; } */
+/* DESACTIVE (bandeau reconstruit) : body.has-hero .site-header:not(.is-scrolled) .menu-toggle { color: var(--sand); border-color: rgba(2 */
+/* DESACTIVE (bandeau reconstruit) : body.has-hero .site-header:not(.is-scrolled) .menu-toggle svg { stroke: currentColor; } */
+/* DESACTIVE (bandeau reconstruit) : .site-header .menu-toggle { color: var(--ink); border-color: var(--line-strong); background: transpa */
+/* DESACTIVE (bandeau reconstruit) : .header__inner { height: var(--header-h); } */
   .mobile-nav .btn { width: 100%; }
 }
-.menu-toggle svg { display: block; }
+/* DESACTIVE (bandeau reconstruit) : .menu-toggle svg { display: block; } */
 @media (max-width: 460px) { .hero--full .hero__actions .btn { width: 100%; } }
 
 /* --- Respiration des titres dans les blocs de contenu -------------------- */
@@ -527,7 +527,7 @@ body.has-hero .site-header:not(.is-scrolled) .brand__name { color: inherit; }
 
 /* --- En-tête plein sur les pages intérieures ----------------------------- */
 body:not(.has-hero) .site-header,
-body:not(.has-hero) .site-header:not(.is-scrolled) {
+/* DESACTIVE (bandeau reconstruit) : body:not(.has-hero) .site-header:not(.is-scrolled) { */
   background: rgba(246, 249, 252, .97);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
@@ -535,12 +535,12 @@ body:not(.has-hero) .site-header:not(.is-scrolled) {
 }
 body:not(.has-hero) .site-header .brand__name,
 body:not(.has-hero) .site-header .nav__link,
-body:not(.has-hero) .site-header .lang-switch { color: var(--ink); }
-body:not(.has-hero) .site-header .brand__tag { color: var(--muted); }
-body:not(.has-hero) .site-header .brand__mark { background: var(--paper); box-shadow: none; }
-body:not(.has-hero) .site-header .nav__link:hover { background: rgba(15,23,42,.05); color: var(--ink); }
-body:not(.has-hero) .site-header .menu-toggle { color: var(--ink); border-color: var(--line-strong); background: transparent; }
-body:not(.has-hero) .site-header .header__search { color: var(--muted); border-color: var(--line-strong); }
+/* DESACTIVE (bandeau reconstruit) : body:not(.has-hero) .site-header .lang-switch { color: var(--ink); } */
+/* DESACTIVE (bandeau reconstruit) : body:not(.has-hero) .site-header .brand__tag { color: var(--muted); } */
+/* DESACTIVE (bandeau reconstruit) : body:not(.has-hero) .site-header .brand__mark { background: var(--paper); box-shadow: none; } */
+/* LIGNE DESACTIVEE — body:not(.has-hero) .site-header .nav__link:hover { background: rgba(15,23,42,.05); color: var(--ink); } */
+/* DESACTIVE (bandeau reconstruit) : body:not(.has-hero) .site-header .menu-toggle { color: var(--ink); border-color: var(--line-strong); */
+/* DESACTIVE (bandeau reconstruit) : body:not(.has-hero) .site-header .header__search { color: var(--muted); border-color: var(--line-str */
 /* Liens du fil d'Ariane et de l'en-tête de page : visibles sur fond sombre */
 .page-hero a, .page-hero .breadcrumb a { color: rgba(246, 249, 252, .78); }
 .page-hero a:hover, .page-hero .breadcrumb a:hover { color: var(--sand); }
@@ -579,93 +579,93 @@ body:not(.has-hero) .site-header .header__search { color: var(--muted); border-c
 @media (max-width: 700px) { .form-row { grid-template-columns: 1fr; } }
 
 /* --- Mega-menu : vraies colonnes par groupe ------------------------------ */
-.nav__panel .nav__links { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__panel .nav__links { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); */
   align-items: start; gap: 28px clamp(36px, 5vw, 90px); flex: 1 1 auto; min-width: 0; }
-.nav__panel .nav__links--one { grid-template-columns: minmax(220px, 340px); }
-.nav__col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-.nav__col .nav__group { margin-bottom: 2px; }
-.nav__panel .nav__all { grid-column: 1 / -1; margin-top: 4px; }
-.nav__panel { padding-top: clamp(26px, 3.4vw, 44px); }
-.nav__promo img { height: 175px; }
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__panel .nav__links--one { grid-template-columns: minmax(220px, 340px); } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__col { display: flex; flex-direction: column; gap: 16px; min-width: 0; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__col .nav__group { margin-bottom: 2px; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__panel .nav__all { grid-column: 1 / -1; margin-top: 4px; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__panel { padding-top: clamp(26px, 3.4vw, 44px); } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__promo img { height: 175px; } */
 
 /* --- Mega-menu : colonnes explicites et carte promo contenue ------------- */
 @media (min-width: 981px) {
-  .nav__panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 280px) 320px; align-items: start; }
-  .nav__panel .nav__links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px clamp(28px, 3.4vw, 56px); }
-  .nav__panel .nav__links--one { grid-template-columns: minmax(0, 1fr); }
-  .nav__promo { width: 320px; min-height: 0; height: auto; align-self: start; }
-  .nav__promo img, .nav__promo > img { position: relative; inset: auto; width: 100%; height: 168px; object-fit: cover; }
-  .nav__promo-body { position: relative; padding: 16px 18px 20px; }
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 280px) 320px; align-items: start; */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__panel .nav__links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px clamp(28p */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__panel .nav__links--one { grid-template-columns: minmax(0, 1fr); } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__promo { width: 320px; min-height: 0; height: auto; align-self: start; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__promo img, .nav__promo > img { position: relative; inset: auto; width: 100%; height: 168px; object-fit:  */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__promo-body { position: relative; padding: 16px 18px 20px; } */
 }
 
 /* --- Mega-menu : version finale (grille, cartes promo, colonnes) --------- */
-.nav__panel { align-items: start; }
-.nav__panel > .nav__links { min-width: 0; }
-.nav__link { position: relative; }
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__panel { align-items: start; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__panel > .nav__links { min-width: 0; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__link { position: relative; } */
 @media (min-width: 981px) {
-  .nav__panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(170px, .7fr) 320px; }
-  .nav__panel .nav__links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .nav__panel .nav__links--one { grid-template-columns: minmax(0, 1fr); }
-  .nav__col > a { display: flex; flex-direction: column; gap: 4px; padding: 6px 0; border-radius: 0; }
-  .nav__col > a:hover { background: transparent; }
-  .nav__col > a strong { font-family: var(--font-display); font-size: 1.04rem; font-weight: 500; line-height: 1.3; color: var(--ink); transition: color .2s; }
-  .nav__col > a span { font-size: .8rem; line-height: 1.4; color: var(--muted); }
-  .nav__col > a:hover strong { color: var(--ochre-deep); }
-  .nav__panel .nav__all { grid-column: 1 / -1; display: inline-flex; align-self: start; margin-top: 2px; padding: 8px 0 2px; }
-  .nav__promo { width: 320px; max-width: 320px; height: 250px; min-height: 250px; flex: none; align-self: start; }
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(170px, .7fr) 320px; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__panel .nav__links { grid-template-columns: repeat(3, minmax(0, 1fr)); } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__panel .nav__links--one { grid-template-columns: minmax(0, 1fr); } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__col > a { display: flex; flex-direction: column; gap: 4px; padding: 6px 0; border-radius: 0; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__col > a:hover { background: transparent; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__col > a strong { font-family: var(--font-display); font-size: 1.04rem; font-weight: 500; line-height: 1. */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__col > a span { font-size: .8rem; line-height: 1.4; color: var(--muted); } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__col > a:hover strong { color: var(--ochre-deep); } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__panel .nav__all { grid-column: 1 / -1; display: inline-flex; align-self: start; margin-top: 2px; padding */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__promo { width: 320px; max-width: 320px; height: 250px; min-height: 250px; flex: none; align-self: start; */
 }
 
 /* --- Mega-menu : base neutralisée au profit de la mise en page système --- */
 @media (min-width: 981px) {
-  .nav .nav__panel { display: grid; width: auto; padding: clamp(26px, 3.4vw, 44px) clamp(24px, 6vw, 110px) clamp(30px, 4vw, 52px);
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel { display: grid; width: auto; padding: clamp(26px, 3.4vw, 44px) clamp(24px, 6vw, 110px) clamp */
     gap: clamp(24px, 3.6vw, 56px); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(170px, .7fr) 320px; }
-  .nav .nav__panel--sm { grid-template-columns: minmax(0, 1fr) 320px; }
-  .nav .nav__links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px clamp(28px, 3.4vw, 56px);
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel--sm { grid-template-columns: minmax(0, 1fr) 320px; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px clamp(28px, 3.4v */
     align-content: start; min-width: 0; padding-bottom: 0; }
-  .nav .nav__links--one { grid-template-columns: minmax(0, 1fr); }
-  .nav .nav__col .nav__group { margin: 0 0 8px; padding: 0; }
-  .nav .nav__col > a { margin: 0; }
-  .nav .nav__all { grid-column: 1 / -1; margin-top: 8px; padding: 12px 0 0; border-top: 1px solid var(--line); }
-  .nav .nav__promo { width: 320px; min-height: 260px; height: 260px; flex: none; align-self: start; }
-  .nav .nav__promo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .nav .nav__promo-body { position: relative; padding: 18px 20px 22px; }
-  .nav .nav__promo-body strong { font-size: 1.12rem; line-height: 1.28; }
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__links--one { grid-template-columns: minmax(0, 1fr); } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__col .nav__group { margin: 0 0 8px; padding: 0; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__col > a { margin: 0; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__all { grid-column: 1 / -1; margin-top: 8px; padding: 12px 0 0; border-top: 1px solid var(--line); } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__promo { width: 320px; min-height: 260px; height: 260px; flex: none; align-self: start; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__promo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__promo-body { position: relative; padding: 18px 20px 22px; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__promo-body strong { font-size: 1.12rem; line-height: 1.28; } */
 }
 
 /* --- Mega-menu : une seule catégorie = une seule colonne ----------------- */
 @media (min-width: 981px) {
-  .nav .nav__links.nav__links--single { grid-template-columns: minmax(0, 1fr); }
-  .nav .nav__links--single .nav__col { display: block; }
-  .nav .nav__links--single .nav__col > a { display: block; }
-  .nav .nav__links--one { grid-template-columns: minmax(0, 1fr); }
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__links.nav__links--single { grid-template-columns: minmax(0, 1fr); } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__links--single .nav__col { display: block; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__links--single .nav__col > a { display: block; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__links--one { grid-template-columns: minmax(0, 1fr); } */
 }
-.nav__links--single { grid-template-columns: 1fr; }
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__links--single { grid-template-columns: 1fr; } */
 
 /* --- Mega-menu : correction finale des colonnes --------------------------- */
-.nav .nav__links.nav__links--single,
-.nav .nav__links.nav__links--single .nav__col { display: block; }
-.nav .nav__links.nav__links--single { grid-template-columns: minmax(0, 1fr); }
-.nav .nav__links--single .nav__col { display: flex; flex-direction: column; gap: 10px; }
-.nav .nav__links--single .nav__col > a { display: block; }
-.nav .nav__links--single .nav__col > a strong { white-space: normal; word-break: normal; overflow-wrap: normal; }
-.nav .nav__links .nav__col > a strong { white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; }
-.nav .nav__links .nav__col > a span { white-space: normal; }
-.nav .nav__col > a { min-width: 0; max-width: 34ch; }
-@media (max-width: 1180px) and (min-width: 981px) { .nav .nav__col > a { max-width: none; } }
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__links.nav__links--single, */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__links.nav__links--single .nav__col { display: block; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__links.nav__links--single { grid-template-columns: minmax(0, 1fr); } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__links--single .nav__col { display: flex; flex-direction: column; gap: 10px; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__links--single .nav__col > a { display: block; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__links--single .nav__col > a strong { white-space: normal; word-break: normal; overflow-wrap: normal */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__links .nav__col > a strong { white-space: normal; overflow-wrap: normal; word-break: normal; hyphen */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__links .nav__col > a span { white-space: normal; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__col > a { min-width: 0; max-width: 34ch; } */
+/* LIGNE DESACTIVEE — @media (max-width: 1180px) and (min-width: 981px) { .nav .nav__col > a { max-width: none; } } */
 
 /* --- Mega-menu : nettoyage final des règles parasites ---------------------- */
-.nav .nav__links .nav__col > a { max-width: none; min-width: 0; }
-.nav .nav__links .nav__col > a strong { font-family: var(--font-display); font-size: 1.05rem; font-weight: 500; line-height: 1.3; color: var(--ink); }
-.nav .nav__links .nav__col > a span { font-size: .8rem; line-height: 1.45; color: var(--muted); }
-.nav .nav__links .nav__col > a:hover strong { color: var(--ochre-deep); }
-.nav .nav__promo::before { content: none; }
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__links .nav__col > a { max-width: none; min-width: 0; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__links .nav__col > a strong { font-family: var(--font-display); font-size: 1.05rem; font-weight: 500 */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__links .nav__col > a span { font-size: .8rem; line-height: 1.45; color: var(--muted); } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__links .nav__col > a:hover strong { color: var(--ochre-deep); } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__promo::before { content: none; } */
 
 /* --- Mega-menu : neutralisation de la grille héritée --------------------- */
-.nav .nav__panel { display: grid; }
-.nav .nav__panel--sm { display: grid; }
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel { display: grid; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel--sm { display: grid; } */
 @media (min-width: 981px) {
-  .nav .nav__panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(170px, .7fr) 320px; }
-  .nav .nav__panel--sm { grid-template-columns: minmax(0, 1fr) 320px; }
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(170px, .7fr) 320px; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel--sm { grid-template-columns: minmax(0, 1fr) 320px; } */
 }
 
 /* --- Conteneur : marge intérieure portée par la section, pas le .shell --- */
@@ -680,45 +680,45 @@ body:not(.has-hero) .site-header .header__search { color: var(--muted); border-c
 .site-footer { width: 100%; }
 
 /* --- Mega-menu : le panneau sort du flux de l'élément de menu ------------ */
-.nav__panel-box { position: fixed; inset: var(--header-h) 0 auto 0; z-index: 60; display: none; }
-.nav__item.is-open > .nav__panel-box,
-.nav__item:focus-within > .nav__panel-box,
-.nav__item:hover > .nav__panel-box { display: block; }
-.nav__panel-box > .nav__panel { position: relative; top: 0; left: 0; right: auto; width: 100%; }
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__panel-box { position: fixed; inset: var(--header-h) 0 auto 0; z-index: 60; display: none; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__item.is-open > .nav__panel-box, */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__item:focus-within > .nav__panel-box, */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__item:hover > .nav__panel-box { display: block; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__panel-box > .nav__panel { position: relative; top: 0; left: 0; right: auto; width: 100%; } */
 
 /* --- Mega-menu : seuls les liens directs d'une colonne sont empilés ------ */
-.nav .nav__panel .nav__col .nav__col { display: block; }
-.nav .nav__links .nav__col .nav__col { flex: none; }
-.nav .nav__panel .nav__links .nav__col { align-items: stretch; }
-.nav .nav__panel .nav__links .nav__col > a,
-.nav .nav__panel .nav__links .nav__col > a > strong,
-.nav .nav__panel .nav__links .nav__col > a > span { min-width: 0; }
-.nav .nav__panel .nav__links .nav__col > a > * { display: block; }
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel .nav__col .nav__col { display: block; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__links .nav__col .nav__col { flex: none; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel .nav__links .nav__col { align-items: stretch; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel .nav__links .nav__col > a, */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel .nav__links .nav__col > a > strong, */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel .nav__links .nav__col > a > span { min-width: 0; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel .nav__links .nav__col > a > * { display: block; } */
 @media (min-width: 981px) {
-  .nav .nav__panel .nav__links { grid-auto-flow: row; align-items: start; }
-  .nav .nav__panel .nav__links .nav__col { display: flex; flex-direction: column; gap: 14px; }
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel .nav__links { grid-auto-flow: row; align-items: start; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel .nav__links .nav__col { display: flex; flex-direction: column; gap: 14px; } */
 }
 
 /* --- Mega-menu : dimensionnement explicite de la grille ------------------ */
 @media (min-width: 981px) {
-  .nav .nav__panel .nav__links { grid-template-columns: repeat(auto-fit, 100px); justify-content: start; }
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel .nav__links { grid-template-columns: repeat(auto-fit, 100px); justify-content: start; } */
 }
 
 /* --- Mega-menu : grille fluide ------------------------------------------- */
 @media (min-width: 981px) {
-  .nav .nav__panel .nav__links { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 26px 32px; }
-  .nav .nav__panel .nav__links > .nav__col { flex: 1 1 170px; min-width: 170px; max-width: 280px; }
-  .nav .nav__panel .nav__links > .nav__all { flex: 1 1 100%; }
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel .nav__links { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 26px 32px; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel .nav__links > .nav__col { flex: 1 1 170px; min-width: 170px; max-width: 280px; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel .nav__links > .nav__all { flex: 1 1 100%; } */
 }
 
 /* --- Mega-menu : disposition finale des grandes entrées ------------------ */
 @media (min-width: 981px) {
-  .nav .nav__panel:not(.nav__panel--single) { display: block; }
-  .nav .nav__panel:not(.nav__panel--single) > .nav__links {
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel:not(.nav__panel--single) { display: block; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel:not(.nav__panel--single) > .nav__links { */
     display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 26px clamp(32px, 4vw, 72px); padding-right: 340px; align-items: start;
   }
-  .nav .nav__panel:not(.nav__panel--single) .nav__promo {
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel:not(.nav__panel--single) .nav__promo { */
     position: absolute; top: clamp(26px, 3.4vw, 44px); right: clamp(24px, 6vw, 110px); width: 300px;
   }
 }
@@ -727,7 +727,7 @@ body:not(.has-hero) .site-header .header__search { color: var(--muted); border-c
    CORRECTIFS FINAUX (prime sur les anciennes règles mega-menu ci-dessus)
    ========================================================================== */
 /* Colonne de liens : les liens directs restent des liens, pas des colonnes */
-.nav__panel .nav__links > .nav__col > a {
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__panel .nav__links > .nav__col > a { */
   display: block;
   flex: none;
   width: auto;
@@ -735,7 +735,7 @@ body:not(.has-hero) .site-header .header__search { color: var(--muted); border-c
   border-radius: 8px;
   font-size: .82rem;
 }
-.nav__panel .nav__links > .nav__col > a > strong {
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__panel .nav__links > .nav__col > a > strong { */
   font-family: var(--font-sans);
   font-size: .82rem;
   font-weight: 600;
@@ -743,14 +743,14 @@ body:not(.has-hero) .site-header .header__search { color: var(--muted); border-c
   color: var(--ink);
   margin: 0 0 2px;
 }
-.nav__panel .nav__links > .nav__col > a > span {
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__panel .nav__links > .nav__col > a > span { */
   display: block;
   font-size: .7rem;
   color: var(--muted);
   margin: 0;
 }
-.nav__panel .nav__col .nav__group,
-.nav__panel .nav__links .nav__group {
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__panel .nav__col .nav__group, */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__panel .nav__links .nav__group { */
   display: block;
   margin: 10px 12px 3px;
   padding: 0;
@@ -758,19 +758,19 @@ body:not(.has-hero) .site-header .header__search { color: var(--muted); border-c
   letter-spacing: .14em;
   color: var(--muted);
 }
-.nav__panel .nav__all,
-.nav .nav__all {
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__panel .nav__all, */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__all { */
   padding: 12px 12px 4px;
   margin-top: 8px;
   border-top: 1px solid var(--line);
   border-radius: 0;
 }
-.nav__panel .nav__all strong { font-family: var(--font-sans); font-size: .82rem; font-weight: 500; color: var(--ochre-deep); }
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__panel .nav__all strong { font-family: var(--font-sans); font-size: .82rem; font-weight: 500; color: var( */
 /* Carte visuelle : même cadre que GoHUB */
-.nav__promo,
-.nav .nav__promo,
-.nav .nav__panel .nav__promo,
-.nav .nav__panel .nav__promo:not(.nav__promo--single) {
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__promo, */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__promo, */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel .nav__promo, */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel .nav__promo:not(.nav__promo--single) { */
   position: relative;
   width: 218px;
   min-width: 218px;
@@ -781,7 +781,7 @@ body:not(.has-hero) .site-header .header__search { color: var(--muted); border-c
   align-self: stretch;
   border-radius: 12px;
 }
-.nav .nav__panel:not(.nav__panel--single) .nav__promo {
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel:not(.nav__panel--single) .nav__promo { */
   position: relative;
   top: auto;
   right: auto;
@@ -789,19 +789,19 @@ body:not(.has-hero) .site-header .header__search { color: var(--muted); border-c
   min-width: 218px;
   max-width: 218px;
 }
-.nav__promo img { opacity: 1; }
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__promo img { opacity: 1; } */
 @media (max-width: 1180px) {
-  .nav__promo, .nav .nav__promo, .nav .nav__panel .nav__promo { display: none; }
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__promo, .nav .nav__promo, .nav .nav__panel .nav__promo { display: none; } */
 }
 
 /* Empêche la barre de sauter : retire le défilement pendant la conversation */
 body.gh-open { overflow: hidden; }
 
 /* Panneau : liens à gauche, carte à droite (flex, comme GoHUB) */
-.nav__panel,
-.nav .nav__panel,
-.nav .nav__panel--sm,
-.nav .nav__panel:not(.nav__panel--single) {
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__panel, */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel, */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel--sm, */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel:not(.nav__panel--single) { */
   display: flex !important;
   flex-wrap: nowrap;
   align-items: stretch;
@@ -811,10 +811,10 @@ body.gh-open { overflow: hidden; }
   padding: 16px;
   grid-template-columns: none !important;
 }
-.nav .nav__panel--sm { width: min(680px, 84vw); }
-.nav .nav__links,
-.nav .nav__panel .nav__links,
-.nav .nav__panel .nav__links--one {
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel--sm { width: min(680px, 84vw); } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__links, */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel .nav__links, */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel .nav__links--one { */
   display: grid !important;
   grid-template-columns: 1fr 1fr !important;
   flex: 1 1 auto;
@@ -825,26 +825,26 @@ body.gh-open { overflow: hidden; }
   padding: 0;
   position: static;
 }
-.nav .nav__panel .nav__links--one,
-.nav .nav__panel .nav__links.nav__links--single { grid-template-columns: 1fr !important; }
-.nav .nav__panel .nav__links > .nav__col {
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel .nav__links--one, */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel .nav__links.nav__links--single { grid-template-columns: 1fr !important; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel .nav__links > .nav__col { */
   display: contents !important;
   flex: none;
   min-width: 0;
   max-width: none;
 }
-.nav .nav__panel .nav__links > .nav__col > a {
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel .nav__links > .nav__col > a { */
   display: block !important;
   flex: none;
   padding: 8px 12px;
   border-radius: 8px;
 }
-.nav .nav__panel .nav__links .nav__all {
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel .nav__links .nav__all { */
   grid-column: 1 / -1;
   flex: none;
 }
-.nav .nav__panel .nav__promo,
-.nav .nav__panel:not(.nav__panel--single) .nav__promo {
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel .nav__promo, */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel:not(.nav__panel--single) .nav__promo { */
   position: relative !important;
   top: auto !important;
   right: auto !important;
@@ -857,17 +857,17 @@ body.gh-open { overflow: hidden; }
   align-self: stretch;
 }
 @media (max-width: 1240px) {
-  .nav .nav__panel .nav__promo,
-  .nav .nav__panel:not(.nav__panel--single) .nav__promo { display: none !important; }
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel .nav__promo, */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel:not(.nav__panel--single) .nav__promo { display: none !important; } */
 }
 
 /* ==========================================================================
    DERNIER CALQUE : neutralise l'ancien panneau pleine largeur
    ========================================================================== */
-.nav__panel,
-.nav .nav__panel,
-.nav .nav__panel--sm,
-.nav .nav__panel:not(.nav__panel--single) {
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__panel, */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel, */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel--sm, */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel:not(.nav__panel--single) { */
   left: auto;
   right: auto;
   transform: none !important;
@@ -876,24 +876,24 @@ body.gh-open { overflow: hidden; }
   border-radius: var(--radius);
   padding: 16px;
 }
-.nav__item.is-open > .nav__panel,
-.nav__item:hover > .nav__panel,
-.nav__item:focus-within > .nav__panel {
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__item.is-open > .nav__panel, */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__item:hover > .nav__panel, */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav__item:focus-within > .nav__panel { */
   transform: none !important;
 }
-.nav .nav__links,
-.nav .nav__panel .nav__links,
-.nav .nav__panel .nav__links--one {
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__links, */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel .nav__links, */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel .nav__links--one { */
   grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)) !important;
   gap: 2px 10px;
 }
-.nav .nav__panel .nav__links--one,
-.nav .nav__panel .nav__links.nav__links--single { grid-template-columns: 1fr !important; }
-.nav .nav__panel .nav__links > .nav__col > a {
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel .nav__links--one, */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel .nav__links.nav__links--single { grid-template-columns: 1fr !important; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel .nav__links > .nav__col > a { */
   font-size: .82rem;
   padding: 8px 12px;
 }
-.nav .nav__panel .nav__links > .nav__col > a > strong {
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel .nav__links > .nav__col > a > strong { */
   font-family: var(--font-sans);
   font-size: .82rem;
   font-weight: 600;
@@ -902,15 +902,15 @@ body.gh-open { overflow: hidden; }
   color: var(--ink);
   margin: 0 0 2px;
 }
-.nav .nav__panel .nav__links > .nav__col > a > span {
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel .nav__links > .nav__col > a > span { */
   font-size: .7rem;
   line-height: 1.35;
   color: var(--muted);
 }
 
 /* Panneau à deux colonnes : liens (colonne 1) et carte visuelle (colonne 2) */
-.nav .nav__panel .nav__column { flex: 0 0 218px; display: flex; }
-.nav .nav__panel .nav__column .nav__promo {
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel .nav__column { flex: 0 0 218px; display: flex; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel .nav__column .nav__promo { */
   flex: 1 1 auto;
   width: 100%;
   min-width: 0;
@@ -918,8 +918,8 @@ body.gh-open { overflow: hidden; }
   min-height: 250px;
   align-self: stretch;
 }
-.nav .nav__links,
-.nav .nav__panel .nav__links {
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__links, */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel .nav__links { */
   display: flex !important;
   flex-direction: column;
   gap: 2px;
@@ -930,28 +930,28 @@ body.gh-open { overflow: hidden; }
 
 /* Après restructuration : .nav__panel > .nav__links (1re colonne) ne porte plus
    les marges internes comptées du drawer ; on les remet à zéro. */
-.nav .nav__panel > .nav__links,
-.nav .nav__panel > .nav__column {
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel > .nav__links, */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel > .nav__column { */
   position: relative;
   padding: 0;
   margin: 0;
   max-width: none;
   inset: auto;
 }
-.nav .nav__panel > .nav__links { flex: 1 1 auto; min-width: 0; display: block !important; }
-.nav .nav__panel > .nav__links > .nav__links { padding: 0; gap: 2px; }
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel > .nav__links { flex: 1 1 auto; min-width: 0; display: block !important; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel > .nav__links > .nav__links { padding: 0; gap: 2px; } */
 
 /* Panneau mega-menu centré sous son lien mais jamais à gauche de la zone de menu */
-.nav .nav__panel { max-width: calc(100vw - 40px); }
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel { max-width: calc(100vw - 40px); } */
 
 /* Panneau mega-menu : largeur proportionnelle aux liens (colonne 1) + carte 218px */
-.nav .nav__panel,
-.nav .nav__panel--sm {
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel, */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel--sm { */
   width: fit-content;
   min-width: 0;
   max-width: calc(100vw - 40px);
 }
-.nav .nav__panel .nav__links {
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel .nav__links { */
   flex: 0 1 auto;
   width: max-content;
   min-width: 240px;
@@ -960,33 +960,33 @@ body.gh-open { overflow: hidden; }
 
 
 /* Largeur définitive du mega-menu : liens (1re colonne) + carte 218px */
-.nav .nav__panel,
-.nav .nav__panel--sm,
-.nav .nav__panel:not(.nav__panel--single) {
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel, */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel--sm, */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel:not(.nav__panel--single) { */
   width: fit-content !important;
   min-width: 0 !important;
   max-width: calc(100vw - 40px) !important;
 }
-.nav .nav__panel > .nav__links {
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel > .nav__links { */
   flex: 0 0 330px !important;
   width: 330px !important;
   max-width: 330px !important;
   padding-right: 14px;
 }
-.nav .nav__panel--sm { width: 600px !important; }
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel--sm { width: 600px !important; } */
 
 
 /* Liens du mega-menu : pleine largeur de leur colonne (fin des retours à la ligne) */
-.nav .nav__panel .nav__links { display: block; width: 330px; }
-.nav .nav__panel .nav__links > .nav__col { display: block; }
-.nav .nav__panel .nav__links > .nav__col > a,
-.nav .nav__panel .nav__links > a {
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel .nav__links { display: block; width: 330px; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel .nav__links > .nav__col { display: block; } */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel .nav__links > .nav__col > a, */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel .nav__links > a { */
   display: block;
   width: 100%;
   box-sizing: border-box;
 }
-.nav .nav__panel .nav__links > .nav__col > a > strong,
-.nav .nav__panel .nav__links > .nav__col > a > span { display: block; width: auto; }
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel .nav__links > .nav__col > a > strong, */
+/* LIGNE DESACTIVEE — regles nav heritees, remplacees par header-menu.css : .nav .nav__panel .nav__links > .nav__col > a > span { display: block; width: auto; } */
 
 /* Repères du hero : icônes sans case cochée (étoile, sceau, plume) */
 .hero__meta .icon, .hero .hero__meta svg {

@@ -311,3 +311,110 @@ body.gh-dragging, body.gh-dragging * { cursor: grabbing !important; user-select:
 @media (max-width: 860px) {
   .gh-launcher { left: 10px; bottom: 12px; }
 }
+
+/* ==========================================================================
+   Assistante : épinglée en pixels depuis le haut de la fenêtre.
+   `top` est recalculé par assistant.js à partir de la hauteur réelle.
+   ========================================================================== */
+html, body { overflow-x: clip; }
+.gh-launcher {
+  position: fixed !important;
+  left: 20px !important;
+  top: calc(100vh - 262px) !important;
+  bottom: auto !important;
+  transform: none !important;
+  z-index: 400 !important;
+}
+.gh-launcher.is-in, .gh-launcher.is-dragging { transform: none !important; }
+.gh-panel {
+  position: fixed !important;
+  left: 20px !important;
+  top: 110px !important;
+  bottom: auto !important;
+  width: 884px !important;
+  height: 664px !important;
+  max-width: calc(100vw - 40px);
+  max-height: calc(100vh - 130px);
+  transform: none !important;
+  z-index: 480 !important;
+}
+.gh-panel.is-open { transform: none !important; }
+@media (max-width: 700px) {
+  .gh-launcher { top: calc(100vh - 180px) !important; width: 132px; height: 160px; }
+  .gh-panel { left: 10px !important; top: 74px !important; width: calc(100vw - 20px) !important; height: calc(100vh - 88px) !important; }
+}
+
+/* Note de bas de panneau : deux lignes lisibles, jamais rognées */
+.gh-chat__note { margin: 6px 20px 14px !important; font-size: .62rem !important; line-height: 1.4 !important; }
+.gh-chat { padding-bottom: 0 !important; }
+
+/* Le fil commence sous l'en-tête du panneau (jamais derrière) */
+.gh-chat__head { position: relative; z-index: 3; flex: 0 0 auto; }
+.gh-chat__body { position: relative; z-index: 1; padding-top: 14px; scroll-padding-top: 8px; }
+.gh-msg { scroll-margin-block: 12px; }
+
+/* ==========================================================================
+   Fil de conversation : en-tête toujours au-dessus du contenu
+   ========================================================================== */
+.gh-panel .gh-chat { display: flex; flex-direction: column; min-height: 0; }
+.gh-chat__head {
+  position: sticky !important;
+  top: 0;
+  z-index: 5;
+  background: var(--ink, #0b1324);
+  border-bottom: 1px solid rgba(246, 249, 252, .12);
+  border-radius: 0;
+  flex: 0 0 auto;
+}
+.gh-chat__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-top: 4px;
+  padding-top: 16px;
+}
+.gh-chat__body > :first-child { margin-top: 0; }
+.gh-chat__chips { scroll-margin-top: 12px; }
+
+/* L'en-tête du panneau masque le défilement : fond plein, ordre de peinture */
+.gh-chat__head {
+  background: #0b1324 !important;
+  opacity: 1 !important;
+  isolation: isolate;
+}
+.gh-chat__body { background: transparent; }
+.gh-panel .gh-chat { isolation: isolate; }
+
+/* Marge en haut du fil : le premier message ne glisse jamais sous l'en-tête */
+.gh-chat__body { position: relative; padding-top: 18px; }
+.gh-chat__body::before { content: ""; display: block; height: 2px; }
+
+/* ==========================================================================
+   En-tête du panneau : couche fixe au-dessus du fil
+   ========================================================================== */
+.gh-panel .gh-chat { position: relative; }
+.gh-panel .gh-chat__head {
+  position: absolute !important;
+  top: 0; left: 0; right: 0;
+  z-index: 30 !important;
+  background: #0b1324 !important;
+}
+.gh-panel .gh-chat__body {
+  position: relative;
+  z-index: 1;
+  margin-top: var(--gh-head-h, 68px);
+  padding-top: 18px;
+  max-height: calc(100% - var(--gh-head-h, 68px));
+  overflow-y: auto;
+}
+.gh-panel .gh-chat__chips, .gh-panel .gh-chat__form, .gh-panel .gh-chat__note {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+}
+
+/* Espacement net entre le fil et les puces de questions */
+.gh-panel .gh-chat__chips { border-top: 1px solid rgba(15,23,42,.06); padding-top: 10px; margin-top: 2px; }
+.gh-panel .gh-chat__body { margin-bottom: 2px; }
+.gh-panel .gh-chat__form { margin-top: 4px; }
