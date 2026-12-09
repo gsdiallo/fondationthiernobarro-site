@@ -726,3 +726,380 @@ body.nav-open { overflow: hidden; }
   .site-header .brand__name { font-size: .88rem; }
   .site-header .nav__link { padding: 0 9px !important; font-size: .8rem !important; }
 }
+
+/* ==========================================================================
+   Bandeau v2 — encore plus d'air entre le logo et le menu : le bloc logo
+   garde sa largeur, le menu reste centré, et un écart de 96 px (64 px en
+   tablette) sépare le bloc logo du premier lien.
+   ========================================================================== */
+@media (min-width: 861px) {
+  .site-header .header__inner {
+    grid-template-columns: 300px minmax(0, 1fr) auto;
+    column-gap: 96px;
+  }
+  .site-header .nav { justify-self: center; column-gap: 4px; }
+  .site-header .nav__link { padding: 0 12px !important; }
+}
+@media (min-width: 861px) and (max-width: 1320px) {
+  .site-header .header__inner { grid-template-columns: 262px minmax(0, 1fr) auto; column-gap: 64px; }
+}
+@media (min-width: 861px) and (max-width: 1080px) {
+  .site-header .header__inner { grid-template-columns: 60px minmax(0, 1fr) auto; column-gap: 40px; }
+}
+
+/* ==========================================================================
+   Largeurs de panneau selon la richesse de la rubrique
+   Large 900 px (data-panel="wide") — deux colonnes denses + carte.
+   Moyen 700 px (data-panel="medium") — deux colonnes courantes.
+   Standard 640 px (data-panel="standard") — colonne unique, textes courts.
+   ========================================================================== */
+@media (min-width: 861px) {
+  .site-header .nav .nav__panel { width: min(700px, 86vw) !important; }
+  .site-header .nav .nav__panel[data-panel="medium"] { width: min(700px, 86vw) !important; }
+  .site-header .nav .nav__panel[data-panel="wide"] { width: min(900px, 86vw) !important; }
+  .site-header .nav .nav__panel[data-panel="wide"] > .nav__links { grid-template-columns: 1fr 1fr; }
+  .site-header .nav .nav__panel[data-panel="standard"],
+  .site-header .nav .nav__panel.nav__panel--sm {
+    width: min(640px, 78vw) !important;
+    grid-template-columns: minmax(0, 1fr) 218px;
+  }
+  .site-header .nav .nav__panel[data-panel="standard"] > .nav__links,
+  .site-header .nav .nav__panel.nav__panel--sm > .nav__links {
+    grid-template-columns: 1fr;
+  }
+  .site-header .nav .nav__panel[data-panel="standard"] .nav__group { grid-column: 1; }
+  .site-header .nav .nav__panel[data-panel="standard"] .nav__all { grid-column: 1; }
+}
+
+/* ==========================================================================
+   Correctifs largeurs
+   — le bloc logo occupe une largeur fixe, le menu se cale après lui avec
+     un écart de 96 px ; jamais moins de 48 px même sur écran moyen ;
+   — le panneau Large répartit réellement ses liens en deux colonnes ;
+   — aucun panneau ne sort de la fenêtre (max-width + centrage borné).
+   ========================================================================== */
+@media (min-width: 861px) {
+  .site-header .header__inner {
+    grid-template-columns: minmax(220px, 300px) minmax(0, 1fr) auto;
+    column-gap: 96px;
+  }
+  .site-header .brand { width: 300px; }
+  .site-header .nav {
+    justify-self: start;
+    margin-left: 96px;
+    column-gap: 4px;
+  }
+  .site-header .nav__link { padding: 0 12px !important; }
+  .site-header .nav .nav__panel {
+    left: clamp(var(--panel-w, 700px) / 2, 50% - 0px, 100% - var(--panel-w, 700px) / 2);
+  }
+}
+@media (min-width: 861px) and (max-width: 1360px) {
+  .site-header .header__inner { grid-template-columns: minmax(210px, 262px) minmax(0, 1fr) auto; column-gap: 64px; }
+  .site-header .brand { width: 262px; }
+  .site-header .nav { margin-left: 64px; }
+}
+@media (min-width: 861px) and (max-width: 1180px) {
+  .site-header .header__inner { grid-template-columns: 60px minmax(0, 1fr) auto; column-gap: 40px; }
+  .site-header .brand { width: 60px; }
+  .site-header .nav { margin-left: 40px; }
+}
+
+
+
+
+/* ==========================================================================
+   Bandeau v3 — logo sur deux lignes (≈ 300 px), menus courts, actions à droite.
+   Le menu occupe la largeur restante, plafonnée à 1180 px.
+   ========================================================================== */
+@media (min-width: 861px) {
+  .site-header .header__inner {
+    grid-template-columns: auto minmax(0, 1180px) auto;
+    justify-content: space-between;
+    column-gap: 96px;
+  }
+  .site-header .brand { flex: none; width: auto; max-width: 300px; }
+  .site-header .brand__name { white-space: normal; line-height: 1.12; }
+  .site-header .nav { justify-self: center; margin: 0; width: max-content; max-width: 100%; column-gap: 10px; }
+  .site-header .nav__link { padding: 0 13px !important; }
+  .site-header .nav__link .chev { display: inline-block; width: 11px; height: 11px; margin-left: 2px; }
+}
+@media (min-width: 861px) and (max-width: 1240px) {
+  .site-header .header__inner { column-gap: 48px; }
+  .site-header .header__search { width: 40px; padding: 0; justify-content: center; border-radius: 50%; }
+  .site-header .header__search span { display: none; }
+  .site-header .nav__link { padding: 0 10px !important; font-size: .8rem !important; }
+}
+@media (min-width: 861px) and (max-width: 1080px) {
+  .site-header .nav__link { padding: 0 7px !important; font-size: .76rem !important; }
+}
+
+/* ==========================================================================
+   Bandeau définitif — fixe en haut de la page (la page défile dessous).
+   ========================================================================== */
+.site-header,
+.site-header.is-scrolled,
+.site-header.is-solid,
+.site-header[data-compact],
+.site-header.is-compact {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 300;
+  background: var(--paper) !important;
+  border-bottom: 1px solid var(--line);
+}
+body { padding-top: var(--header-h, 78px); }
+@media (max-width: 860px) { body { padding-top: var(--header-h, 68px); } }
+.hero--full, .page-hero { margin-top: 0; }
+
+/* Largeur du bloc logo : 290 px de texte maximum, deux lignes */
+@media (min-width: 861px) {
+  .site-header .brand { width: auto !important; flex: 0 0 auto !important; max-width: 290px !important; }
+  .site-header .brand__text { max-width: 228px; }
+  .site-header .brand__name { font-size: .92rem !important; line-height: 1.12 !important; }
+  .site-header .nav { flex: 0 0 auto; }
+}
+
+/* Panneaux : jamais hors de la fenêtre (8 px de marge de sécurité) */
+@media (min-width: 861px) {
+  .site-header .nav .nav__panel {
+    max-width: calc(100vw - 16px) !important;
+  }
+}
+
+/* ==========================================================================
+   Bandeau en deux rangées — logo et actions en haut, menu sur toute la
+   largeur en dessous (le menu peut aller jusqu'à 1180 px sans jamais
+   écraser le logo ni le bouton).
+   ========================================================================== */
+@media (min-width: 1400px) and (max-width: 0px) {
+  .site-header .header__inner {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 32px;
+    row-gap: 0;
+    padding-inline: var(--gutter);
+    padding-block: 10px 0;
+    max-width: var(--container);
+    margin-inline: auto;
+    background: var(--paper) !important;
+  }
+  .site-header .brand { grid-column: 1; grid-row: 1; max-width: none !important; }
+  .site-header .brand__text { max-width: none; }
+  .site-header .brand__name { font-size: .95rem !important; white-space: normal; }
+  .site-header .header__actions { grid-column: 2; grid-row: 1; justify-self: end; }
+  .site-header .nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: start;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    width: 100% !important;
+    max-width: 1180px !important;
+    margin: 4px 0 0 !important;
+    padding: 0 0 6px !important;
+    column-gap: 6px;
+    border-top: 1px solid var(--line);
+  }
+  .site-header .nav__item { position: relative; }
+  .site-header .nav__link { padding: 0 12px !important; height: 44px !important; font-size: .875rem !important; }
+  .site-header .nav .nav__panel { top: calc(100% + 6px) !important; }
+}
+@media (min-width: 861px) and (max-width: 1240px) {
+  .site-header .nav__link { padding: 0 10px !important; font-size: .84rem !important; }
+}
+
+/* ==========================================================================
+   Panneau Large — deux colonnes réelles + carte
+   ========================================================================== */
+@media (min-width: 861px) {
+  .site-header .nav .nav__panel[data-panel="wide"] {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 218px;
+    grid-template-rows: auto;
+    column-gap: 18px;
+    align-items: start;
+  }
+  .site-header .nav .nav__panel[data-panel="wide"] > .nav__links {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    grid-column: 1 / 3;
+    grid-row: 1;
+    column-gap: 10px;
+    align-content: start;
+  }
+  /* deux colonnes de contenu, quel que soit le nombre de .nav__col */
+  .site-header .nav .nav__panel[data-panel="wide"] > .nav__links > .nav__col {
+    display: contents;
+  }
+  .site-header .nav .nav__panel[data-panel="wide"] > .nav__links .nav__group,
+  .site-header .nav .nav__panel[data-panel="wide"] > .nav__links > .nav__col:first-child .nav__group,
+  .site-header .nav .nav__panel[data-panel="wide"] > .nav__links > .nav__col:first-child a {
+    grid-column: 1;
+  }
+  .site-header .nav .nav__panel[data-panel="wide"] > .nav__links > .nav__col + .nav__col .nav__group,
+  .site-header .nav .nav__panel[data-panel="wide"] > .nav__links > .nav__col + .nav__col a {
+    grid-column: 2;
+  }
+  .site-header .nav .nav__panel[data-panel="wide"] > .nav__links .nav__col + .nav__col .nav__group { grid-row: 1; }
+  .site-header .nav .nav__panel[data-panel="wide"] > .nav__links > .nav__col + .nav__col a:first-of-type { grid-row: 2; }
+  .site-header .nav .nav__panel[data-panel="wide"] > .nav__links .nav__group { grid-column: 1; margin: 4px 12px 4px; }
+  .site-header .nav .nav__panel[data-panel="wide"] > .nav__links > .nav__col + .nav__col .nav__group { margin-left: 0; grid-column: 2; }
+  .site-header .nav .nav__panel[data-panel="wide"] > .nav__links .nav__all {
+    grid-column: 1 / -1;
+    margin-top: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+  .site-header .nav .nav__panel[data-panel="wide"] > .nav__column {
+    grid-column: 3;
+    grid-row: 1;
+    position: static !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    display: flex !important;
+    align-items: stretch;
+    align-self: stretch;
+    height: auto !important;
+    min-height: 0;
+  }
+  .site-header .nav .nav__panel[data-panel="wide"] .nav__promo { height: 100% !important; min-height: 0 !important; }
+  .site-header .nav .nav__panel[data-panel="wide"] { padding-right: 16px; }
+}
+
+/* ==========================================================================
+   Bandeau définitif — UNE SEULE RANGÉE (choix validé).
+   logo deux lignes (~250 px) · menu (jusqu'à 1180 px) · recherche · FR ·
+   bouton « Soutenir ». Bandeau fixe, contenu décalé de sa hauteur.
+   ========================================================================== */
+@media (min-width: 861px) {
+  .site-header .header__inner {
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1180px) auto;
+    grid-template-rows: auto;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 28px;
+    min-height: 78px !important;
+    padding-block: 0 !important;
+    padding-inline: var(--gutter);
+    max-width: var(--container);
+    margin-inline: auto;
+    background: var(--paper) !important;
+  }
+  .site-header .brand {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    max-width: 262px !important;
+    gap: 12px;
+  }
+  .site-header .brand__mark { width: 42px !important; height: 42px !important; }
+  .site-header .brand__text { max-width: 196px; }
+  .site-header .brand__name { font-size: .82rem !important; line-height: 1.14 !important; white-space: normal !important; letter-spacing: .03em !important; }
+  .site-header .brand__tag { font-size: .54rem !important; letter-spacing: .1em !important; }
+  .site-header .nav {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    justify-self: center;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    flex-wrap: nowrap !important;
+    width: max-content !important;
+    max-width: 1180px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    column-gap: 4px;
+    border-top: 0 !important;
+  }
+  .site-header .nav__link { padding: 0 9px !important; height: 44px !important; font-size: .92rem !important; }
+  .site-header .header__actions { grid-column: 3 !important; grid-row: 1 !important; justify-self: end; gap: 8px; }
+  .site-header .btn--sm { padding: 0 16px !important; font-size: .84rem !important; }
+  .site-header .header__search { display: inline-flex !important; }
+  .site-header .lang-switch { display: inline-grid !important; }
+  .site-header .nav .nav__panel { top: calc(100% + 4px) !important; }
+}
+@media (min-width: 861px) and (max-width: 1320px) {
+  .site-header .header__inner { column-gap: 18px; }
+  .site-header .brand { max-width: 232px !important; }
+  .site-header .brand__text { max-width: 168px; }
+  .site-header .nav__link { padding: 0 7px !important; font-size: .84rem !important; }
+  .site-header .header__search { width: 40px !important; padding: 0 !important; justify-content: center; border-radius: 50%; }
+  .site-header .header__search span { display: none; }
+  .site-header .btn--sm { padding: 0 12px !important; }
+}
+@media (min-width: 861px) and (max-width: 1120px) {
+  .site-header .lang-switch { display: none !important; }
+}
+
+/* ==========================================================================
+   Épinglage strict du bandeau (fixe, jamais translaté, jamais rétréci)
+   ========================================================================== */
+.site-header,
+.site-header.is-scrolled,
+.site-header.is-solid,
+.site-header.is-compact,
+.site-header[data-compact] {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  transform: none !important;
+  translate: none !important;
+  margin-top: 0 !important;
+  min-height: 0 !important;
+  will-change: auto;
+}
+.site-header .header__inner {
+  min-height: 78px;
+}
+body { padding-top: var(--header-h, 88px) !important; }
+
+/* ==========================================================================
+   Bandeau épinglé — hauteur compacte et éléments non essentiels masqués
+   dès que la largeur manque, pour rester sur UNE seule rangée.
+   ========================================================================== */
+.site-header .header__inner {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  min-height: 0 !important;
+  height: 64px !important;
+  padding-block: 0 !important;
+  gap: 16px;
+}
+.site-header .brand { flex: 0 0 auto !important; max-width: 240px !important; }
+.site-header .brand__mark { width: 38px !important; height: 38px !important; }
+.site-header .brand__text { max-width: 186px; }
+.site-header .brand__name { font-size: .78rem !important; line-height: 1.12 !important; }
+.site-header .brand__tag { font-size: .5rem !important; }
+.site-header .nav { flex: 0 1 auto !important; min-width: 0; column-gap: 2px; }
+.site-header .nav__link { padding: 0 8px !important; height: 40px !important; font-size: .88rem !important; }
+.site-header .header__actions { flex: 0 0 auto !important; gap: 8px !important; margin: 0 !important; }
+.site-header .header__search { height: 34px !important; padding: 0 12px !important; font-size: .74rem !important; }
+.site-header .lang-switch { width: 34px; height: 34px; font-size: .66rem; }
+.site-header .btn--sm { height: 38px !important; padding: 0 14px !important; font-size: .8rem !important; }
+@media (min-width: 861px) and (max-width: 1360px) {
+  .site-header .header__inner { gap: 12px; }
+  .site-header .brand { max-width: 210px !important; }
+  .site-header .brand__text { max-width: 158px; }
+  .site-header .nav__link { padding: 0 6px !important; font-size: .82rem !important; }
+}
+@media (min-width: 861px) and (max-width: 1220px) {
+  .site-header .brand { max-width: 66px !important; }
+  .site-header .brand__text { display: none !important; }
+  .site-header .header__search { width: 34px !important; padding: 0 !important; justify-content: center; border-radius: 50%; }
+  .site-header .header__search span { display: none; }
+  .site-header .lang-switch { display: none !important; }
+  .site-header .nav__link { font-size: .78rem !important; padding: 0 5px !important; }
+}
+body { padding-top: 64px !important; }
+@media (max-width: 860px) { body { padding-top: 64px !important; } }

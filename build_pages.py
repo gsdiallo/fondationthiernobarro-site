@@ -179,7 +179,13 @@ def nav_html(current):
             entry["all"][1], entry["all"][0], icon("arrow"))
         img, em, strong, sub = entry["promo"]
         panel_cls = "nav__panel nav__panel--sm" if entry["cols"] == 1 else "nav__panel"
+        # largeur du panneau selon le contenu de la rubrique
+        PANEL_SIZE = {"Programmes": "wide", "La Fondation": "medium",
+                      "Impact": "medium", "Agir": "medium", "Actualités": "standard"}
+        panel_size = entry.get("panel") or PANEL_SIZE.get(entry["label"], "medium")
         links_cls = "nav__links nav__links--single" if len(entry["groups"]) == 1 else "nav__links"
+        NAV_SHORT = {"La Fondation": "Fondation"}
+        nav_label = NAV_SHORT.get(entry["label"], entry["label"])
         promo = (
             '<a class="nav__promo" href="%s" tabindex="0">'
             '<img src="assets/img/%s" alt="" loading="lazy">'
@@ -188,15 +194,18 @@ def nav_html(current):
         ) % (entry["href"], img, em, strong, sub)
         items.append(
             '<div class="nav__item has-panel" data-has-panel role="none" tabindex="0">'
-            '<a class="nav__link" href="%s" role="menuitem" aria-haspopup="true" aria-expanded="false"%s>%s%s</a>'
-            '<div class="%s" role="menu" aria-label="%s">'
-            '<div class="nav__links">%s</div>%s</div></div>' % (
+            '<a class="nav__link" href="%s" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-label="%s"%s>%s%s</a>'
+            '<div class="%s" data-panel="%s" role="menu" aria-label="%s">'
+            '<div class="%s">%s</div>%s</div></div>' % (
             entry["href"],
-            ' aria-current="page"' if is_current else "",
             entry["label"],
+            ' aria-current="page"' if is_current else "",
+            nav_label,
             icon("chevron-down", "chev"),
             panel_cls,
+            panel_size,
             entry["label"],
+            links_cls,
             groups,
             promo and ('<div class="nav__column">' + promo + '</div>') or '',
         ))
@@ -237,7 +246,7 @@ def header_html(current):
     <div class="header__actions">
       <a class="header__search" href="contact.html#formulaire" aria-label="Rechercher / contacter">%(sicon)s<span>Rechercher</span></a>
       <a class="lang-switch" href="https://fondationthiernobarro.org/" hreflang="fr" lang="fr">FR</a>
-      <a class="btn btn--ochre btn--sm" href="agir.html">Soutenir la Fondation %(arrow)s</a>
+      <a class="btn btn--ochre btn--sm" href="agir.html">Soutenir %(arrow)s</a>
       <button class="menu-toggle" id="menu-burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Ouvrir le menu">
         %(menu)s%(close)s
       </button>

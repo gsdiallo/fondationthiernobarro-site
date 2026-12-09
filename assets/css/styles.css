@@ -2482,3 +2482,42 @@ a.method-card:hover .link-arrow { color: var(--ochre-deep); }
 .offers-dl .icon { flex: 0 0 auto; width: 16px; height: 16px; color: var(--ochre-deep) }
 .offers-dl a { color: var(--ochre-deep); font-weight: 600; border-bottom: 1px solid rgba(143,90,51,.35); padding-bottom: 1px }
 .offers-dl a:hover { border-bottom-color: var(--ochre-deep) }
+
+/* ==========================================================================
+   Listes numérotées — gabarit réellement utilisé par le site
+   ========================================================================== */
+.num-list li,
+ul.num-list > li {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  column-gap: 18px;
+  align-items: start;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+  margin: 0;
+  min-width: 0;
+}
+.num-list li > div { min-width: 0; }
+.num-item__index {
+  display: block;
+  font-family: var(--font-display);
+  font-size: .95rem;
+  line-height: 1.4;
+  color: var(--ochre-deep);
+  font-variant-numeric: tabular-nums;
+}
+.num-item__title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+.num-list li p { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.6; max-width: 68ch; }
+.num-list li::before { content: none !important; counter-increment: none !important; }
+.section--ink .num-list li { border-color: var(--line-dark); }
+.section--ink .num-item__title { color: var(--sand); }
+@media (max-width: 560px) {
+  .num-list li, ul.num-list > li { grid-template-columns: 30px minmax(0, 1fr); column-gap: 12px; }
+}

@@ -173,8 +173,7 @@ def render_home():
         % (href, icon(ic), title, text, icon("arrow"))
         for ic, title, text, href in DOMAINES)
     pilliers = "".join(
-        '<li class="num-item reveal"><span class="num-item__index">%s</span>'
-        '<div><span class="num-item__title">%s</span><p>%s</p></div></li>' % (n, t, d) for n, t, d in PILLIERS)
+        '<li class="reveal"><div><h3>%s</h3><p>%s</p></div></li>' % (t, d) for _n, t, d in PILLIERS)
 
     body = """
 <section class="hero hero--full">

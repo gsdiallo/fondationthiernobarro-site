@@ -94,6 +94,15 @@
     if (!window.matchMedia("(max-width: 860px)").matches) setMenu(false);
   });
 
+  function setHeaderHeight() {
+    if (!header) return;
+    document.documentElement.style.setProperty("--header-h", header.offsetHeight + "px");
+  }
+  setHeaderHeight();
+  window.addEventListener("resize", setHeaderHeight);
+  window.addEventListener("load", setHeaderHeight);
+  if (header && window.ResizeObserver) new ResizeObserver(setHeaderHeight).observe(header);
+
   if (header) {
     var onScroll = function () { header.classList.toggle("is-scrolled", window.scrollY > 10); };
     onScroll();
