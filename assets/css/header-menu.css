@@ -693,3 +693,36 @@ body.nav-open { overflow: hidden; }
   }
   .site-header .nav { top: 68px !important; height: calc(100vh - 68px) !important; z-index: 510 !important; }
 }
+
+/* ==========================================================================
+   Bandeau : respiration logo / menu (référence GoHUB : logo à gauche,
+   menu centré, actions à droite). Le bloc logo ne colle plus au premier lien.
+   ========================================================================== */
+@media (min-width: 861px) {
+  .site-header .header__inner {
+    grid-template-columns: 300px 1fr auto;
+    column-gap: 48px;
+  }
+  .site-header .brand {
+    max-width: none;
+    gap: 16px;
+    padding-right: 0;
+  }
+  .site-header .brand__name {
+    white-space: nowrap;
+    max-width: none;
+  }
+  .site-header .nav {
+    justify-self: center;
+    column-gap: 6px;
+  }
+  .site-header .nav__link {
+    padding: 0 12px !important;
+    font-size: .84rem !important;
+  }
+}
+@media (min-width: 861px) and (max-width: 1280px) {
+  .site-header .header__inner { grid-template-columns: 250px 1fr auto; column-gap: 28px; }
+  .site-header .brand__name { font-size: .88rem; }
+  .site-header .nav__link { padding: 0 9px !important; font-size: .8rem !important; }
+}

@@ -286,3 +286,28 @@
 .gh-chat__note { font-size: .58rem !important; line-height: 1.35 !important; margin: 5px 22px 10px !important; white-space: normal; }
 .gh-chat__head .gh-chat__meta span { font-size: .66rem; }
 .gh-chat__chips { padding-bottom: 6px; }
+
+/* ==========================================================================
+   Lanceur déplaçable : curseur main, halo au survol, ombre pendant le geste.
+   Une fois déplacé, sa position (left/top) est posée en ligne par le script.
+   ========================================================================== */
+.gh-launcher {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: left, top;
+}
+.gh-launcher img { -webkit-user-drag: none; user-drag: none; pointer-events: none; }
+.gh-launcher__label { pointer-events: none; }
+.gh-launcher:hover { transform: none; }
+.gh-launcher:not(.is-in) { cursor: default; }
+.gh-launcher.is-dragging { cursor: grabbing; z-index: 95; }
+.gh-launcher.is-dragging img {
+  transform: scale(1.04) translateY(-2px);
+  filter: drop-shadow(0 22px 26px rgba(15, 23, 42, .5));
+}
+body.gh-dragging, body.gh-dragging * { cursor: grabbing !important; user-select: none !important; }
+@media (max-width: 860px) {
+  .gh-launcher { left: 10px; bottom: 12px; }
+}

@@ -189,9 +189,9 @@ def render_home():
       <a class="btn btn--outline-light" href="programmes.html">Découvrir nos programmes</a>
     </div>
     <ul class="hero__facts">
-      <li>%(check)s Reconnue d'utilité publique (décret de 2014)</li>
-      <li>%(check)s Accord de siège avec l'État du Sénégal (2021)</li>
-      <li>%(check)s Une œuvre familiale depuis 1894</li>
+      <li><svg class="icon icon-star" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg> Reconnue d'utilité publique (décret de 2014)</li>
+      <li><svg class="icon icon-medal" aria-hidden="true" focusable="false"><use href="#i-medal"></use></svg> Accord de siège avec l'État du Sénégal (2021)</li>
+      <li><svg class="icon icon-feather" aria-hidden="true" focusable="false"><use href="#i-feather"></use></svg> Une œuvre familiale depuis 1894</li>
     </ul>
   </div>
   <span class="hero__scroll" aria-hidden="true">Défiler</span>

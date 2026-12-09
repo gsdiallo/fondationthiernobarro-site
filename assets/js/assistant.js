@@ -190,7 +190,10 @@
     launcher.focus({ preventScroll: true });
   }
 
-  launcher.addEventListener("click", open);
+  launcher.addEventListener("click", function (e) {
+    if (dragged) { e.preventDefault(); return; }
+    open();
+  });
   panel.querySelector(".gh-chat__close").addEventListener("click", close);
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && panel.classList.contains("is-open")) close();
@@ -214,6 +217,92 @@
       say(q);
     });
   }
+
+  /* ------------------------------------------------------ glisser-déposer */
+  var POS_KEY = "ftab.assistant.pos";
+  var drag = null;
+  var dragged = false;
+
+  function clamp(v, min, max) { return Math.min(Math.max(v, min), max); }
+
+  function placeLauncher(x, y) {
+    launcher.style.left = clamp(x, 6, window.innerWidth - launcher.offsetWidth - 6) + "px";
+    launcher.style.top = clamp(y, 6, window.innerHeight - launcher.offsetHeight - 6) + "px";
+    launcher.style.right = "auto";
+    launcher.style.bottom = "auto";
+  }
+
+  function savePos() {
+    var r = launcher.getBoundingClientRect();
+    try { window.localStorage.setItem(POS_KEY, JSON.stringify({ x: r.left, y: r.top, w: window.innerWidth, h: window.innerHeight })); } catch (e) {}
+  }
+
+  function restorePos() {
+    var raw;
+    try { raw = window.localStorage.getItem(POS_KEY); } catch (e) { raw = null; }
+    if (!raw) return;
+    try {
+      var p = JSON.parse(raw);
+      // garde la position relative à la fenêtre (si la taille a changé)
+      var x = p.x + (window.innerWidth - p.w) * 0;
+      var y = p.y;
+      if (window.innerWidth < 861) x = Math.min(p.x, window.innerWidth - launcher.offsetWidth - 6);
+      placeLauncher(x, y);
+    } catch (e) {}
+  }
+
+  launcher.style.touchAction = "none";
+
+  launcher.addEventListener("pointerdown", function (e) {
+    if (e.button !== undefined && e.button !== 0) return;
+    var r = launcher.getBoundingClientRect();
+    drag = {
+      id: e.pointerId,
+      dx: e.clientX - r.left,
+      dy: e.clientY - r.top,
+      x0: e.clientX,
+      y0: e.clientY,
+      moved: false
+    };
+    dragged = false;
+    try { launcher.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+
+  launcher.addEventListener("pointermove", function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var dist = Math.abs(e.clientX - drag.x0) + Math.abs(e.clientY - drag.y0);
+    if (!drag.moved && dist < 6) return;
+    drag.moved = true;
+    dragged = true;
+    launcher.classList.add("is-dragging");
+    document.body.classList.add("gh-dragging");
+    placeLauncher(e.clientX - drag.dx, e.clientY - drag.dy);
+    e.preventDefault();
+  });
+
+  function endDrag(e) {
+    if (!drag || (e && e.pointerId !== drag.id)) return;
+    var moved = drag.moved;
+    drag = null;
+    launcher.classList.remove("is-dragging");
+    document.body.classList.remove("gh-dragging");
+    if (moved) {
+      savePos();
+      // le relâchement ne déclenche pas l'ouverture
+      window.setTimeout(function () { dragged = false; }, 60);
+    }
+  }
+  launcher.addEventListener("pointerup", endDrag);
+  launcher.addEventListener("pointercancel", endDrag);
+
+  window.addEventListener("resize", function () {
+    if (launcher.style.left) {
+      var r = launcher.getBoundingClientRect();
+      placeLauncher(r.left, r.top);
+    }
+  });
+
+  restorePos();
 
   /* ------------------------------------------------------- apparition 6 s */
   function reveal() {

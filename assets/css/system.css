@@ -987,3 +987,25 @@ body.gh-open { overflow: hidden; }
 }
 .nav .nav__panel .nav__links > .nav__col > a > strong,
 .nav .nav__panel .nav__links > .nav__col > a > span { display: block; width: auto; }
+
+/* Repères du hero : icônes sans case cochée (étoile, sceau, plume) */
+.hero__meta .icon, .hero .hero__meta svg {
+  width: 15px;
+  height: 15px;
+  color: var(--ochre-soft);
+  stroke: var(--ochre-soft);
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hero__meta svg[href="#i-star"], .hero__meta svg.icon-star { fill: var(--ochre-soft); stroke: none; }
+.hero--full .hero__meta li { gap: 8px; }
+
+/* Repères du hero : la couleur de la marque vient du parent, pas du SVG */
+.hero__facts .icon-star { fill: currentColor !important; stroke: none !important; }
+.hero__facts .icon-medal, .hero__facts .icon-feather {
+  fill: none !important; stroke: currentColor !important;
+  stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+}
+.hero__facts .icon-check { display: none; }
