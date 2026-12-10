@@ -2620,3 +2620,12 @@ html body > .site-header .brand { background-color: transparent !important; }
 /* Le contenu de la fiche ne doit plus imposer la couleur/typo des paragraphes aux boutons. */
 .team-modal a.btn { color: var(--sand) !important; font-size: .8rem; letter-spacing: .04em; }
 .team-modal .btn--outline { color: var(--navy) !important; }
+
+/* dialogue natif : centrage explicite (la fenêtre est positionnée par la couche superposée),
+   ouverture/fermeture animées quand le navigateur le permet. */
+.team-modal { margin: auto; inset: 0; }
+.team-modal[open] { animation: teamModalIn .32s var(--ease) both; }
+.team-modal::backdrop { animation: teamBackdropIn .32s ease both; }
+@keyframes teamModalIn { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes teamBackdropIn { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .team-modal[open], .team-modal::backdrop { animation: none; } }
