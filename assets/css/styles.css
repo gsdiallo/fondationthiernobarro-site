@@ -2650,3 +2650,10 @@ html body > .site-header .brand { background-color: transparent !important; }
    pendant l'ouverture (le navigateur ancre la fiche au centre de la vue). */
 html:has(dialog.team-modal[open]) { scroll-behavior: auto !important; }
 body.has-team-modal { scroll-behavior: auto !important; }
+
+/* BANDEAU : l'emblème ne doit jamais déborder sous la barre (zone hero).
+   Le bandeau prend la hauteur de la composition du logo, avec un minimum. */
+html body > .site-header { display: flex; align-items: center; }
+html body > .site-header .header__inner { height: auto; min-height: var(--header-h); align-items: center; }
+html body > .site-header .brand__lockup { display: block; height: auto; max-height: 88px; }
+html body > .site-header { min-height: var(--header-h); }

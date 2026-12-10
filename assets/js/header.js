@@ -184,8 +184,9 @@
   }
 
   /* hauteur réelle du bandeau exposée au reste du site */
+  // minimum de 76 px : l'emblème (65 px) reste dans la barre, sans déborder sur la zone hero
   function setHeaderHeight() {
-    root.style.setProperty("--header-h", header.offsetHeight + "px");
+    root.style.setProperty("--header-h", Math.max(76, header.offsetHeight) + "px");
   }
   setHeaderHeight();
   window.addEventListener("resize", setHeaderHeight);
