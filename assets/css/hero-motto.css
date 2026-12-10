@@ -1,0 +1,17 @@
+/* DEVISE DU HERO : « À l'honneur de la nation ».
+   Calligraphiée en vert, comme sur l'emblème, sous le surtitre du hero. */
+.hero__motto {
+  display: block;
+  margin: 14px 0 10px;
+  font-family: var(--font-display, Georgia, serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.45rem, 1.05rem + 1.1vw, 2.15rem);
+  line-height: 1.2;
+  letter-spacing: .01em;
+  color: #4FCB86;
+  text-shadow: 0 2px 18px rgba(13, 40, 48, .35);
+}
+@media (max-width: 640px) {
+  .hero__motto { margin: 10px 0 8px; }
+}

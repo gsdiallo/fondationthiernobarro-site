@@ -1,4 +1,4 @@
-ASSET_V = '5.15'
+ASSET_V = '5.17'
 # -*- coding: utf-8 -*-
 """Contenu des pages du site Fondation Thierno Ahmad Barro.
 
@@ -195,6 +195,7 @@ def render_home():
   <img class="hero__bg" src="assets/img/photos/home-hero-main.jpg" alt="" fetchpriority="high">
   <div class="shell hero__inner">
     <span class="eyebrow eyebrow--light">%(kicker)s</span>
+    <p class="hero__motto">À l'honneur de la nation</p>
     <h1>Le soutien au D.E.F.I. <em>d'une éducation de qualité</em> pour tous nos enfants.</h1>
     <p class="hero__lede">Contribuer à l'amélioration des conditions de vie des couches défavorisées,
       à travers des actions humanitaires et des projets d'autonomisation.</p>
