@@ -22,6 +22,7 @@
   var store = "ftab.assistant";
   var greeted = false;
   var timer = null;
+  var bubbleTimer = null;
 
   /* ---------------------------------------------------------------- état */
   function readState() {
@@ -394,6 +395,12 @@
   function reveal() {
     launcher.classList.add("is-in");
     launcher.classList.add("is-talking");
+    /* le message d'accueil s'efface de lui-même : la visiteuse a compris */
+    window.clearTimeout(bubbleTimer);
+    bubbleTimer = window.setTimeout(function () {
+      launcher.classList.remove("is-talking");
+      launcher.classList.add("is-quiet");
+    }, parseInt(root.getAttribute("data-bubble") || "20000", 10));
     launcher.removeAttribute("aria-hidden");
   }
 
