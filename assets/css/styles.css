@@ -2629,3 +2629,24 @@ html body > .site-header .brand { background-color: transparent !important; }
 @keyframes teamModalIn { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
 @keyframes teamBackdropIn { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .team-modal[open], .team-modal::backdrop { animation: none; } }
+
+/* La fiche ne doit pas etre ramenee par la fenetre : elle est positionnee sur la vue (fixe),
+   et son ouverture ne touche pas au defilement de la page. */
+.team-modal, .team-modal[open] {
+  position: fixed;
+  inset: auto;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  overscroll-behavior: contain;
+}
+@keyframes teamModalIn { from { opacity: 0; transform: translate(-50%, calc(-50% + 10px)) scale(.985); } to { opacity: 1; transform: translate(-50%, -50%); } }
+@media (max-width: 700px) {
+  .team-modal, .team-modal[open] { max-height: 88dvh; }
+}
+
+/* Une fiche ouverte ne doit jamais provoquer de defilement : pas de defilement fluide
+   pendant l'ouverture (le navigateur ancre la fiche au centre de la vue). */
+html:has(dialog.team-modal[open]) { scroll-behavior: auto !important; }
+body.has-team-modal { scroll-behavior: auto !important; }

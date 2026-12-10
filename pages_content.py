@@ -1,4 +1,4 @@
-ASSET_V = '5.0'
+ASSET_V = '5.2'
 # -*- coding: utf-8 -*-
 """Contenu des pages du site Fondation Thierno Ahmad Barro.
 
@@ -456,7 +456,7 @@ def render_about():
         if k:
             media = '<img src="assets/img/team/%s.jpg" alt="%s" loading="lazy">' % (k, name)
             fiches.append(
-                '<dialog class="team-modal" id="%s" aria-labelledby="%s-t">'
+                '<dialog class="team-modal" id="%s" tabindex="-1" aria-labelledby="%s-t">'
                 '<button type="button" class="team-modal__close" data-modal-close aria-label="Fermer la fiche">%s</button>'
                 '<div class="team-modal__inner">'
                 '<figure class="team-member__media team-modal__photo"><img src="assets/img/team/%s.jpg" alt="%s"></figure>'
@@ -482,7 +482,7 @@ def render_about():
                 '</span></a></figure>'
                 % (slug, media, name, role, resp, icon("arrow")))
         fiches.append(
-            '<dialog class="team-modal" id="%s" aria-labelledby="%s-t">'
+            '<dialog class="team-modal" id="%s" tabindex="-1" aria-labelledby="%s-t">'
             '<button type="button" class="team-modal__close" data-modal-close aria-label="Fermer la fiche">%s</button>'
             '<div class="team-modal__inner"><div class="team-modal__body">'
             '<p class="team-modal__org">%s</p>'
