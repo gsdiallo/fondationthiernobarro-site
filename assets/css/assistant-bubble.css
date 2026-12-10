@@ -59,6 +59,58 @@
 /* quand le panneau est ouvert, la bulle laisse la place */
 .gh-launcher.is-open .gh-launcher__bubble { opacity: 0; visibility: hidden; transition: opacity .2s ease; }
 
+/* Après son premier passage, le message se tait : il ne revient qu'au survol
+   (ou au clavier) — la visiteuse comprend le message du premier coup d'œil. */
+.gh-launcher.is-quiet .gh-launcher__bubble {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .2s ease, visibility 0s linear .2s;
+}
+.gh-launcher.is-quiet:hover .gh-launcher__bubble,
+.gh-launcher.is-quiet:focus-visible .gh-launcher__bubble,
+.gh-launcher.is-quiet:focus-within .gh-launcher__bubble {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition: opacity .24s ease, transform .24s ease;
+}
+/* pendant le glisser, le message ne doit pas gêner */
+.gh-launcher.is-dragging .gh-launcher__bubble { opacity: 0 !important; visibility: hidden !important; }
+
+/* Selon la place choisie par le visiteur, la bulle bascule du bon côté
+   (comme un personnage qui se tourne vers le centre de l'écran). */
+.gh-launcher.is-flip .gh-launcher__bubble {
+  left: auto;
+  right: calc(100% - 26px);
+  border-radius: 16px 16px 6px 16px;
+  transform-origin: 94% 100%;
+}
+.gh-launcher.is-flip .gh-launcher__bubble::before {
+  left: auto;
+  right: -7px;
+  transform: rotate(225deg);
+}
+/* près du bord haut : la bulle s'ouvre SOUS le visage */
+.gh-launcher.is-below .gh-launcher__bubble {
+  bottom: auto;
+  top: 54px;
+  border-radius: 6px 16px 16px 16px;
+  transform-origin: 6% 0;
+}
+.gh-launcher.is-below.is-flip .gh-launcher__bubble { border-radius: 16px 6px 16px 16px; transform-origin: 94% 0; }
+.gh-launcher.is-below .gh-launcher__bubble::before {
+  bottom: auto;
+  top: -7px;
+  left: 18px;
+  border: 0;
+  border-right: 1px solid rgba(26, 76, 89, .14);
+  border-bottom: 1px solid rgba(26, 76, 89, .14);
+  transform: rotate(225deg);
+}
+.gh-launcher.is-below.is-flip .gh-launcher__bubble::before { left: auto; right: 18px; transform: rotate(135deg); }
+
 @media (max-width: 720px) {
   .gh-launcher__bubble {
     left: 0;

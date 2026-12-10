@@ -313,14 +313,15 @@ body.gh-dragging, body.gh-dragging * { cursor: grabbing !important; user-select:
 }
 
 /* ==========================================================================
-   Assistante : épinglée en pixels depuis le haut de la fenêtre.
-   `top` est recalculé par assistant.js à partir de la hauteur réelle.
+   Assistante : positionnée en pixels par assistant.js.
+   Les valeurs ci-dessous ne servent QUE de repli : elles ne doivent pas
+   écraser le placement choisi par le visiteur (styles en ligne).
    ========================================================================== */
 html, body { overflow-x: clip; }
 .gh-launcher {
   position: fixed !important;
-  left: 20px !important;
-  top: calc(100vh - 262px) !important;
+  left: 20px;
+  top: calc(100vh - 262px);
   bottom: auto !important;
   transform: none !important;
   z-index: 400 !important;
@@ -328,8 +329,8 @@ html, body { overflow-x: clip; }
 .gh-launcher.is-in, .gh-launcher.is-dragging { transform: none !important; }
 .gh-panel {
   position: fixed !important;
-  left: 20px !important;
-  top: 110px !important;
+  left: 20px;
+  top: 110px;
   bottom: auto !important;
   width: 884px !important;
   height: 664px !important;
@@ -340,7 +341,7 @@ html, body { overflow-x: clip; }
 }
 .gh-panel.is-open { transform: none !important; }
 @media (max-width: 700px) {
-  .gh-launcher { top: calc(100vh - 180px) !important; width: 132px; height: 160px; }
+  .gh-launcher { left: 10px; width: 132px; height: 160px; }
   .gh-panel { left: 10px !important; top: 74px !important; width: calc(100vw - 20px) !important; height: calc(100vh - 88px) !important; }
 }
 

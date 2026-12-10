@@ -262,11 +262,39 @@
   var drag = null;
   var dragged = false;
 
-  function clamp(v, min, max) { return Math.min(Math.max(v, min), max); }
+  var clamp = function (v, min, max) { return Math.min(Math.max(v, min), max); };
+  var lastPlacement = null;
 
   var PANEL_W = 884, PANEL_H = 664, HEADER_H = 64;
 
   function freeAbove(h) { return h >= PANEL_H + 120; }
+
+  /* positionne la visiteuse à des coordonnées de fenêtre, en la gardant entière
+     à l'écran et sous le bandeau de navigation */
+  function placeLauncher(x, y) {
+    var w = launcher.offsetWidth || 168;
+    var h = launcher.offsetHeight || 202;
+    var maxX = window.innerWidth - w - 8;
+    var maxY = window.innerHeight - h - 8;
+    var px = clamp(x, 8, Math.max(8, maxX));
+    var py = clamp(y, 8, Math.max(8, maxY));
+    launcher.style.left = Math.round(px) + "px";
+    launcher.style.right = "auto";
+    launcher.style.top = Math.round(py) + "px";
+    launcher.style.bottom = "auto";
+    lastPlacement = { x: Math.round(px), y: Math.round(py) };
+    /* la bulle se place du côté où il reste de la place */
+    launcher.classList.toggle("is-flip", px + w + 240 > window.innerWidth);
+    launcher.classList.toggle("is-below", py < 250);
+    /* la conversation s'ouvre au-dessus de la visiteuse, à sa hauteur */
+    var pw = panel.offsetWidth || PANEL_W;
+    var ph = panel.offsetHeight || PANEL_H;
+    var left = clamp(px, 12, Math.max(12, window.innerWidth - pw - 12));
+    var top = py - ph - 14;
+    if (top < HEADER_H + 10) top = Math.min(py + h + 10, window.innerHeight - ph - 10);
+    panel.style.left = Math.round(left) + "px";
+    panel.style.top = Math.round(Math.max(10, top)) + "px";
+  }
 
   /* place le personnage en pixels depuis le haut de la fenêtre :
      - posture « debout » (ou « assise » si la place manque),
@@ -284,9 +312,32 @@
     panel.style.top = (standing ? HEADER_H + 46 : 12) + "px";
   }
 
+  /* a-t-on un choix enregistré qui tient encore à l'écran ? */
+  function hasSavedPos() {
+    var raw;
+    try { raw = window.localStorage.getItem(POS_KEY); } catch (e) { return false; }
+    if (!raw) return false;
+    try {
+      var p = JSON.parse(raw);
+      return typeof p.x === "number" && typeof p.y === "number" &&
+             p.x >= 0 && p.y >= 0 && p.y < window.innerHeight - 60 && p.x < window.innerWidth - 40;
+    } catch (e2) { return false; }
+  }
+
+  /* à la taille de la fenêtre, on remet la visiteuse à sa place choisie */
+  function keepOrAnchor() {
+    if (hasSavedPos()) restorePos();
+    else anchorLauncher();
+  }
+
   function savePos() {
-    var r = launcher.getBoundingClientRect();
-    try { window.localStorage.setItem(POS_KEY, JSON.stringify({ x: r.left, y: r.top, w: window.innerWidth, h: window.innerHeight })); } catch (e) {}
+    /* on lit la position posée (style inline) : la mesure par getBoundingClientRect
+       renvoie encore l'ancienne place si la mise en page n'a pas été rafraîchie. */
+    var raw = lastPlacement || {
+      x: parseFloat(launcher.style.left) || launcher.getBoundingClientRect().left,
+      y: parseFloat(launcher.style.top) || launcher.getBoundingClientRect().top
+    };
+    try { window.localStorage.setItem(POS_KEY, JSON.stringify({ x: Math.round(raw.x), y: Math.round(raw.y), w: window.innerWidth, h: window.innerHeight })); } catch (e) {}
   }
 
   function restorePos() {
@@ -305,6 +356,7 @@
       // garde la position relative à la fenêtre (si la taille a changé)
       var x = p.x + (window.innerWidth - p.w) * 0;
       var y = p.y;
+      // la position restaurée prime aussi sur la feuille de style
       if (window.innerWidth < 861) x = Math.min(p.x, window.innerWidth - launcher.offsetWidth - 6);
       placeLauncher(x, y);
     } catch (e) {}
@@ -362,6 +414,8 @@
     launcher.classList.remove("is-dragging");
     document.body.classList.remove("gh-dragging");
     if (moved) {
+      // on pose la position lâchée en ligne (elle prime sur la feuille de style)
+      if (lastPlacement) placeLauncher(lastPlacement.x, lastPlacement.y);
       savePos();
       // le relâchement ne déclenche pas l'ouverture
       window.setTimeout(function () { dragged = false; }, 60);
@@ -387,9 +441,9 @@
     });
   }
 
-  anchorLauncher();
-  window.addEventListener("resize", anchorLauncher);
-  window.addEventListener("orientationchange", anchorLauncher);
+  keepOrAnchor();
+  window.addEventListener("resize", keepOrAnchor);
+  window.addEventListener("orientationchange", keepOrAnchor);
 
   /* ------------------------------------------------------- apparition 6 s */
   function reveal() {
