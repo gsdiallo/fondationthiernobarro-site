@@ -1,0 +1,128 @@
+/* FRISE DU SIECLE : même jalon, deux tenues.
+   - grand écran : la ligne verticale ocre, laissant la chronologie respirer ;
+   - téléphone : chaque date devient une carte pleine largeur, avec sa pastille
+     numérotée — plus de colonne étroite où le texte retombait au mot près. */
+
+/* SUR TÉLÉPHONE, LE BLOC « IMAGE + TEXTE » PASSE EN UNE SEULE COLONNE.
+   Une règle tardive de la feuille principale (base de grille à deux colonnes,
+   sans media query) gagnait sur la mise en page mobile : la largeur restait
+   de deux colonnes et chaque colonne tombait à 160 px. */
+@media (max-width: 980px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 26px !important;
+  }
+  .split > * { min-width: 0; }
+}
+
+@media (max-width: 860px) {
+  .timeline {
+    padding-left: 0;
+    gap: 14px;
+    counter-reset: jalon;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 17px;
+    top: 26px;
+    bottom: 26px;
+    width: 2px;
+    background: linear-gradient(180deg, rgba(193, 134, 82, .55), rgba(193, 134, 82, .12));
+  }
+  .timeline__item {
+    position: relative;
+    display: block;
+    padding: 18px 20px 18px 54px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--paper, #fff);
+    box-shadow: 0 10px 24px rgba(26, 76, 89, .05);
+    counter-increment: jalon;
+  }
+  .timeline__item:last-child { border-bottom: 1px solid var(--line); }
+  /* pastille : la ligne passe sous la carte, le rond reste visible à gauche */
+  .timeline__item::before {
+    content: "";
+    position: absolute;
+    left: -44px;
+    top: 20px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--paper, #fff);
+    border: 2px solid var(--ochre);
+  }
+  .timeline__item strong {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-display, Georgia, serif);
+    font-size: 1.05rem;
+    letter-spacing: .04em;
+    color: var(--ochre-deep);
+    margin-bottom: 6px;
+  }
+  .timeline__item strong::after {
+    content: "";
+    flex: none;
+    width: 22px;
+    height: 1px;
+    margin-left: 10px;
+    background: currentColor;
+    opacity: .45;
+  }
+  .timeline__item p,
+  .timeline__item span {
+    display: block;
+    font-size: .95rem;
+    line-height: 1.55;
+    color: var(--ink-2);
+    margin: 0;
+    max-width: none;
+  }
+  .timeline__item div { display: block; }
+}
+
+/* CARTES D'ÉQUIPE SUR TÉLÉPHONE : une seule colonne, toutes de la même largeur.
+   Côte à côte, deux cartes de 169 px laissaient chaque ligne se terminer à une
+   hauteur différente (largeurs de grille 268 / 169 / 169 px). */
+@media (max-width: 640px) {
+  .team-levels { gap: 34px; }
+  .team-level:first-child .team-level__grid,
+  .team-level__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  /* présentation horizontale : portrait à gauche, texte à droite */
+  .team-member > a,
+  .team-member--open > .team-member__open {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+    padding: 12px;
+    background: var(--paper, #fff);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+  }
+  .team-member__media,
+  .team-member--open .team-member__media {
+    width: 104px;
+    height: 104px;
+    aspect-ratio: auto;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .team-member__media img { width: 100%; height: 100%; object-fit: cover; }
+  .team-member__body { padding: 0 !important; gap: 4px; min-width: 0; }
+  .team-member__name { font-size: 1.02rem !important; line-height: 1.25; }
+  .team-member__role, .team-member__line { font-size: .82rem !important; line-height: 1.4; }
+  .team-member__more { margin-top: 6px !important; font-size: .7rem !important; }
+}
+
+/* très petits écrans : on resserre les marges des cartes */
+@media (max-width: 420px) {
+  .timeline__item { padding: 16px 16px 16px 50px; }
+  .timeline__item::before { left: -40px; }
+  .timeline__item p, .timeline__item span { font-size: .92rem; }
+}
