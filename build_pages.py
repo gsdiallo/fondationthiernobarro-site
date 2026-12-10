@@ -262,10 +262,13 @@ def header_html(current):
 
 def assistant_html():
     return """
-<div class="gh" data-assistant data-delay="6000">
+<div class="gh" data-assistant data-delay="3000">
   <button class="gh-launcher" type="button" data-gh-launcher aria-expanded="false" aria-controls="gh-assistant" aria-label="Ouvrir l'assistante virtuelle" aria-hidden="true" tabindex="0">
     <img src="assets/img/assistant/animation.png" alt="" width="264" height="600" loading="lazy">
-    <span class="gh-launcher__label">Une question ? Je vous guide.</span>
+    <span class="gh-launcher__bubble" data-gh-bubble role="status">
+      <p>Bonjour, moi c'est <strong>Aminata</strong>, l'assistante virtuelle de la Fondation. Comment puis-je vous aider&nbsp;?</p>
+      <em>Cliquez pour me parler</em>
+    </span>
   </button>
   <section class="gh-panel" id="gh-assistant" data-gh-panel aria-hidden="true" aria-label="Assistante virtuelle de la Fondation" hidden>
     <div class="gh-panel__figure" aria-hidden="true">
@@ -397,12 +400,13 @@ def page(filename, title, description, body, current=None, extra_head=""):
 <link rel="preload" href="assets/fonts/Inter-normal-300_700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className = document.documentElement.className.replace("no-js","js");</script>
 <link rel="stylesheet" href="assets/css/fonts.css">
-  <link rel="stylesheet" href="assets/css/styles.css?v=5.7">
-  <link rel="stylesheet" href="assets/css/system.css?v=5.7">
-  <link rel="stylesheet" href="assets/css/header-menu.css?v=5.7">
-<link rel="stylesheet" href="assets/css/docs.css?v=5.7">
-  <script src="assets/js/header.js?v=5.7" defer></script>
-  <link rel="stylesheet" href="assets/css/assistant.css?v=5.7">
+  <link rel="stylesheet" href="assets/css/styles.css?v=5.8">
+  <link rel="stylesheet" href="assets/css/system.css?v=5.8">
+  <link rel="stylesheet" href="assets/css/header-menu.css?v=5.8">
+<link rel="stylesheet" href="assets/css/docs.css?v=5.8">
+  <script src="assets/js/header.js?v=5.8" defer></script>
+  <link rel="stylesheet" href="assets/css/assistant.css?v=5.8">
+<link rel="stylesheet" href="assets/css/assistant-bubble.css?v=5.8">
 %(extra)s
 </head>
 <body class="%(bodycls)s">
@@ -414,8 +418,8 @@ def page(filename, title, description, body, current=None, extra_head=""):
 </main>
 %(assistant)s
 %(footer)s
-<script src="assets/js/main.js?v=5.7" defer></script>
-<script src="assets/js/assistant.js?v=5.7" defer></script>
+<script src="assets/js/main.js?v=5.8" defer></script>
+<script src="assets/js/assistant.js?v=5.8" defer></script>
 </body>
 </html>
 """ % {

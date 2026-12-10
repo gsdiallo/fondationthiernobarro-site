@@ -188,9 +188,9 @@
   function greet() {
     if (greeted) return;
     greeted = true;
-    addMessage("Bonjour, je suis l'assistante virtuelle de la Fondation Thierno Ahmad Barro.", "bot");
+    addMessage("Bonjour, moi c'est Aminata, l'assistante virtuelle de la Fondation. Comment puis-je vous aider ?", "bot");
     window.setTimeout(function () {
-      addMessage("Je suis là pour vous guider : nos programmes, la façon de soutenir la Fondation, notre méthode d'impact, la gouvernance et le contact. Je peux aussi vous orienter vers la bonne page.", "bot");
+      addMessage("Je peux vous guider sur : nos programmes, la façon de soutenir la Fondation, notre méthode d'impact, la gouvernance et le contact. Je peux aussi vous orienter vers la bonne page.", "bot");
     }, 380);
   }
 
@@ -393,6 +393,7 @@
   /* ------------------------------------------------------- apparition 6 s */
   function reveal() {
     launcher.classList.add("is-in");
+    launcher.classList.add("is-talking");
     launcher.removeAttribute("aria-hidden");
   }
 
