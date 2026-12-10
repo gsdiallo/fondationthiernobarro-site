@@ -236,7 +236,7 @@ def header_html(current):
 <header class="site-header" data-header data-ftab-header>
   <div class="shell header__inner">
     <a class="brand" href="index.html" aria-label="{SITE_NAME} — accueil">
-      <img class="brand__mark" src="assets/img/logo.png" alt="" width="38" height="38">
+      <img class="brand__lockup" src="assets/img/logo-banniere.png" srcset="assets/img/logo-banniere@2x.png 2x" alt="Fondation Thierno Ahmad Barro" width="470" height="88">
       <span class="brand__text">
         <span class="brand__name">Fondation Thierno Ahmad Barro</span>
         <span class="brand__tag">Reconnue d'utilité publique · Sénégal</span>

@@ -18,7 +18,7 @@
   --header-h: 64px;
   --sans: "Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
   --serif: "Fraunces", Georgia, "Times New Roman", serif;
-  --ink: #0b1b33;
+  --ink: #1a4c59;
   --ink-soft: #2a3a52;
   --muted: #5c6577;
   --paper: #ffffff;
@@ -28,7 +28,7 @@
   --ochre: #bd8241;
   --ochre-soft: #e6c091;
   --radius: 16px;
-  --shadow-panel: 0 30px 70px -20px rgba(15, 27, 45, .28), 0 4px 16px rgba(15, 27, 45, .06);
+  --shadow-panel: 0 30px 70px -20px rgba(26, 76, 89, .28), 0 4px 16px rgba(26, 76, 89, .06);
 }
 
 /* =========================================================== 1. BANDEAU */
@@ -40,7 +40,7 @@
   height: var(--header-h);
   z-index: 500;
   background: var(--paper);
-  border-bottom: 1px solid rgba(11, 27, 51, .08);
+  border-bottom: 1px solid rgba(26, 76, 89, .08);
   font-family: var(--sans);
   transform: none;
 }
@@ -407,7 +407,7 @@ body.nav-open .site-header .menu-toggle .icon-close { display: block; }
   flex-direction: column;
   gap: 6px;
   padding: 74px 16px 16px;
-  background: linear-gradient(to top, rgba(11, 27, 51, .94) 12%, rgba(11, 27, 51, .55) 60%, transparent);
+  background: linear-gradient(to top, rgba(26, 76, 89, .94) 12%, rgba(26, 76, 89, .55) 60%, transparent);
   color: #fff;
 }
 
@@ -480,7 +480,7 @@ body.nav-open .site-header .menu-toggle .icon-close { display: block; }
     content: "";
     position: fixed;
     inset: 0;
-    background: rgba(11, 27, 51, .45);
+    background: rgba(26, 76, 89, .45);
     z-index: 510;
   }
 
@@ -790,7 +790,7 @@ body:not(.has-hero) main { padding-top: 64px; }
     padding: 8px 20px 32px !important;
     overflow-y: auto !important;
     background: var(--paper) !important;
-    box-shadow: 0 24px 60px rgba(15, 23, 42, .12) !important;
+    box-shadow: 0 24px 60px rgba(26, 76, 89, .12) !important;
     transform: translateX(-100%) !important;
     transition: transform .28s ease !important;
     z-index: 810 !important;
@@ -837,4 +837,138 @@ body:not(.has-hero) main { padding-top: 64px; }
     right: 16px !important;
     z-index: 820 !important;
   }
+}
+
+/* ==========================================================================
+   Bandeau : planche de logo (rond + filet + nom + mention)
+   ========================================================================== */
+@media (min-width: 861px) {
+  html body > .site-header .shell {
+    grid-template-columns: 300px 120px minmax(0, 1fr) auto !important;
+    padding: 0 28px 0 40px !important;
+  }
+  html body > .site-header .brand {
+    width: 300px !important; max-width: 300px !important; min-width: 0 !important;
+    display: flex !important; align-items: center !important;
+    overflow: visible !important;
+  }
+  html body > .site-header .brand__lockup {
+    display: block; width: 100%; height: auto;
+    max-height: 54px; object-fit: contain; object-position: left center;
+  }
+  html body > .site-header .brand__mark,
+  html body > .site-header .brand__text { display: none !important; }
+  html body > .site-header .nav-slot { width: 120px !important; flex: 0 0 120px !important; }
+  html body > .site-header .site-nav { max-width: calc(100vw - var(--nav-x) - var(--actions-w) - 24px) !important; }
+  html body > .site-header .site-nav .nav__link { padding: 0 9px !important; font-size: .78rem !important; }
+}
+@media (max-width: 860px) {
+  html body > .site-header .brand__lockup { display: block; height: 40px; width: auto; }
+  html body > .site-header .brand__mark,
+  html body > .site-header .brand__text { display: none !important; }
+}
+
+/* Planche de logo : largeur naturelle du fichier (470x88), jamais rognée */
+@media (min-width: 861px) {
+  html body > .site-header .shell { grid-template-columns: 470px 120px minmax(0,1fr) auto !important; }
+  html body > .site-header .brand { width: 470px !important; max-width: 470px !important; }
+  html body > .site-header .brand__lockup { width: 470px !important; max-width: 470px !important; height: 88px !important; max-height: 88px !important; }
+}
+
+/* ==========================================================================
+   Bandeau — planche de logo à hauteur de bandeau (définitif)
+   ========================================================================== */
+@media (min-width: 861px) {
+  html body > .site-header .shell {
+    grid-template-columns: 270px 120px minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    padding: 0 28px 0 40px !important;
+  }
+  html body > .site-header .brand {
+    width: 270px !important; max-width: 270px !important; min-width: 0 !important;
+    display: flex !important; align-items: center !important; overflow: visible !important;
+  }
+  html body > .site-header .brand__lockup {
+    display: block !important;
+    width: 270px !important; height: 54px !important;
+    max-width: 270px !important; max-height: 54px !important;
+    object-fit: contain !important; object-position: left center !important;
+  }
+  html body > .site-header .nav-slot { width: 120px !important; flex: 0 0 120px !important; }
+}
+
+/* ==========================================================================
+   Bandeau — écart logo / menu = 120 px (colonne d'écart réelle)
+   ========================================================================== */
+@media (min-width: 861px) {
+  html body > .site-header .shell {
+    grid-template-columns: 240px 120px minmax(0, 1fr) auto !important;
+    column-gap: 0 !important;
+    align-items: center !important;
+  }
+  html body > .site-header .brand { width: 240px !important; max-width: 240px !important; justify-self: start !important; }
+  html body > .site-header .brand__lockup {
+    width: 240px !important; max-width: 240px !important;
+    height: 48px !important; max-height: 48px !important;
+  }
+  html body > .site-header .nav-slot { width: 120px !important; flex: 0 0 120px !important; }
+  html body > .site-header .header__actions { justify-self: end !important; }
+}
+
+/* ==========================================================================
+   Bandeau — écart logo / menu garantitairement rendu
+   ========================================================================== */
+@media (min-width: 861px) {
+  html body > .site-header .shell {
+    display: grid !important;
+    grid-template-columns: 252px 120px minmax(0, 1fr) auto !important;
+    column-gap: 0 !important;
+    row-gap: 0 !important;
+    align-items: center !important;
+    padding: 0 28px 0 40px !important;
+  }
+  html body > .site-header .brand {
+    grid-column: 1 !important;
+    width: 252px !important;
+    max-width: 252px !important;
+    min-width: 0 !important;
+    justify-self: start !important;
+    overflow: visible !important;
+  }
+  html body > .site-header .brand__lockup {
+    width: 252px !important; max-width: 252px !important;
+    height: 52px !important; max-height: 52px !important;
+    object-fit: contain !important; object-position: left center !important;
+  }
+  html body > .site-header .nav-slot {
+    grid-column: 2 !important;
+    width: 120px !important; min-width: 120px !important; max-width: 120px !important;
+    flex: 0 0 120px !important;
+    justify-self: stretch !important;
+  }
+  html body > .site-header .header__actions {
+    grid-column: 4 !important;
+    justify-self: end !important;
+  }
+}
+
+/* ==========================================================================
+   Menu : bord droit du logo + 120 px (valeur en dur, vérifiable)
+   marge gauche 40 px + logo 252 px + écart 120 px = 412 px
+   ========================================================================== */
+@media (min-width: 861px) {
+  html body > nav.site-nav {
+    left: 412px !important;
+    top: 12px !important;
+  }
+  @supports (anchor-name: --x) {
+    html body > .site-header .brand { anchor-name: --ftab-brand; }
+    html body > nav.site-nav {
+      position-anchor: --ftab-brand !important;
+      left: calc(anchor(--ftab-brand right) + 120px) !important;
+    }
+  }
+}
+@media (min-width: 861px) and (max-width: 1360px) {
+  html body > nav.site-nav { left: 412px !important; }
 }

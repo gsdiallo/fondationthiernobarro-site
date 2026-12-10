@@ -25,11 +25,10 @@
   function px(v) { return Math.round(v) + "px"; }
 
   /* --------------------------------------------------- coordonnées pixels */
+  /* Le menu est positionné par la feuille de style (bord droit du logo + 120 px).
+     On n'écrit plus --nav-x : cette variable forçait le menu sur le slot et le
+     collait au logo. On garde la largeur des actions pour le reste du site. */
   function positionNav() {
-    if (!slot) return;
-    var r = slot.getBoundingClientRect();
-    root.style.setProperty("--nav-x", px(r.left));
-    root.style.setProperty("--nav-y", px(r.top));
     var acts = header.querySelector(".header__actions");
     if (acts) {
       var ar = acts.getBoundingClientRect();
