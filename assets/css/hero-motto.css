@@ -15,3 +15,22 @@
 @media (max-width: 640px) {
   .hero__motto { margin: 10px 0 8px; }
 }
+
+/* VERROU DU PIED DE PAGE : emblème blanc + nom + mention cuivre sur fond teal.
+   L'image porte son propre texte : on la pose entière, coefficientée à 2. */
+footer.site-footer .footer__brand .brand {
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+footer.site-footer .footer__logo {
+  display: block;
+  width: 320px;
+  max-width: 100%;
+  height: auto;
+  margin: 0;
+  background: transparent;
+}
+@media (max-width: 640px) {
+  footer.site-footer .footer__logo { width: 260px; }
+}

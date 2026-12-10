@@ -309,11 +309,7 @@ def footer_html():
     <div class="footer__top">
       <div class="footer__brand">
         <a class="brand" href="index.html" aria-label="%(site)s — accueil">
-          <img class="footer__logo" src="assets/img/logo-blanc@2x.png" alt="Fondation Thierno Ahmad Barro" width="168" height="160">
-          <span class="brand__text">
-            <span class="brand__name">Fondation Thierno Ahmad Barro</span>
-            <span class="brand__tag">Reconnue d'utilité publique</span>
-          </span>
+          <img class="footer__logo" src="assets/img/logo-banniere-blanc-cuivre.png" alt="Fondation Thierno Ahmad Barro — reconnue d'utilité publique" width="320" height="68">
         </a>
         <p class="footer__pitch">Lutter contre l'ignorance et la pauvreté, en agissant sur les facteurs qui fragilisent la vie des populations les plus démunies.</p>
         <p class="footer__sig">L'éducation ouvre tout le reste.</p>
@@ -400,14 +396,14 @@ def page(filename, title, description, body, current=None, extra_head=""):
 <link rel="preload" href="assets/fonts/Inter-normal-300_700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className = document.documentElement.className.replace("no-js","js");</script>
 <link rel="stylesheet" href="assets/css/fonts.css">
-  <link rel="stylesheet" href="assets/css/styles.css?v=5.18">
-  <link rel="stylesheet" href="assets/css/system.css?v=5.18">
-  <link rel="stylesheet" href="assets/css/header-menu.css?v=5.18">
-<link rel="stylesheet" href="assets/css/docs.css?v=5.18">
-<link rel="stylesheet" href="assets/css/hero-motto.css?v=5.18">
-  <script src="assets/js/header.js?v=5.18" defer></script>
-  <link rel="stylesheet" href="assets/css/assistant.css?v=5.18">
-<link rel="stylesheet" href="assets/css/assistant-bubble.css?v=5.18">
+  <link rel="stylesheet" href="assets/css/styles.css?v=5.19">
+  <link rel="stylesheet" href="assets/css/system.css?v=5.19">
+  <link rel="stylesheet" href="assets/css/header-menu.css?v=5.19">
+<link rel="stylesheet" href="assets/css/docs.css?v=5.19">
+<link rel="stylesheet" href="assets/css/hero-motto.css?v=5.19">
+  <script src="assets/js/header.js?v=5.19" defer></script>
+  <link rel="stylesheet" href="assets/css/assistant.css?v=5.19">
+<link rel="stylesheet" href="assets/css/assistant-bubble.css?v=5.19">
 %(extra)s
 </head>
 <body class="%(bodycls)s">
@@ -419,8 +415,8 @@ def page(filename, title, description, body, current=None, extra_head=""):
 </main>
 %(assistant)s
 %(footer)s
-<script src="assets/js/main.js?v=5.18" defer></script>
-<script src="assets/js/assistant.js?v=5.18" defer></script>
+<script src="assets/js/main.js?v=5.19" defer></script>
+<script src="assets/js/assistant.js?v=5.19" defer></script>
 </body>
 </html>
 """ % {
