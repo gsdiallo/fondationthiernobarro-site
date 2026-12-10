@@ -2558,3 +2558,65 @@ ul.num-list > li {
   .member figcaption strong { font-size: .9rem; }
   .member figcaption em { font-size: .74rem; }
 }
+
+/* Fiche membre : ouverture au clic sur la carte (système repris de l'ancien site).
+   <a class="team-card" href="#membre-ibnou" data-member-open>  → <dialog id="membre-ibnou"> */
+.team-member { margin: 0 !important; padding: 0; background: none; border: 0; }
+.team-member > a {
+  display: grid; text-decoration: none; color: inherit; background: var(--paper);
+  border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease);
+  height: 100%;
+}
+.team-member > a:hover, .team-member > a:focus-visible {
+  transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--ochre-soft); outline: none;
+}
+.team-member > a:focus-visible { box-shadow: 0 0 0 3px rgba(193, 134, 82, .38), var(--shadow-md); }
+.team-member__media { position: relative; aspect-ratio: 4 / 3; background: var(--sand-2); overflow: hidden; }
+.team-member__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; transition: transform .6s var(--ease); }
+.team-member > a:hover .team-member__media img { transform: scale(1.04); }
+.team-member__body { padding: 14px 16px 16px; display: grid; gap: 3px; }
+.team-member__name { font-family: var(--font-display); font-size: 1.06rem; color: var(--navy); line-height: 1.25; }
+.team-member__role { font-size: .64rem; letter-spacing: .11em; text-transform: uppercase; color: var(--ochre-deep); }
+.team-member__line { font-size: .8rem; color: var(--muted); line-height: 1.45; }
+.team-member__more {
+  margin-top: 8px; display: inline-flex; align-items: center; gap: 6px;
+  font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ochre-deep);
+  border-bottom: 1px solid rgba(193, 134, 82, .45); padding-bottom: 2px; justify-self: start;
+}
+
+/* Poste à pourvoir : carte non cliquable, même gabarit */
+.team-member--open > .team-member__open {
+  display: grid; height: 100%; background: rgba(246, 243, 237, .5);
+  border: 1px dashed var(--line); border-radius: var(--radius); overflow: hidden;
+}
+.team-member--open .team-member__media { display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 50% 40%, rgba(26, 76, 89, .05), transparent 64%); }
+.team-member--open .team-member__media svg { width: 30px; height: 30px; color: rgba(26, 76, 89, .2); }
+.team-member--open .team-member__name { color: var(--muted); font-size: .95rem; }
+.team-member--open .team-member__role { color: var(--muted); letter-spacing: .12em; }
+
+/* Fenêtre de fiche (réutilise .team-modal déjà présent dans styles.css) */
+.team-modal[open] { display: block; }
+.team-modal { margin: auto; }
+.team-modal__org { font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ochre-deep); margin-bottom: 10px; }
+.team-modal__role { color: var(--navy-soft); }
+.team-modal__body p + p { margin-top: 12px; }
+.team-modal__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; padding: 0; list-style: none; }
+.team-modal__tags li { font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: var(--navy-soft);
+  border: 1px solid var(--line); border-radius: 999px; padding: 6px 11px; }
+.team-modal__meta { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); display: grid; gap: 6px; }
+.team-modal__meta span { font-size: .8rem; color: var(--muted); }
+body.has-team-modal { overflow: hidden; }
+
+/* Retouches fiche membre + bandeau.
+   1. la photo de fiche remplit sa colonne (l'ancien style la bridait) ;
+   2. le fond du logo ne peint plus de gris derrière la transparence. */
+.team-modal__photo { display: block; margin: 0 !important; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; }
+.team-modal__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
+.team-modal__photo img, html body > .site-header .brand__lockup { background-color: transparent !important; }
+html body > .site-header .brand { background-color: transparent !important; }
+
+/* Le contenu de la fiche ne doit plus imposer la couleur/typo des paragraphes aux boutons. */
+.team-modal a.btn { color: var(--sand) !important; font-size: .8rem; letter-spacing: .04em; }
+.team-modal .btn--outline { color: var(--navy) !important; }

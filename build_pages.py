@@ -388,17 +388,20 @@ def page(filename, title, description, body, current=None, extra_head=""):
 <meta property="og:description" content="%(description)s">
 <meta property="og:image" content="assets/img/logo.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon-48.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/icon-192.png">
+<link rel="manifest" href="assets/site.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/Fraunces-normal-300_700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Inter-normal-300_700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className = document.documentElement.className.replace("no-js","js");</script>
 <link rel="stylesheet" href="assets/css/fonts.css">
-  <link rel="stylesheet" href="assets/css/styles.css?v=4.6">
-  <link rel="stylesheet" href="assets/css/system.css?v=4.6">
-  <link rel="stylesheet" href="assets/css/header-menu.css?v=4.6">
-  <script src="assets/js/header.js?v=4.6" defer></script>
-  <link rel="stylesheet" href="assets/css/assistant.css?v=4.6">
+  <link rel="stylesheet" href="assets/css/styles.css?v=4.9">
+  <link rel="stylesheet" href="assets/css/system.css?v=4.9">
+  <link rel="stylesheet" href="assets/css/header-menu.css?v=4.9">
+  <script src="assets/js/header.js?v=4.9" defer></script>
+  <link rel="stylesheet" href="assets/css/assistant.css?v=4.9">
 %(extra)s
 </head>
 <body class="%(bodycls)s">
@@ -410,8 +413,8 @@ def page(filename, title, description, body, current=None, extra_head=""):
 </main>
 %(assistant)s
 %(footer)s
-<script src="assets/js/main.js?v=4.6" defer></script>
-<script src="assets/js/assistant.js?v=4.6" defer></script>
+<script src="assets/js/main.js?v=4.9" defer></script>
+<script src="assets/js/assistant.js?v=4.9" defer></script>
 </body>
 </html>
 """ % {

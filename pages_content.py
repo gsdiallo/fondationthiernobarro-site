@@ -1,3 +1,4 @@
+ASSET_V = '4.9'
 # -*- coding: utf-8 -*-
 """Contenu des pages du site Fondation Thierno Ahmad Barro.
 
@@ -367,27 +368,57 @@ def render_home():
 # ------------------------------------------------------------------ À PROPOS
 # Équipe par niveaux (feuille de route) — un seul poste nominatif : le Président.
 # ("key", "Nom", "Fonction", "Mission") ; key=None ⇒ emplacement réservé.
+# Équipe par niveaux (feuille de route) — un seul poste nominatif : le Président.
+# (key, Nom, Fonction, Mission) ; key=None ⇒ emplacement réservé.
+# Fiche (dialog) : titre, mission longue, périmètre (liste), rattachement, état.
 EQUIPE_NIVEAUX = [
     ("Conseil d'administration",
      "Les administrateurs bénévoles, nommés pour trois ans renouvelables une fois, "
      "délibèrent au moins une fois par trimestre et par procès-verbaux.",
-     [("ibnou", "Ibou Omar Barro", "Président", "Gouvernance et relations institutionnelles")]),
+     [("ibnou", "Ibou Omar Barro", "Président", "Gouvernance et relations institutionnelles",
+       "Le président préside le conseil d'administration et le bureau. Il représente la Fondation "
+       "auprès des institutions, des partenaires et des donateurs, et veille à la cohérence "
+       "d'ensemble de la relance entre les deux rives.",
+       ["Gouvernance", "Relations institutionnelles", "Représentation auprès des partenaires"],
+       "Conseil d'administration", "Mandat en cours")]),
     ("Administration",
-     "Le président, le vice-président, le secrétaire général, le trésorier et le directeur exécutif "
+     "Le président, le vice-président, le secrétaire général, le trésorier et l'administrateur "
      "exécutent les décisions du conseil et assurent la coordination courante.",
-     [(None, "Vice-président", None, "Remplace le président et préside en son absence"),
-      (None, "Secrétaire général", None, "Procès-verbaux, courriers et archives"),
-      (None, "Trésorier", None, "Comptes, budget et contrôle des dépenses"),
-      (None, "Directeur exécutif", None, "Direction opérationnelle et pilotage des programmes")]),
+     [(None, "Vice-président", None, "Remplace le président et préside en son absence",
+       "Suppléance du président, coordination de l'ordre du jour et suivi des décisions.",
+       ["Suppléance", "Ordre du jour"], "Présidence", "À pourvoir"),
+      (None, "Secrétaire général", None, "Procès-verbaux, courriers et archives",
+       "Tient les procès-verbaux du conseil et du bureau, gère les courriers et conserve les archives.",
+       ["Procès-verbaux", "Courriers", "Archives"], "Conseil d'administration", "À pourvoir"),
+      (None, "Trésorier", None, "Comptes, budget et contrôle des dépenses",
+       "Tient les comptes, prépare le budget et contrôle les dépenses avant visa du bureau.",
+       ["Budget", "Comptes", "Contrôle des dépenses"], "Bureau", "À pourvoir"),
+      (None, "Administrateur", None, "Coordination détaillée de l'action de la Fondation",
+       "Coordonne l'action opérationnelle, encadre l'équipe de projet et rend compte au bureau.",
+       ["Coordination", "Encadrement", "Suivi des programmes"], "Bureau", "À pourvoir")]),
     ("Personnel",
      "Les postes d'exécution des programmes, au siège et sur le terrain.",
-     [(None, "Coordination des programmes", None, "Suivi des projets et des résultats"),
-      (None, "Comptabilité", None, "Enregistrement, justificatifs et rapprochements"),
-      (None, "Chargé de programmes éducation", None, "Daaras, D.E.F.I. et D.E.F.I. FITE"),
-      (None, "Chargé de programmes santé", None, "Santé, hygiène et visites médicales"),
-      (None, "Suivi-évaluation", None, "Indicateurs, collecte et rapports"),
-      (None, "Responsable communication", None, "Information du public et relation donateurs")]),
+     [(None, "Coordination des programmes", None, "Suivi des projets et des résultats",
+       "Pilote les programmes, tient le tableau de suivi et rend compte au bureau.",
+       ["Programmes", "Suivi des résultats"], "Bureau", "À pourvoir"),
+      (None, "Comptabilité", None, "Enregistrement, justificatifs et rapprochements",
+       "Enregistre les opérations, classe les justificatifs et produit les états de suivi.",
+       ["Comptabilité", "Justificatifs"], "Trésorerie", "À pourvoir"),
+      (None, "Chargé de programmes éducation", None, "Daaras, D.E.F.I. et D.E.F.I. FITE",
+       "Met en œuvre les programmes éducatifs, accomplit le suivi et coordonne avec les partenaires.",
+       ["Éducation", "Daaras", "D.E.F.I."], "Coordination des programmes", "À pourvoir"),
+      (None, "Chargé de programmes santé", None, "Santé, hygiène et visites médicales",
+       "Organise les visites médicales et les actions d'hygiène et de sensibilisation.",
+       ["Santé", "Hygiène", "Dépistage"], "Coordination des programmes", "À pourvoir"),
+      (None, "Suivi-évaluation", None, "Indicateurs, collecte et rapports",
+       "Collecte les indicateurs, tient le tableau de bord et prépare les rapports trimestriels.",
+       ["Indicateurs", "Tableau de bord", "Rapports"], "Coordination des programmes", "À pourvoir"),
+      (None, "Responsable communication", None, "Information du public et relation donateurs",
+       "Informe le public, anime les réseaux et assure la relation avec les donateurs.",
+       ["Communication", "Donateurs"], "Direction", "À pourvoir")]),
 ]
+
+
 
 
 ORGANES = [
@@ -416,22 +447,75 @@ VALEURS = [
 
 
 def render_about():
-    def membre(key, name, role, resp):
-        if key:
-            return ('<figure class="member reveal"><img src="assets/img/team/%s.jpg" alt="%s" loading="lazy">'
-                    '<figcaption><strong>%s</strong><span>%s</span><em>%s</em></figcaption></figure>'
-                    % (key, name, name, role, resp))
-        return ('<figure class="member member--open reveal"><span class="member__ph" aria-hidden="true">%s</span>'
-                '<figcaption><strong>%s</strong><span>%s</span><em>%s</em></figcaption></figure>'
-                % (icon("user"), name, role or "À pourvoir", resp))
+    fiches = []
+
+    def carte(niveau, k, name, role, resp, text, tags, ratt, etat):
+        slug = ("membre-" + (k or name.lower().replace(" ", "-").replace("'", "-")))
+        for a, b in (("é", "e"), ("è", "e"), ("ê", "e"), ("à", "a"), ("ô", "o"), ("û", "u"), ("ç", "c")):
+            slug = slug.replace(a, b)
+        if k:
+            media = '<img src="assets/img/team/%s.jpg" alt="%s" loading="lazy">' % (k, name)
+            fiches.append(
+                '<dialog class="team-modal" id="%s" aria-labelledby="%s-t">'
+                '<button type="button" class="team-modal__close" data-modal-close aria-label="Fermer la fiche">%s</button>'
+                '<div class="team-modal__inner">'
+                '<figure class="team-member__media team-modal__photo"><img src="assets/img/team/%s.jpg" alt="%s"></figure>'
+                '<div class="team-modal__body">'
+                '<p class="team-modal__org">%s</p>'
+                '<h2 id="%s-t">%s</h2>'
+                '<p class="team-modal__role">%s</p>'
+                '<p>%s</p>'
+                '<ul class="team-modal__tags">%s</ul>'
+                '<div class="team-modal__meta"><span>Rattachement : %s</span><span>État : %s</span></div>'
+                '<div class="team-modal__cta"><a class="btn btn--outline" href="contact.html">Écrire à la Fondation</a></div>'
+                '</div></div></dialog>'
+                % (slug, slug, icon("close"), k, name, niveau, slug, name, role, text,
+                   "".join("<li>%s</li>" % t for t in tags), ratt, etat))
+            return (
+                '<figure class="team-member reveal"><a href="#%s" data-member-open aria-haspopup="dialog">'
+                '<span class="team-member__media">%s</span>'
+                '<span class="team-member__body">'
+                '<span class="team-member__name">%s</span>'
+                '<span class="team-member__role">%s</span>'
+                '<span class="team-member__line">%s</span>'
+                '<span class="team-member__more">Voir la fiche %s</span>'
+                '</span></a></figure>'
+                % (slug, media, name, role, resp, icon("arrow")))
+        fiches.append(
+            '<dialog class="team-modal" id="%s" aria-labelledby="%s-t">'
+            '<button type="button" class="team-modal__close" data-modal-close aria-label="Fermer la fiche">%s</button>'
+            '<div class="team-modal__inner"><div class="team-modal__body">'
+            '<p class="team-modal__org">%s</p>'
+            '<h2 id="%s-t">%s</h2>'
+            '<p class="team-modal__role">%s</p>'
+            '<p>%s</p>'
+            '<ul class="team-modal__tags">%s</ul>'
+            '<div class="team-modal__meta"><span>Rattachement : %s</span><span>État : %s</span></div>'
+            '<div class="team-modal__cta"><a class="btn btn--outline" href="contact.html#formulaire">Candidater / écrire à la Fondation</a></div>'
+            '</div></div></dialog>'
+            % (slug, slug, icon("close"), niveau, slug, name, role or "À pourvoir", text,
+               "".join("<li>%s</li>" % t for t in tags), ratt, etat))
+        return (
+            '<figure class="team-member team-member--open reveal"><div class="team-member__open">'
+            '<span class="team-member__media" aria-hidden="true">%s</span>'
+            '<span class="team-member__body">'
+            '<span class="team-member__name">%s</span>'
+            '<span class="team-member__role">À pourvoir</span>'
+            '<span class="team-member__line">%s</span>'
+            '<a class="team-member__more" href="#%s" data-member-open aria-haspopup="dialog">Voir la fiche %s</a>'
+            '</span></div></figure>'
+            % (icon("user"), name, resp, slug, icon("arrow")))
 
     equipe = "".join(
         '<div class="team-level reveal">'
         '<div class="team-level__head"><span class="team-level__index">%s</span>'
         '<h3>%s</h3><p>%s</p></div>'
         '<div class="team-level__grid">%s</div></div>'
-        % ("%02d" % (i + 1), niveau, desc, "".join(membre(k, n, r, d) for k, n, r, d in membres))
+        % ("%02d" % (i + 1), niveau, desc,
+           "".join(carte(niveau, k, n, r, d, t, g, ra, et) for k, n, r, d, t, g, ra, et in membres))
         for i, (niveau, desc, membres) in enumerate(EQUIPE_NIVEAUX))
+    equipe_fiches = "".join(fiches)
+
     valeurs = "".join(
         '<article class="svc-card reveal"><span class="svc-card__icon">%s</span><h3>%s</h3><p>%s</p></article>'
         % (icon(ic), t, d) for ic, t, d in VALEURS)
@@ -523,8 +607,10 @@ def render_about():
   <div class="shell">
     %(head_team)s
     <div class="team-levels">%(equipe)s</div>
+    <div class="team-fiches">%(equipe_fiches)s</div>
   </div>
 </section>
+<script src="assets/js/team-modal.js?v=%(v)s" defer></script>
 
 <section class="section section--sand" id="partenaires">
   <div class="shell">
@@ -573,6 +659,8 @@ def render_about():
         "head_team": section_head("Notre équipe", "Les visages de la Fondation.",
                                   "Par niveau : le conseil qui décide, l'administration qui coordonne, le personnel qui exécute. Les postes de la feuille de route sont présentés au fur et à mesure des nominations."),
         "equipe": equipe,
+        "equipe_fiches": equipe_fiches,
+        "v": ASSET_V,
         "head_part": section_head("Partenaires", "Ils accompagnent la Fondation.",
                                   "Ministères, agences et organisations de la société civile."),
         "logos": logos_block(),
