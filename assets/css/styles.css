@@ -2657,3 +2657,11 @@ html body > .site-header { display: flex; align-items: center; }
 html body > .site-header .header__inner { height: auto; min-height: var(--header-h); align-items: center; }
 html body > .site-header .brand__lockup { display: block; height: auto; max-height: 88px; }
 html body > .site-header { min-height: var(--header-h); }
+
+/* PIED DE PAGE : embleme en blanc, a la place de l'ancien logo*/
+footer.site-footer .footer__brand .brand { display: flex; align-items: center; gap: 18px; text-align: left; }
+footer.site-footer .footer__logo { display: block; background: transparent; width: 92px; max-width: 100%; height: auto; margin: 0; flex: none; }
+footer.site-footer .footer__brand .brand__text { display: flex; flex-direction: column; gap: 4px; line-height: 1.15; }
+footer.site-footer .footer__brand .brand__name { font-family: var(--font-body); font-weight: 600; font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; color: var(--sand); }
+footer.site-footer .footer__brand .brand__tag { font-size: .6rem; letter-spacing: .12em; text-transform: uppercase; color: rgba(246,249,252,.6); }
+@media (max-width: 640px) { footer.site-footer .footer__logo { width: 72px; } }

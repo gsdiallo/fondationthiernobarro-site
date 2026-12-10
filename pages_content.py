@@ -1,4 +1,4 @@
-ASSET_V = '5.3'
+ASSET_V = '5.6'
 # -*- coding: utf-8 -*-
 """Contenu des pages du site Fondation Thierno Ahmad Barro.
 
@@ -75,6 +75,18 @@ def numlist(items):
         '<div><span class="num-item__title">%s</span><p>%s</p></div></li>' % (i, t, d)
         for i, (t, d) in enumerate(items, 1))
 
+
+def doc_cards(items):
+    """Liste de documents : type, etat, titre, description."""
+    out = '<div class="doc-list">'
+    for kind, state, title, text in items:
+        out += ('<article class="doc-card reveal">'
+                '<div class="doc-card__ref"><span class="doc-card__kind">%s</span>'
+                '<span class="doc-card__state">%s</span></div>'
+                '<div><h3>%s</h3><p>%s</p></div>'
+                '<span class="doc-card__action">Sur demande</span>'
+                '</article>') % (kind, state, title, text)
+    return out + "</div>"
 
 def accordion(items, prefix):
     out = '<div class="accordion">'
@@ -1197,7 +1209,7 @@ def render_news():
 <section class="section section--sand" id="rapport">
   <div class="shell">
     %(head_rap)s
-    <div class="grid grid--3 cards">%(docs)s</div>
+    %(docs)s
     <p class="center-note">Les documents seront publiés sur cette page au fur et à mesure de leur validation.</p>
   </div>
 </section>
@@ -1215,13 +1227,14 @@ def render_news():
         ]),
         "head_rap": section_head("Documents", "Publier nos documents.",
                                  "Les pièces utiles aux partenaires et au public."),
-        "docs": [
-            ("file", "Rapport annuel", "Bilan des programmes, comptes et perspectives. En cours d'établissement."),
-            ("check", "Manuel de procédures", "Les règles de gouvernance, de finances et de programmes. "
-                                              "En cours de validation."),
-            ("scale", "Documents de reconnaissance", "Décret d'utilité publique (2014) et accord de siège (2021). "
-                                                     "Sur demande ou dans la rubrique Mentions légales."),
-        ],
+        "docs": doc_cards([
+            ("Document de référence", "En préparation", "Rapport annuel",
+             "Bilan des programmes, des comptes et des perspectives. Publié après validation des comptes."),
+            ("Document de référence", "En préparation", "Manuel de procédures",
+             "Les règles de gouvernance, de finances et de programmes, opposables dès le premier jour."),
+            ("Document public", "Sur demande", "Documents de reconnaissance",
+             "Décret d'utilité publique (2014) et accord de siège avec l'État du Sénégal (2021)."),
+        ]),
         "cta": cta_band("Recevoir nos publications ?",
                         "Écrivez-nous pour être informé des prochaines étapes de la relance.",
                         "Nous écrire", "contact.html"),
