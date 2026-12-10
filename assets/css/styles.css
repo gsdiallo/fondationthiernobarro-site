@@ -1,4 +1,4 @@
-﻿@import url("../fonts/fonts.css");
+@import url("../fonts/fonts.css");
 
 /* ==========================================================================
    GoHUB — Design system
@@ -2520,4 +2520,41 @@ ul.num-list > li {
 .section--ink .num-item__title { color: var(--sand); }
 @media (max-width: 560px) {
   .num-list li, ul.num-list > li { grid-template-columns: 30px minmax(0, 1fr); column-gap: 12px; }
+}
+
+/* ------------------------------------------------------------------
+   Équipe par niveaux (Conseil → Administration → Personnel)
+   ------------------------------------------------------------------ */
+.team-levels { display: grid; gap: 52px; }
+.team-level__head { max-width: 720px; margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.team-level__index { display: block; font-family: var(--font-display); font-size: .9rem; color: var(--ochre-deep); margin-bottom: 4px; }
+.team-level__head h3 { font-size: clamp(1.4rem, 2.1vw, 1.8rem); margin: 0 0 8px; }
+.team-level__head p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.6; max-width: 62ch; }
+.team-level__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(212px, 1fr)); gap: 18px; align-items: start; }
+
+.member { margin: 0 !important; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.member img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 22%; background: var(--sand-2); }
+.member figcaption { padding: 14px 16px 16px; display: grid; gap: 3px; }
+.member figcaption strong { font-family: var(--font-display); font-size: 1.06rem; color: var(--navy); line-height: 1.25; }
+.member figcaption span { font-size: .64rem; letter-spacing: .11em; text-transform: uppercase; color: var(--ochre-deep); }
+.member figcaption em { font-style: normal; font-size: .8rem; color: var(--muted); line-height: 1.45; }
+
+.member--open { border-style: dashed; background: rgba(246, 243, 237, .5); }
+.member--open .member__ph {
+  display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 4 / 3;
+  color: rgba(26, 76, 89, .2); background: radial-gradient(circle at 50% 40%, rgba(26, 76, 89, .05), transparent 64%);
+}
+.member--open .member__ph svg { width: 30px; height: 30px; }
+.member--open figcaption strong { color: var(--muted); font-size: .95rem; }
+.member--open figcaption span { color: var(--muted); letter-spacing: .12em; }
+
+/* Le Président seul dans son niveau : carte un peu plus large */
+.team-level:first-child .team-level__grid { grid-template-columns: minmax(212px, 268px); }
+
+@media (max-width: 620px) {
+  .team-levels { gap: 38px; }
+  .team-level__grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .member figcaption { padding: 11px 11px 13px; }
+  .member figcaption strong { font-size: .9rem; }
+  .member figcaption em { font-size: .74rem; }
 }

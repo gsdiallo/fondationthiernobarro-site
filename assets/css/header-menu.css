@@ -921,7 +921,7 @@ body:not(.has-hero) main { padding-top: 64px; }
 @media (min-width: 861px) {
   html body > .site-header .shell {
     display: grid !important;
-    grid-template-columns: 252px 120px minmax(0, 1fr) auto !important;
+    grid-template-columns: 300px 120px minmax(0, 1fr) auto !important;
     column-gap: 0 !important;
     row-gap: 0 !important;
     align-items: center !important;
@@ -929,15 +929,15 @@ body:not(.has-hero) main { padding-top: 64px; }
   }
   html body > .site-header .brand {
     grid-column: 1 !important;
-    width: 252px !important;
-    max-width: 252px !important;
+    width: 300px !important;
+    max-width: 300px !important;
     min-width: 0 !important;
     justify-self: start !important;
     overflow: visible !important;
   }
   html body > .site-header .brand__lockup {
-    width: 252px !important; max-width: 252px !important;
-    height: 52px !important; max-height: 52px !important;
+    width: 300px !important; max-width: 300px !important;
+    height: 58px !important; max-height: 58px !important;
     object-fit: contain !important; object-position: left center !important;
   }
   html body > .site-header .nav-slot {
@@ -954,11 +954,11 @@ body:not(.has-hero) main { padding-top: 64px; }
 
 /* ==========================================================================
    Menu : bord droit du logo + 120 px (valeur en dur, vérifiable)
-   marge gauche 40 px + logo 252 px + écart 120 px = 412 px
+   marge gauche 40 px + logo 300 px + écart 120 px = 460 px
    ========================================================================== */
 @media (min-width: 861px) {
   html body > nav.site-nav {
-    left: 412px !important;
+    left: 460px !important;
     top: 12px !important;
   }
   @supports (anchor-name: --x) {
@@ -970,5 +970,5 @@ body:not(.has-hero) main { padding-top: 64px; }
   }
 }
 @media (min-width: 861px) and (max-width: 1360px) {
-  html body > nav.site-nav { left: 412px !important; }
+  html body > nav.site-nav { left: 460px !important; }
 }

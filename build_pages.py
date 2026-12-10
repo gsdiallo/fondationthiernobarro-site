@@ -394,11 +394,11 @@ def page(filename, title, description, body, current=None, extra_head=""):
 <link rel="preload" href="assets/fonts/Inter-normal-300_700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className = document.documentElement.className.replace("no-js","js");</script>
 <link rel="stylesheet" href="assets/css/fonts.css">
-  <link rel="stylesheet" href="assets/css/styles.css?v=4.0">
-  <link rel="stylesheet" href="assets/css/system.css?v=4.0">
-  <link rel="stylesheet" href="assets/css/header-menu.css?v=4.0">
-  <script src="assets/js/header.js?v=4.0" defer></script>
-  <link rel="stylesheet" href="assets/css/assistant.css?v=4.0">
+  <link rel="stylesheet" href="assets/css/styles.css?v=4.6">
+  <link rel="stylesheet" href="assets/css/system.css?v=4.6">
+  <link rel="stylesheet" href="assets/css/header-menu.css?v=4.6">
+  <script src="assets/js/header.js?v=4.6" defer></script>
+  <link rel="stylesheet" href="assets/css/assistant.css?v=4.6">
 %(extra)s
 </head>
 <body class="%(bodycls)s">
@@ -410,8 +410,8 @@ def page(filename, title, description, body, current=None, extra_head=""):
 </main>
 %(assistant)s
 %(footer)s
-<script src="assets/js/main.js?v=4.0" defer></script>
-<script src="assets/js/assistant.js?v=4.0" defer></script>
+<script src="assets/js/main.js?v=4.6" defer></script>
+<script src="assets/js/assistant.js?v=4.6" defer></script>
 </body>
 </html>
 """ % {

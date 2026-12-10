@@ -173,7 +173,9 @@ def render_home():
         % (href, icon(ic), title, text, icon("arrow"))
         for ic, title, text, href in DOMAINES)
     pilliers = "".join(
-        '<li class="reveal"><div><h3>%s</h3><p>%s</p></div></li>' % (t, d) for _n, t, d in PILLIERS)
+        '<li class="num-item reveal"><span class="num-item__index">%s</span>'
+        '<div><h3 class="num-item__title">%s</h3><p>%s</p></div></li>' % (n, t, d)
+        for n, t, d in PILLIERS)
 
     body = """
 <section class="hero hero--full">
@@ -250,7 +252,7 @@ def render_home():
         </div>
       </article>
       <article class="program reveal">
-        <img src="assets/img/photos/projet-jeunes-formation-professionnelle-benin.jpg" alt="Jeunes en formation professionnelle">
+        <figure class="program__figure"><img src="assets/img/photos/projet-jeunes-formation-professionnelle-benin.jpg" alt="Jeunes en formation professionnelle" loading="lazy"></figure>
         <div class="program__body">
           <span class="tag">Insertion</span>
           <h3>D.E.F.I. FITE</h3>
@@ -259,7 +261,7 @@ def render_home():
         </div>
       </article>
       <article class="program reveal">
-        <img src="assets/img/photos/projet-defitfemme.jpg" alt="Femmes réunies lors d'une activité de la Fondation">
+        <figure class="program__figure"><img src="assets/img/photos/projet-defitfemme.jpg" alt="Femmes réunies lors d'une activité de la Fondation" loading="lazy"></figure>
         <div class="program__body">
           <span class="tag">Autonomisation</span>
           <h3>D.E.F.I. Genre</h3>
@@ -268,7 +270,7 @@ def render_home():
         </div>
       </article>
       <article class="program reveal">
-        <img src="assets/img/photos/projet-agriculture-is-our-backbone.jpg" alt="Maraîchers récoltant des légumes">
+        <figure class="program__figure"><img src="assets/img/photos/projet-agriculture-is-our-backbone.jpg" alt="Maraîchers récoltant des légumes" loading="lazy"></figure>
         <div class="program__body">
           <span class="tag">Sécurité alimentaire</span>
           <h3>Sécurité alimentaire</h3>
@@ -363,23 +365,30 @@ def render_home():
 
 
 # ------------------------------------------------------------------ À PROPOS
-EQUIPE = [
-    ("ibnou", "Ibou Omar Barro", "Président", "Gouvernance et relations institutionnelles"),
-    ("abou", "Abou", "Bureau", "Coordination générale"),
-    ("samba", "Samba", "Bureau", "Administration et finances"),
-    ("mariama", "Mariama", "Programmes", "Suivi des programmes éducatifs"),
-    ("seynabou", "Seynabou", "Programmes", "Santé et hygiène"),
-    ("aliou", "Aliou", "Terrain", "Coordination locale"),
-    ("ousmaneba", "Ousmane Ba", "Terrain", "Logistique et interventions"),
-    ("amadousy", "Amadou Sy", "Terrain", "Éducation et daaras"),
-    ("dethie", "Déthié", "Communication", "Relation donateurs"),
-    ("sidibe", "Sidibé", "Communication", "Documents publics"),
-    ("mariata", "Mariata", "Bénéficiaires", "Accompagnement des familles"),
-    ("ass", "Ass", "Bénéficiaires", "Accompagnement des jeunes"),
-    ("yaya", "Yaya", "Formation", "Ateliers et qualification"),
-    ("alioundiaye", "Aliou Ndiaye", "Formation", "Parcours professionnels"),
-    ("ousseynou", "Ousseynou", "Terrain", "Relations avec les partenaires"),
+# Équipe par niveaux (feuille de route) — un seul poste nominatif : le Président.
+# ("key", "Nom", "Fonction", "Mission") ; key=None ⇒ emplacement réservé.
+EQUIPE_NIVEAUX = [
+    ("Conseil d'administration",
+     "Les administrateurs bénévoles, nommés pour trois ans renouvelables une fois, "
+     "délibèrent au moins une fois par trimestre et par procès-verbaux.",
+     [("ibnou", "Ibou Omar Barro", "Président", "Gouvernance et relations institutionnelles")]),
+    ("Administration",
+     "Le président, le vice-président, le secrétaire général, le trésorier et le directeur exécutif "
+     "exécutent les décisions du conseil et assurent la coordination courante.",
+     [(None, "Vice-président", None, "Remplace le président et préside en son absence"),
+      (None, "Secrétaire général", None, "Procès-verbaux, courriers et archives"),
+      (None, "Trésorier", None, "Comptes, budget et contrôle des dépenses"),
+      (None, "Directeur exécutif", None, "Direction opérationnelle et pilotage des programmes")]),
+    ("Personnel",
+     "Les postes d'exécution des programmes, au siège et sur le terrain.",
+     [(None, "Coordination des programmes", None, "Suivi des projets et des résultats"),
+      (None, "Comptabilité", None, "Enregistrement, justificatifs et rapprochements"),
+      (None, "Chargé de programmes éducation", None, "Daaras, D.E.F.I. et D.E.F.I. FITE"),
+      (None, "Chargé de programmes santé", None, "Santé, hygiène et visites médicales"),
+      (None, "Suivi-évaluation", None, "Indicateurs, collecte et rapports"),
+      (None, "Responsable communication", None, "Information du public et relation donateurs")]),
 ]
+
 
 ORGANES = [
     ("Assemblée générale",
@@ -407,10 +416,22 @@ VALEURS = [
 
 
 def render_about():
+    def membre(key, name, role, resp):
+        if key:
+            return ('<figure class="member reveal"><img src="assets/img/team/%s.jpg" alt="%s" loading="lazy">'
+                    '<figcaption><strong>%s</strong><span>%s</span><em>%s</em></figcaption></figure>'
+                    % (key, name, name, role, resp))
+        return ('<figure class="member member--open reveal"><span class="member__ph" aria-hidden="true">%s</span>'
+                '<figcaption><strong>%s</strong><span>%s</span><em>%s</em></figcaption></figure>'
+                % (icon("user"), name, role or "À pourvoir", resp))
+
     equipe = "".join(
-        '<figure class="member reveal"><img src="assets/img/team/%s.jpg" alt="%s" loading="lazy">'
-        '<figcaption><strong>%s</strong><span>%s</span><em>%s</em></figcaption></figure>'
-        % (key, name, name, role, resp) for key, name, role, resp in EQUIPE)
+        '<div class="team-level reveal">'
+        '<div class="team-level__head"><span class="team-level__index">%s</span>'
+        '<h3>%s</h3><p>%s</p></div>'
+        '<div class="team-level__grid">%s</div></div>'
+        % ("%02d" % (i + 1), niveau, desc, "".join(membre(k, n, r, d) for k, n, r, d in membres))
+        for i, (niveau, desc, membres) in enumerate(EQUIPE_NIVEAUX))
     valeurs = "".join(
         '<article class="svc-card reveal"><span class="svc-card__icon">%s</span><h3>%s</h3><p>%s</p></article>'
         % (icon(ic), t, d) for ic, t, d in VALEURS)
@@ -501,7 +522,7 @@ def render_about():
 <section class="section" id="equipe">
   <div class="shell">
     %(head_team)s
-    <div class="team-grid">%(equipe)s</div>
+    <div class="team-levels">%(equipe)s</div>
   </div>
 </section>
 
@@ -550,7 +571,7 @@ def render_about():
                                  "cadence régulière et délibèrent par procès-verbaux."),
         "organes": numlist(ORGANES),
         "head_team": section_head("Notre équipe", "Les visages de la Fondation.",
-                                  "Le conseil, le bureau et les équipes qui font vivre les programmes au quotidien."),
+                                  "Par niveau : le conseil qui décide, l'administration qui coordonne, le personnel qui exécute. Les postes de la feuille de route sont présentés au fur et à mesure des nominations."),
         "equipe": equipe,
         "head_part": section_head("Partenaires", "Ils accompagnent la Fondation.",
                                   "Ministères, agences et organisations de la société civile."),
