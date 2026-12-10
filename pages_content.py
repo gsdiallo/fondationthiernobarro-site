@@ -1,4 +1,4 @@
-ASSET_V = '5.17'
+ASSET_V = '5.18'
 # -*- coding: utf-8 -*-
 """Contenu des pages du site Fondation Thierno Ahmad Barro.
 
@@ -396,7 +396,7 @@ EQUIPE_NIVEAUX = [
        "Conseil d'administration", "Mandat en cours")]),
     ("Administration",
      "Le président, le vice-président, le secrétaire général, le trésorier et l'administrateur "
-     "exécutent les décisions du conseil et assurent la coordination courante.",
+     "général exécutent les décisions du conseil et assurent la coordination courante.",
      [(None, "Vice-président", None, "Remplace le président et préside en son absence",
        "Suppléance du président, coordination de l'ordre du jour et suivi des décisions.",
        ["Suppléance", "Ordre du jour"], "Présidence", "À pourvoir"),
@@ -406,7 +406,7 @@ EQUIPE_NIVEAUX = [
       (None, "Trésorier", None, "Comptes, budget et contrôle des dépenses",
        "Tient les comptes, prépare le budget et contrôle les dépenses avant visa du bureau.",
        ["Budget", "Comptes", "Contrôle des dépenses"], "Bureau", "À pourvoir"),
-      (None, "Administrateur", None, "Coordination détaillée de l'action de la Fondation",
+      (None, "Administrateur général", None, "Coordination détaillée de l'action de la Fondation",
        "Coordonne l'action opérationnelle, encadre l'équipe de projet et rend compte au bureau.",
        ["Coordination", "Encadrement", "Suivi des programmes"], "Bureau", "À pourvoir")]),
     ("Personnel",
