@@ -367,3 +367,15 @@ html body > .site-header .brand__mark img.brand__lockup {
   html body > .site-header .brand__name { color: #ffffff !important; }
   html body > .site-header .brand__name small { color: rgba(246, 249, 252, .88) !important; }
 }
+
+@media (max-width: 860px) {
+  html body > .site-header .header__inner .brand .brand__mark,
+  html body > .site-header .brand .brand__mark,
+  html body .site-header .brand__mark {
+    background: none !important; background-color: transparent !important; background-image: none !important;
+    border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+    overflow: visible !important;
+    width: 40px !important; height: 40px !important; min-width: 40px !important;
+  }
+  html body .site-header .brand__mark img { width: 40px !important; height: 40px !important; }
+}
