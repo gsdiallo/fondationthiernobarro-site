@@ -227,155 +227,272 @@ html body > nav.site-nav { top: calc(46px + var(--topbar-h, 34px)) !important; }
 @media (max-width: 860px) { html body > nav.site-nav { top: calc(12px + var(--topbar-h, 32px)) !important; } }
 
 /* ==========================================================================
-   Bandeau final : une surface verte, contenus centrés
-   bande de contact en haut (plus haute), logo + menu centrés dessous
+   Bandeau final : bande crème (logo, menu, recherche, soutien)
+   + bande de contact vert foncé au-dessus, filet cuivre entre les deux
    ========================================================================== */
 html body > .site-header {
-  --topbar-h: 40px !important;
-  background:
-    radial-gradient(1200px 260px at 18% -40%, rgba(193, 134, 82, .16), transparent 60%),
-    linear-gradient(180deg, #123a3a 0%, #16474a 46%, #1a4c59 100%) !important;
-  border-bottom: 1px solid rgba(193, 134, 82, .55) !important;
-  box-shadow: 0 10px 30px -18px rgba(9, 40, 44, .55);
+  --topbar-h: 38px !important;
+  --header-h: 82px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  flex-wrap: nowrap !important;
+  background: var(--paper, #f6f9fc) !important;
+  border-bottom: 1px solid var(--line, rgba(22, 71, 74, .14)) !important;
+  box-shadow: 0 6px 20px -16px rgba(9, 40, 44, .45);
 }
 
+/* ---- bande de contact ---- */
 html body > .site-header > .topbar {
   background: transparent !important;
-  border-bottom: 1px solid rgba(246, 249, 252, .12) !important;
+  background-image: none !important;
+  border-bottom: 1px solid rgba(193, 134, 82, .55) !important;
   height: var(--topbar-h) !important;
   flex: 0 0 var(--topbar-h) !important;
 }
-html body > .site-header .topbar__inner { padding: 0 32px !important; }
+html body > .site-header .topbar__inner { padding: 0 32px !important; max-width: none !important; }
+html body > .site-header .topbar,
+html body > .site-header .topbar a,
+html body > .site-header .topbar__follow { color: rgba(246, 249, 252, .92) !important; }
 html body > .site-header .topbar__contact a { height: var(--topbar-h); }
-html body > .site-header .topbar__contact a:hover,
-html body > .site-header .topbar__contact a:focus-visible { color: #f0d3b0; }
 html body > .site-header .topbar__social a:hover,
 html body > .site-header .topbar__social a:focus-visible { color: #123a3a; background: #e6c091; }
 
-/* la barre devient transparente sur la même surface */
+/* ---- barre principale (crème) ---- */
 html body > .site-header > .shell,
 html body > .site-header .header__inner {
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
 }
-html body > .site-header > .shell { min-height: auto !important; }
-
-/* logo : plus de médaillon, il se pose sur la bande */
-html body > .site-header .brand__mark {
-  background: none !important;
-  box-shadow: none !important;
-  overflow: visible !important;
-  width: 48px !important;
-  height: 48px !important;
-}
-html body > .site-header .brand__mark img { width: 100% !important; height: 100% !important; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .25)); }
-
-html body > .site-header .brand__name { color: #ffffff !important; }
-html body > .site-header .brand__name small { color: rgba(246, 249, 252, .88) !important; }
-html body > .site-header .brand__tag { color: rgba(230, 192, 145, .92) !important; }
-html body > .site-header .brand__tag::before { background: var(--ochre-soft, #e6c091); width: 46px; }
-
-/* menu : texte clair, centré verticalement sur la barre */
-html body > .site-header .site-nav .nav__link { color: rgba(246, 249, 252, .92) !important; }
-html body > .site-header .site-nav .nav__link:hover,
-html body > .site-header .site-nav .nav__link:focus-visible,
-html body > .site-header .site-nav .nav__item.is-open > .nav__link { color: #ffffff !important; }
-html body > .site-header .site-nav .nav__indicator,
-html body > .site-header .site-nav .nav__link::after { background: var(--ochre-soft, #e6c091) !important; }
-
-/* recherche, langue : surfaces translucides */
-html body > .site-header .header__search {
-  background: rgba(255, 255, 255, .10) !important;
-  border-color: rgba(246, 249, 252, .28) !important;
-  color: rgba(246, 249, 252, .92) !important;
-}
-html body > .site-header .header__search input { color: #ffffff !important; }
-html body > .site-header .header__search input::placeholder { color: rgba(246, 249, 252, .62) !important; }
-html body > .site-header .header__search svg { color: rgba(246, 249, 252, .8) !important; }
-html body > .site-header .lang-switch {
-  border-color: rgba(246, 249, 252, .28) !important;
-  color: rgba(246, 249, 252, .92) !important;
-  background: transparent !important;
-}
-html body > .site-header .lang-switch a { color: rgba(246, 249, 252, .85) !important; }
-html body > .site-header .lang-switch .is-active,
-html body > .site-header .lang-switch [aria-pressed="true"] { background: #ffffff !important; color: #123a3a !important; }
-html body > .site-header .menu-toggle { color: #ffffff !important; border-color: rgba(246, 249, 252, .35) !important; }
-
-/* réglages dimensionnels : hauteur de barre inchangée (64 px), menu centré dessous */
-@media (min-width: 861px) {
-  html body > .site-header > .shell { align-items: center !important; }
-  html body > .site-header > .shell .brand,
-  html body > .site-header > .shell .header__actions { align-self: center !important; }
-  html body > nav.site-nav { top: calc(46px + var(--topbar-h, 40px)) !important; }
-}
-@media (max-width: 860px) {
-  html body > .site-header { --topbar-h: 36px !important; }
-  html body > .site-header > .shell { min-height: 64px !important; display: flex !important; align-items: center !important; }
-  html body > aside, html body > .shell { --x: 0; }
-  html body > .site-header > .shell { padding: 0 16px !important; }
-  html body > .site-header .header__actions .menu-toggle { top: calc(var(--topbar-h) + 10px) !important; }
+html body > .site-header > .shell {
+  flex: 0 0 var(--header-h) !important;
+  min-height: var(--header-h) !important;
+  display: flex !important;
+  align-items: center !important;
 }
 
-/* le menu sur la bande verte : il restait blanc sur blanc (règle du site) */
-@media (min-width: 861px) {
-  html body > nav.site-nav,
-  html body > .site-header .site-nav { display: flex !important; visibility: visible !important; opacity: 1 !important; }
-  html body > nav.site-nav .nav__item .nav__link,
-  html body > nav.site-nav .nav__item .nav__toggle,
-  html body > .site-header .site-nav .nav__link,
-  html body > .site-header .site-nav .nav__toggle {
-    color: rgba(246, 249, 252, .93) !important;
-    opacity: 1 !important;
-  }
-  html body > nav.site-nav .nav__link .nav__label,
-  html body > nav.site-nav .nav__link span { color: inherit !important; }
-  html body > nav.site-nav .nav__link svg,
-  html body > nav.site-nav .nav__caret { color: rgba(230, 192, 145, .95) !important; stroke: currentColor !important; }
+/* ---- logo : emblème de charte, posé sur la bande (aucun médaillon) ---- */
+html body > .site-header,
+html body > .site-header .brand {
+  color: var(--ink, #123a3a) !important;
 }
-
-/* emblème : le carré venait d'un fond hérité sur l'image */
+html body > .site-header .brand {
+  color: var(--ink, #123a3a) !important;
+  position: static !important;
+  transform: none !important;
+  align-self: center !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
 html body > .site-header .brand__mark,
 html body > .site-header .brand__mark img,
 html body > .site-header .brand__mark img.brand__lockup {
-  background: transparent !important;
-  background-color: transparent !important;
-  box-shadow: none !important;
-  border: 0 !important;
+  width: 44px !important; height: 44px !important;
+  min-width: 44px !important; max-width: 44px !important; max-height: 44px !important;
+  background: transparent !important; background-color: transparent !important; background-image: none !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  overflow: visible !important;
+  object-fit: contain !important;
   mix-blend-mode: normal !important;
 }
-html body > .site-header .brand__mark img { object-fit: contain !important; }
+html body > .site-header .brand__text { display: flex !important; flex-direction: column !important; justify-content: center !important; }
+html body > .site-header .brand__name { color: var(--ink, #123a3a) !important; }
+html body > .site-header .brand__name small { color: var(--ink-soft, #16474a) !important; }
+html body > .site-header .brand__tag { color: var(--muted, #5b6b6f) !important; }
+html body > .site-header .brand__tag::before { background: var(--ochre, #b97a3d) !important; width: 46px; }
 
-/* dernier mot sur l'emblème : carré, l'image remplit le cadre, fond strictement transparent */
-html body > .site-header .brand__mark { width: 48px !important; height: 48px !important; background: transparent !important; box-shadow: none !important; }
-html body > .site-header .brand__mark img,
-html body > .site-header .brand__mark img.brand__lockup {
-  width: 48px !important; height: 48px !important; max-width: 48px !important; max-height: 48px !important;
-  object-fit: contain !important;
-  background: transparent !important; background-color: transparent !important;
-  box-shadow: none !important; border-radius: 0 !important;
+/* ---- menu : texte sombre, centré verticalement ---- */
+html body > .site-header .site-nav .nav__link { color: var(--ink, #123a3a) !important; }
+html body > .site-header .site-nav .nav__link:hover,
+html body > .site-header .site-nav .nav__link:focus-visible,
+html body > .site-header .site-nav .nav__item.is-open > .nav__link { color: var(--ochre-dark, #8a5524) !important; }
+html body > .site-header .site-nav .nav__indicator,
+html body > .site-header .site-nav .nav__link::after { background: var(--ochre, #b97a3d) !important; }
+
+/* ---- actions : recherche, langue, soutien, centrées ---- */
+html body > .site-header .header__actions {
+  position: relative !important;
+  right: auto !important; top: auto !important;
+  transform: none !important;
+  align-self: center !important;
+  display: flex !important;
+  align-items: center !important;
 }
+html body > .site-header .header__search {
+  background: #ffffff !important;
+  border: 1px solid var(--line, rgba(22, 71, 74, .18)) !important;
+  color: var(--muted, #5b6b6f) !important;
+}
+html body > .site-header .header__search input { color: var(--ink, #123a3a) !important; }
+html body > .site-header .header__search svg { color: var(--muted, #5b6b6f) !important; }
+html body > .site-header .lang-switch {
+  background: transparent !important;
+  border: 1px solid var(--line, rgba(22, 71, 74, .18)) !important;
+  color: var(--ink, #123a3a) !important;
+}
+html body > .site-header .lang-switch a { color: var(--ink-soft, #16474a) !important; }
+html body > .site-header .lang-switch .is-active,
+html body > .site-header .lang-switch [aria-pressed="true"] { background: var(--ink, #123a3a) !important; color: #ffffff !important; }
+html body > .site-header .menu-toggle { color: var(--ink, #123a3a) !important; border-color: var(--line, rgba(22, 71, 74, .2)) !important; background: transparent !important; }
 
-/* mobile : médaillon sans fond, texte clair comme sur le bureau */
-@media (max-width: 860px) {
-  html body > .site-header .brand__mark {
-    background: none !important; background-image: none !important;
-    border-radius: 0 !important; box-shadow: none !important;
-    width: 40px !important; height: 40px !important;
+/* ---- menu principal + sous-menus : position d'origine sous la barre ---- */
+@media (min-width: 861px) {
+  html body > nav.site-nav,
+  html body > .site-header .site-nav {
+    top: calc(46px + var(--topbar-h, 38px)) !important;
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
   }
-  html body > .site-header .brand__name { color: #ffffff !important; }
-  html body > .site-header .brand__name small { color: rgba(246, 249, 252, .88) !important; }
+  html body > nav.site-nav .nav__item .nav__link,
+  html body > nav.site-nav .nav__item .nav__toggle,
+  html body > .site-header .site-nav .nav__link { color: var(--ink, #123a3a) !important; opacity: 1 !important; }
+  html body > nav.site-nav .nav__link .nav__label,
+  html body > nav.site-nav .nav__link span { color: inherit !important; }
+  html body > nav.site-nav .nav__link svg,
+  html body > nav.site-nav .nav__caret { color: var(--ochre, #b97a3d) !important; stroke: currentColor !important; }
 }
 
+/* ---- mobile ---- */
 @media (max-width: 860px) {
-  html body > .site-header .header__inner .brand .brand__mark,
+  html body > .site-header { --topbar-h: 34px !important; --header-h: 64px !important; }
+  html body > .site-header > .shell { display: flex !important; align-items: center !important; padding: 0 16px !important; }
+  html body > .site-header .header__actions { display: none !important; }
+  html body > .site-header .menu-toggle { display: grid !important; position: static !important; top: auto !important; color: var(--ink, #123a3a) !important; }
+  html body > .site-header .brand__mark,
+  html body .site-header .brand__mark { width: 40px !important; height: 40px !important; }
+  html body > .site-header .brand__mark img { width: 40px !important; height: 40px !important; }
+}
+
+/* couleur crème réellement appliquée + hauteur utile de la barre */
+html body > .site-header,
+html body > .site-header:not(.is-scrolled),
+html body > .site-header.is-scrolled,
+html body.has-hero > .site-header,
+html body.has-hero > .site-header:not(.is-scrolled) {
+  background: #f4f1e9 !important;
+  background-color: #f4f1e9 !important;
+  background-image: none !important;
+  border-bottom: 1px solid rgba(185, 122, 61, .45) !important;
+  box-shadow: 0 1px 0 rgba(18, 58, 58, .06) !important;
+}
+html body > .site-header > .shell,
+html body > .site-header .header__inner {
+  height: 84px !important;
+  min-height: 84px !important;
+  flex: 0 0 84px !important;
+  align-items: center !important;
+}
+html body > .site-header .brand__text { line-height: 1.02 !important; }
+html body > .site-header .brand__name { line-height: 1.04 !important; }
+html body > .site-header .brand__tag { margin-top: 8px !important; line-height: 1 !important; }
+html body > .site-header .topbar { background: #123a3a !important; background-image: linear-gradient(90deg, #123a3a 0%, #164444 55%, #1a4c59 100%) !important; }
+@media (max-width: 860px) {
+  html body > .site-header,
+  html body > .site-header:not(.is-scrolled) { background: #f4f1e9 !important; background-image: none !important; }
+  html body > .site-header > .shell { height: 64px !important; min-height: 64px !important; flex: 0 0 64px !important; }
+  html body > .site-header .brand__tag { margin-top: 4px !important; }
+}
+
+/* menu principal et sous-menus : ancres sous le bas réel du bandeau (bande + barre) */
+html body > nav.site-nav,
+html body > .site-header .site-nav {
+  top: calc(var(--topbar-h, 38px) + 84px) !important;
+}
+@media (max-width: 860px) {
+  html body > nav.site-nav,
+  html body > .site-header .site-nav { top: calc(var(--topbar-h, 34px) + 64px) !important; }
+}
+
+/* centrage vertical strict : logo, menu et bloc recherche sur l'axe de la barre */
+html body > .site-header > .shell { display: flex !important; }
+html body > .site-header > .shell .header__inner {
+  height: 84px !important;
+  align-items: center !important;
+}
+html body > .site-header > .shell .brand,
+html body > .site-header > .shell .header__actions,
+html body > .site-header > .shell .site-nav { margin-top: 0 !important; margin-bottom: 0 !important; align-self: center !important; }
+html body > .site-header .brand__text { transform: none !important; }
+@media (max-width: 860px) {
+  html body > .site-header > .shell .header__inner { height: 64px !important; }
+}
+
+/* menu principal dans la barre crème, centré avec le logo (structure GoHUB) */
+@media (min-width: 861px) {
+  html body > nav.site-nav,
+  html body > .site-header .site-nav {
+    position: absolute !important;
+    top: calc(var(--topbar-h, 38px) + 8px) !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    height: 68px !important;
+    align-items: center !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: 0 !important;
+  }
+  html body > nav.site-nav .nav__item,
+  html body > nav.site-nav .nav__link { height: 68px !important; display: inline-flex !important; align-items: center !important; }
+  html body > nav.site-nav .nav__indicator { bottom: 16px !important; }
+  /* le menu reste au-dessus de la barre, sous la couche « contenu » du site */
+  html body > nav.site-nav,
+  html body > .site-header .site-nav,
+  html body > .site-header .site-nav.nav { z-index: 120 !important; }
+  html body > .site-header { z-index: 100 !important; }
+}
+
+/* sous-menus : ouverts juste sous le bas de la barre crème */
+@media (min-width: 861px) {
+  html body > nav.site-nav .nav__item .nav__panel,
+  html body > nav.site-nav .nav__panel,
+  html body > .site-header .site-nav .nav__panel {
+    top: calc(var(--topbar-h, 38px) + 78px) !important;
+  }
+}
+
+/* le sous-titre ne touche plus le bas de la barre */
+html body > .site-header .brand__tag {
+  display: block !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 100% !important;
+  margin-top: 6px !important;
+  line-height: 1.2 !important;
+}
+html body > .site-header .brand__text { max-width: none !important; overflow: visible !important; }
+
+/* mobile : plus aucun fond sur l'emblème, bouton de menu toujours visible */
+@media (max-width: 860px) {
   html body > .site-header .brand .brand__mark,
-  html body .site-header .brand__mark {
+  html body > .site-header .header__inner .brand .brand__mark,
+  html body .site-header .brand__mark,
+  html body > .site-header img.brand__mark {
     background: none !important; background-color: transparent !important; background-image: none !important;
     border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
-    overflow: visible !important;
-    width: 40px !important; height: 40px !important; min-width: 40px !important;
+    outline: 0 !important; overflow: visible !important;
+    width: 42px !important; height: 42px !important; min-width: 42px !important; max-width: 42px !important;
   }
-  html body .site-header .brand__mark img { width: 40px !important; height: 40px !important; }
+  html body .site-header .brand__mark img,
+  html body > .site-header .brand__mark img { background: transparent !important; width: 42px !important; height: 42px !important; }
+  html body > .site-header .shell .header__actions,
+  html body > .site-header .shell .header__inner .header__actions {
+    display: flex !important;
+    position: static !important;
+    margin-left: auto !important;
+  }
+  html body .site-header .menu-toggle,
+  html body > .site-header .menu-toggle,
+  html body > .site-header .header__actions .menu-toggle {
+    display: grid !important; visibility: visible !important; opacity: 1 !important;
+    position: fixed !important; top: calc(var(--topbar-h, 34px) + 10px) !important; right: 16px !important;
+    width: 44px !important; height: 44px !important; z-index: 130 !important;
+    color: var(--ink, #123a3a) !important;
+    background: #ffffff !important;
+    border: 1px solid rgba(22, 74, 74, .22) !important;
+    border-radius: 50% !important;
+  }
 }
