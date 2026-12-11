@@ -606,3 +606,12 @@ html body .site-nav .nav__panel { max-width: calc(100vw - 32px) !important; }
   html body .site-nav .nav__item:nth-child(4) .nav__panel { left: 754px !important; }
   html body .site-nav .nav__item:nth-child(5) .nav__panel { left: 822px !important; }
 }
+
+/* Le sous-menu remonte jusqu'au rebord de la barre : le script pose le
+   decalage vertical dans --panel-shift (0 quand il n'y a rien a remonter).
+   Aucun filet de fond n'apparait plus entre le menu et le panneau. */
+@media (min-width: 861px) {
+  html body .site-nav .nav__panel {
+    translate: 0 var(--panel-shift, 0px) !important;
+  }
+}

@@ -54,14 +54,12 @@
        valeur d'une ouverture precedente ni du chargement de la feuille de style. */
     panel.style.setProperty("left", "", "important");
     panel.style.setProperty("right", "", "important");
+    panel.style.setProperty("top", "", "important");
     panel.style.setProperty("max-width", "", "important");
+    panel.style.setProperty("--panel-shift", "0px");
     panel.offsetWidth;   /* reflow : la feuille de style est appliquee */
-    /* Le panneau est en position fixe. Sa position CSS par defaut (calc sur le
-       parent) n'est pas fiable : l'onglet, lui, est dans le flux. On mesure donc
-       l'onglet dans le flux (offsetLeft + decalage du menu), on pose le panneau
-       a left:0 pour lire son origine reelle, puis on pose la difference. S'il
-       deborderait a droite, il s'aligne sur le bord de l'ecran. */
     var margin = 16;
+    /* --- horizontal : le panneau s'ouvre a l'aplomb de son onglet --- */
     var tab = link.getBoundingClientRect().left;
     panel.style.setProperty("left", "0px", "important");
     var w = panel.getBoundingClientRect().width;
@@ -72,6 +70,13 @@
     if (finalLeft < margin) finalLeft = margin;
     panel.style.setProperty("max-width", Math.round(window.innerWidth - 2 * margin) + "px", "important");
     panel.style.setProperty("left", finalLeft + "px", "important");
+    /* --- vertical : le panneau remonte jusqu'au rebord du menu ---
+       top est en position fixe (coordonnees fenetre) : on mesure le haut rendu
+       par la feuille de style, puis on cale le panneau pour que son bord
+       superieur touche le bas de la barre. Le decalage passe par une variable
+       CSS, insensible aux regles !important ecrites sur top. */
+    var rendu = panel.getBoundingClientRect().top;
+    panel.style.setProperty("--panel-shift", Math.round(nav.getBoundingClientRect().bottom - 1 - rendu) + "px");
   }
 
   /* ------------------------------------------------------ ouverture/fermeture */
