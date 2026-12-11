@@ -18,7 +18,7 @@ BBOX_SENEGAL = [92.8, 248.0, 165.9, 300.9]
 SENEGAL_ORIENTATIONS = []
 
 SITES = [
-    ("Dakar", "Siège de la Fondation", "Résidence Amina, SIPRES II Prolongé, Sud Foire.", 102.6, 282.6, "Siège"),
+    ("Dakar", "Siège de la Fondation", "SICAP Sacré-Cœur.", 102.6, 282.6, "Siège"),
     ("Mbour", "Bureau et terrain", "Le daara familial et les programmes y sont portés depuis 1894.", 107.6, 285.6, "Bureau"),
 ]
 
@@ -184,8 +184,8 @@ GOUVERNANCE = [
     ("Un conseil d'administration", "Il décide et contrôle&nbsp;: stratégie, budget, nominations, mandats et "
      "comptes. Ses délibérations sont écrites, signées et conservées."),
     ("Un président", "Il préside, représente la Fondation, garantit son identité et évalue la direction."),
-    ("Une direction exécutive", "Elle reçoit une délégation écrite, conduit les programmes, recrute, engage et "
-     "rend compte."),
+    ("Un administrateur général", "Il joue le rôle de directeur exécutif&nbsp;: il reçoit une délégation écrite, "
+     "conduit les programmes, recrute, engage et rend compte."),
     ("Des comités d'instruction", "Finances, programmes et qualité, éthique et protection&nbsp;: les dossiers "
      "arrivent au conseil déjà instruits."),
     ("Un conseil des sages", "Des personnalités consultatives veillent à la continuité, à la mémoire et à la "
