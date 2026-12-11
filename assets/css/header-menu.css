@@ -1107,3 +1107,34 @@ html body > nav.site-nav .nav__panel .nav__col + .nav__col { margin-top: 0; }
   html body > nav.site-nav .nav__panel .nav__links > .nav__all-row { margin-top: 10px; }
   html body > nav.site-nav .nav__panel .nav__links > .nav__all { display: flex !important; width: auto !important; }
 }
+/* --- placements des groupes (dernier bloc de la feuille) ---
+   Les grilles sont déclarées par les attributs `cls` du panneau ; ici seulement l'ordre des
+   boîtes, qui n'occupe pas de rangée tant que le bloc « Tous … » n'est pas posé en premier. --- */
+@media (min-width: 861px) {
+  html body > nav.site-nav .nav__panel .nav__links { grid-auto-flow: row dense !important; }
+  html body > nav.site-nav .nav__panel .nav__links > .nav__all-row { order: -1; grid-column: 1 / -1; }
+  html body > nav.site-nav .nav__panel .nav__links > .md-colonne-1 { grid-column: 1; grid-row: 1; }
+  html body > nav.site-nav .nav__panel .nav__links > .md-colonne-2 { grid-column: 1; grid-row: 2; }
+  html body > nav.site-nav .nav__panel .nav__links > .md-colonne-3 { grid-column: 1; grid-row: 3; }
+  html body > nav.site-nav .nav__panel .nav__links > .md-pair-1 { grid-column: 1; grid-row: 1; }
+  html body > nav.site-nav .nav__panel .nav__links > .md-pair-2 { grid-column: 2; grid-row: 1; }
+  html body > nav.site-nav .nav__panel .nav__links > .md-tri-1 { grid-column: 1; grid-row: 1 / span 2; }
+  html body > nav.site-nav .nav__panel .nav__links > .md-tri-2 { grid-column: 2; grid-row: 1; }
+  html body > nav.site-nav .nav__panel .nav__links > .md-tri-3 { grid-column: 2; grid-row: 2; }
+}
+/* === Mise en page des sous-menus (bloc final, mesuré sur le rendu réel) ===
+   Le panneau est une grille « liens | carte » ; à l'intérieur, les groupes sont répartis
+   en flex (deux colonnes), la première colonne recevant le bloc long. --- */
+@media (min-width: 861px) {
+  .site-nav .nav__links { display: flex !important; flex-wrap: wrap; column-gap: 24px; row-gap: 0; align-items: flex-start; }
+  .site-nav .nav__links > .nav__col { flex: 1 1 calc(50% - 12px); min-width: 0; }
+  .site-nav .nav__links > .nav__all-row { flex: 1 1 100%; order: 3; margin-top: 10px; }
+  /* un seul groupe : toute la largeur */
+  .site-nav .nav__links > .nav__col.md-colonne-1 { flex: 1 1 100%; }
+  /* trois groupes : domaine à gauche sur deux rangées, programmes et campagnes à droite */
+  .site-nav .nav__links > .nav__col.md-tri-1 { flex: 1 1 calc(50% - 12px); order: 1; }
+  .site-nav .nav__links > .nav__col.md-tri-2 { flex: 1 1 calc(50% - 12px); order: 2; border-left: 1px solid var(--line-soft); padding-left: 24px; }
+  .site-nav .nav__links > .nav__col.md-tri-3 { flex: 1 1 calc(50% - 12px); order: 2; border-left: 1px solid var(--line-soft); padding-left: 24px; }
+  /* deux groupes côte à côte */
+  .site-nav .nav__links > .nav__col.md-pair-2 { border-left: 1px solid var(--line-soft); padding-left: 24px; }
+}
