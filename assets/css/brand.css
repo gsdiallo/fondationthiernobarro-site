@@ -571,3 +571,30 @@ html body > .site-header .brand__tag::before { width: 40px !important; height: 1
   html body > nav.site-nav .nav__item:nth-of-type(4) .nav__panel { left: var(--nav-l4, auto) !important; }
   html body > nav.site-nav .nav__item:nth-of-type(5) .nav__panel { left: var(--nav-l5, auto) !important; }
 }
+
+/* panneaux : largeur fixe selon la rubrique, jamais plus large que l'ecran */
+html body > .site-header .site-nav .nav__panel[data-panel="standard"] { width: 640px !important; max-width: calc(100vw - 32px) !important; }
+html body > .site-header .site-nav .nav__panel[data-panel="medium"] { width: 700px !important; max-width: calc(100vw - 32px) !important; }
+
+/* largeurs : Programmes et La Fondation 640, Impact 560, Agir / Actualites 480 */
+html body > .site-header .site-nav .nav__item:nth-child(1) .nav__panel { width: 640px !important; }
+html body > .site-header .site-nav .nav__item:nth-child(2) .nav__panel { width: 640px !important; }
+html body > .site-header .site-nav .nav__item:nth-child(3) .nav__panel { width: 560px !important; }
+html body > .site-header .site-nav .nav__item:nth-child(4) .nav__panel { width: 480px !important; }
+html body > .site-header .site-nav .nav__item:nth-child(5) .nav__panel { width: 480px !important; }
+
+/* largeur par rubrique, quelle que soit la structure du menu */
+html body .site-nav .nav__panel[aria-label="La Fondation"] { width: 640px !important; }
+html body .site-nav .nav__panel[aria-label="Programmes"] { width: 640px !important; }
+html body .site-nav .nav__panel[aria-label="Impact"] { width: 560px !important; }
+html body .site-nav .nav__panel[aria-label="Agir"] { width: 480px !important; }
+html body .site-nav .nav__panel[aria-label="Actualités"] { width: 480px !important; }
+html body .site-nav .nav__panel { max-width: calc(100vw - 32px) !important; }
+
+@media (min-width: 861px) {
+  html body .site-nav .nav__item:nth-child(1) .nav__panel { left: 445px !important; }
+  html body .site-nav .nav__item:nth-child(2) .nav__panel { left: 549px !important; }
+  html body .site-nav .nav__item:nth-child(3) .nav__panel { left: 670px !important; }
+  html body .site-nav .nav__item:nth-child(4) .nav__panel { left: 754px !important; }
+  html body .site-nav .nav__item:nth-child(5) .nav__panel { left: 822px !important; }
+}
