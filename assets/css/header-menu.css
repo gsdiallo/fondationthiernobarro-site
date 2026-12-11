@@ -759,6 +759,37 @@ body:not(.has-hero) main { padding-top: 64px; }
 /* ==========================================================================
    Mobile — bandeau minimal et tiroir propre (définitif)
    ========================================================================== */
+html body > .site-header .nav-slot { display: block !important; width: 0 !important; min-width: 0 !important; max-width: 0 !important; flex: 0 0 0 !important; }
+@media (min-width: 861px) {
+  html body > .site-header { position: relative; }
+  html body > .site-header .shell { display: block !important; position: static !important; min-height: 72px; }
+  html body > .site-header .brand { position: absolute; left: 0; top: 50%; transform: translateY(-50%); }
+  html body > .site-header .header__actions { position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
+  html body > nav.site-nav {
+    position: absolute !important;
+    top: 50% !important;
+    height: auto !important;
+    max-height: none !important;
+    left: 230px !important;
+    right: var(--actions-w, 486px) !important;
+    transform: translateY(-50%) !important;
+    width: auto !important;
+    max-width: none !important;
+  }
+  html body > nav.site-nav > .shell > .nav__list,
+  html body > nav.site-nav > .nav__list { display: flex !important; justify-content: flex-end; gap: 2px; }
+  html body > nav.site-nav .nav__link { padding: 0 10px !important; font-size: .8rem !important; }
+  /* le bandeau (et la liste) restent sur une seule ligne, même en lien flex */
+  html body > nav.site-nav .nav__list--main,
+  html body > nav.site-nav > .nav__list { flex-direction: row !important; flex-wrap: nowrap !important; }
+  html body > nav.site-nav .nav__item { flex: 0 0 auto; }
+}
+@media (max-width: 1180px) {
+  html body > .site-header .nav-slot { display: none !important; }
+  html body > nav.site-nav { left: 210px !important; }
+  html body > nav.site-nav .nav__link { padding: 0 6px !important; font-size: .74rem !important; }
+}
+html body > .site-header .brand__lockup { height: 50px; max-height: 50px; }
 @media (max-width: 860px) {
   html body > .site-header .shell {
     display: flex !important;
@@ -1081,4 +1112,96 @@ html body > nav.site-nav .nav__panel .nav__col + .nav__col { margin-top: 0; }
   @supports (anchor-name: --x) {
     html body > nav.site-nav { left: calc(anchor(--ftab-brand right) + 18px) !important; }
   }
+}
+
+/* ==========================================================================
+   SOUS-MENU — liens et colonnes (correctif définitif)
+   Chaque lien est son propre conteneur : titre et description ne participent plus
+   à la grille du panneau. Les colonnes de liens sont des lignes explicites.
+   ========================================================================== */
+@media (min-width: 861px) {
+  html body > nav.site-nav .nav__panel .nav__list > li > a,
+  html body > nav.site-nav .nav__panel .nav__list > li > a > strong,
+  html body > nav.site-nav .nav__panel .nav__list > li > a > span {
+    width: auto !important; height: auto !important; min-width: 0 !important; max-width: none !important;
+  }
+  html body > nav.site-nav .nav__panel .nav__list > li > a {
+    display: inline-grid !important;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-flow: row;
+    align-content: start;
+    align-items: start;
+    justify-items: start;
+    gap: 1px;
+    box-sizing: border-box;
+    padding: 8px 10px;
+    border-radius: 8px;
+    text-overflow: clip;
+    white-space: normal;
+  }
+  html body > nav.site-nav .nav__panel .nav__list > li > a:hover,
+  html body > nav.site-nav .nav__panel .nav__list > li > a:focus-visible {
+    background: rgba(193, 134, 82, .07);
+    outline: none;
+  }
+  html body > nav.site-nav .nav__panel .nav__list > li { min-width: 0; }
+
+  html body > nav.site-nav .nav__panel[data-panel="wide"] .nav__links {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    grid-auto-flow: row !important;
+    grid-auto-rows: auto !important;
+    column-gap: 26px;
+    align-items: start;
+  }
+  html body > nav.site-nav .nav__panel[data-panel="wide"] .nav__links > .nav__col:nth-child(1) { grid-column: 1; grid-row: 1 / span 2; }
+  html body > nav.site-nav .nav__panel[data-panel="wide"] .nav__links > .nav__col:nth-child(2) { grid-column: 2; grid-row: 1; padding-left: 24px; border-left: 1px solid var(--line-soft); }
+  html body > nav.site-nav .nav__panel[data-panel="wide"] .nav__links > .nav__col:nth-child(3) { grid-column: 2; grid-row: 2; padding-left: 24px; border-left: 1px solid var(--line-soft); }
+  html body > nav.site-nav .nav__panel[data-panel="wide"] .nav__links > .nav__col:nth-child(2) .nav__list {
+    border-bottom: 0; padding-bottom: 0;
+  }
+  html body > nav.site-nav .nav__panel[data-panel="wide"] .nav__links > .nav__col:nth-child(3) .nav__group { margin-top: 12px; }
+  html body > nav.site-nav .nav__panel[data-panel="wide"] .nav__links > .nav__col:nth-child(1) .nav__list > li > a { padding: 10px 10px; }
+  html body > nav.site-nav .nav__panel[data-panel="wide"] .nav__all { grid-column: 1 / -1; }
+
+  /* rubriques à deux groupes : les deux colonnes se placent côte à côte, centrées */
+  html body > nav.site-nav .nav__panel[data-panel="regular"] .nav__links {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    grid-auto-flow: row !important;
+    align-items: start;
+    column-gap: 22px;
+  }
+  html body > nav.site-nav .nav__panel[data-panel="regular"] .nav__links > .nav__col:nth-child(1) { grid-column: 1; grid-row: 1; }
+  html body > nav.site-nav .nav__panel[data-panel="regular"] .nav__links > .nav__col:nth-child(2) { grid-column: 2; grid-row: 1; }
+  html body > nav.site-nav .nav__panel[data-panel="regular"] .nav__all { grid-column: 1 / -1; }
+}
+
+@media (min-width: 861px) {
+  html body > nav.site-nav .nav__panel .nav__list > li > a { display: block !important; }
+  html body > nav.site-nav .nav__panel .nav__list > li > a > strong { display: block !important; }
+  html body > nav.site-nav .nav__panel .nav__list > li > a > span { display: block !important; }
+  html body > nav.site-nav .nav__panel[data-panel="regular"] .nav__links > .nav__col:nth-child(1) > .nav__list,
+  html body > nav.site-nav .nav__panel[data-panel="regular"] .nav__links > .nav__col:nth-child(2) > .nav__list {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-auto-flow: row;
+    align-items: start;
+  }
+}
+
+/* Les listes INTERNES d'un sous-menu restent des colonnes, jamais des rangées */
+@media (min-width: 861px) {
+  html body > nav.site-nav .nav__panel .nav__list,
+  html body > nav.site-nav .nav__panel .nav__links .nav__list,
+  html body > nav.site-nav .nav__panel .nav__col .nav__list {
+    display: block !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    width: auto !important;
+  }
+  html body > nav.site-nav .nav__panel .nav__list > li { display: block !important; width: auto !important; }
+  html body > nav.site-nav .nav__panel .nav__list > li > a { display: block !important; width: 100% !important; box-sizing: border-box; }
+  html body > nav.site-nav .nav__panel .nav__list > li > a > strong { display: block !important; }
+  html body > nav.site-nav .nav__panel .nav__list > li > a > span { display: block !important; }
 }
