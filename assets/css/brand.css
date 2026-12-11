@@ -587,8 +587,16 @@ html body > .site-header .site-nav .nav__item:nth-child(5) .nav__panel { width: 
 html body .site-nav .nav__panel[aria-label="La Fondation"] { width: 640px !important; }
 html body .site-nav .nav__panel[aria-label="Programmes"] { width: 640px !important; }
 html body .site-nav .nav__panel[aria-label="Impact"] { width: 560px !important; }
-html body .site-nav .nav__panel[aria-label="Agir"] { width: 480px !important; }
-html body .site-nav .nav__panel[aria-label="Actualités"] { width: 480px !important; }
+html body .site-nav .nav__panel[aria-label="Agir"] { width: 580px !important; }
+html body .site-nav .nav__panel[aria-label="Actualités"] { width: 520px !important; }
+
+/* colonnes du panneau : la vignette garde sa largeur, les listes prennent le
+   reste. Sans cela, les deux colonnes de liens partagent la largeur a parts
+   egales et les textes tombent a quatre mots par ligne. */
+html body .site-nav .nav__panel .nav__links { grid-template-columns: 1fr 1fr !important; }
+html body .site-nav .nav__panel .nav__column { flex: 0 0 150px !important; width: 150px !important; min-width: 150px !important; }
+html body .site-nav .nav__panel[aria-label="Actualités"] .nav__links { grid-template-columns: 1fr !important; }
+html body .site-nav .nav__panel[aria-label="Actualités"] .nav__column { flex: 0 0 160px !important; width: 160px !important; min-width: 160px !important; }
 html body .site-nav .nav__panel { max-width: calc(100vw - 32px) !important; }
 
 @media (min-width: 861px) {

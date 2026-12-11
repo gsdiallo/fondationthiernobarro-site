@@ -36,41 +36,42 @@
     }
   }
 
+  function openLinkOf(item) {
+    var a = item.querySelector(".nav__link");
+    if (!a) {
+      a = Array.prototype.filter.call(item.querySelectorAll("a"), function (x) {
+        return !!x.getAttribute("aria-expanded") || !!x.getAttribute("aria-controls");
+      })[0];
+    }
+    return a || item.querySelector("a");
+  }
+
   function positionPanel(item) {
     var panel = item.querySelector(".nav__panel");
-    var link = item.querySelector(".nav__link") || item.querySelector("a");
+    var link = openLinkOf(item);
     if (!panel || !link) return;
-    var panel = item.querySelector(".nav__panel");
-    var link = item.querySelector(".nav__link");
-    if (!panel || !link) return;
-    /* Le panneau a peut-etre ete place avant que la feuille de style ne
-       s'applique : on efface la position puis on remesure a chaque ouverture. */
+    /* On repart de zero a chaque ouverture : le panneau ne doit garder aucune
+       valeur d'une ouverture precedente ni du chargement de la feuille de style. */
     panel.style.setProperty("left", "", "important");
+    panel.style.setProperty("right", "", "important");
     panel.style.setProperty("max-width", "", "important");
-    panel.offsetWidth;   /* reflow avant de relire les positions */
-    /* Placement exact : on ouvre le panneau, on le pose a left:0, on lit son
-       origine reelle, puis on pose la difference avec l'origine de l'onglet.
-       S'il deborderait a droite, il s'aligne sur le bord de l'ecran. */
+    panel.offsetWidth;   /* reflow : la feuille de style est appliquee */
+    /* Le panneau est en position fixe. Sa position CSS par defaut (calc sur le
+       parent) n'est pas fiable : l'onglet, lui, est dans le flux. On mesure donc
+       l'onglet dans le flux (offsetLeft + decalage du menu), on pose le panneau
+       a left:0 pour lire son origine reelle, puis on pose la difference. S'il
+       deborderait a droite, il s'aligne sur le bord de l'ecran. */
     var margin = 16;
-    panel.classList.add("is-open");
-    panel.style.setProperty("left", "0px", "important");
-    panel.style.setProperty("right", "auto", "important");
-    var r = panel.getBoundingClientRect().left;
     var tab = link.getBoundingClientRect().left;
-    var w = panel.getBoundingClientRect().width || 700;
-    var desired = Math.round(tab - r);
-    var fits = desired >= margin && desired + w + margin <= window.innerWidth;
-    var finalLeft = fits ? desired : Math.max(margin, Math.round(window.innerWidth - w - margin));
-    panel.style.setProperty("left", finalLeft + "px", "important");
-    panel.style.setProperty("max-width", Math.round(window.innerWidth - 2 * margin) + "px", "important");
-    /* deuxieme mesure : les marges de la feuille changent la largeur */
-    var r2 = 0;
     panel.style.setProperty("left", "0px", "important");
-    r2 = panel.getBoundingClientRect().left;
-    var w2 = panel.getBoundingClientRect().width;
-    var d2 = Math.round(tab - r2);
-    var ok2 = d2 >= margin && d2 + w2 + margin <= window.innerWidth;
-    panel.style.setProperty("left", (ok2 ? d2 : Math.max(margin, Math.round(window.innerWidth - w2 - margin))) + "px", "important");
+    var w = panel.getBoundingClientRect().width;
+    var origine = panel.getBoundingClientRect().left;
+    var finalLeft = Math.round(tab - origine);
+    var maxLeft = Math.round(window.innerWidth - w - margin);
+    if (finalLeft > maxLeft) finalLeft = maxLeft;
+    if (finalLeft < margin) finalLeft = margin;
+    panel.style.setProperty("max-width", Math.round(window.innerWidth - 2 * margin) + "px", "important");
+    panel.style.setProperty("left", finalLeft + "px", "important");
   }
 
   /* ------------------------------------------------------ ouverture/fermeture */
@@ -78,7 +79,7 @@
     items.forEach(function (it) {
       if (it !== except) {
         it.classList.remove("is-open");
-        var link = it.querySelector(".nav__link");
+        var link = openLinkOf(it);
         if (link) link.setAttribute("aria-expanded", "false");
       }
     });
@@ -86,8 +87,8 @@
 
   function openItem(item) {
     closeAll(item);
-    positionPanel(item);
     item.classList.add("is-open");
+    positionPanel(item);
     var link = item.querySelector(".nav__link");
     if (link) link.setAttribute("aria-expanded", "true");
   }
