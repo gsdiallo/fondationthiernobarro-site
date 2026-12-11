@@ -1,0 +1,227 @@
+
+/* ==========================================================================
+   Bandeau — logo  (feuille dédiée, chargée en dernier)
+   ========================================================================== */
+html body > .site-header .brand {
+  position: static !important;          /* la règle héritée le posait contre le bord haut */
+  transform: none !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  width: auto !important;
+  max-width: none !important;
+  flex: 0 0 auto !important;
+  overflow: visible !important;
+  text-decoration: none !important;
+}
+
+/* médaillon : anneau cuivré très discret, fond papier, ombre courte */
+html body > .site-header .brand__mark {
+  display: grid !important;
+  place-items: center !important;
+  flex: 0 0 auto !important;
+  width: 46px !important;
+  height: 46px !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle at 50% 38%, #ffffff 0%, #f4f8fb 62%, #e8f1f7 100%) !important;
+  box-shadow:
+    0 0 0 1px rgba(26, 76, 89, .20),
+    0 0 0 4px var(--paper),
+    0 0 0 5px rgba(193, 134, 82, .55),
+    0 2px 6px rgba(20, 64, 76, .10) !important;
+  overflow: hidden !important;
+}
+html body > .site-header .brand__mark img {
+  display: block !important;
+  width: 86% !important;
+  height: auto !important;
+  object-fit: contain !important;
+}
+
+html body > .site-header .brand__text {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+  max-width: none !important;
+  min-width: 0 !important;
+}
+
+html body > .site-header .brand__name {
+  display: flex !important;
+  flex-direction: column !important;
+  font-family: var(--font-display) !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  line-height: 1.08 !important;
+  letter-spacing: .01em !important;
+  text-transform: none !important;
+  color: var(--ink) !important;
+  white-space: nowrap !important;
+}
+html body > .site-header .brand__name small {
+  font-size: .86em !important;
+  font-weight: 500 !important;
+  color: var(--ink-2) !important;
+  letter-spacing: .005em !important;
+}
+
+html body > .site-header .brand__tag {
+  display: block !important;
+  font-family: var(--font-sans) !important;
+  font-size: 8.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: .13em !important;
+  text-transform: uppercase !important;
+  color: var(--muted) !important;
+  white-space: nowrap !important;
+  padding-top: 5px !important;
+  position: relative !important;
+}
+html body > .site-header .brand__tag::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 26px;
+  height: 1px;
+  background: var(--ochre);
+}
+
+/* moins d'espace : le menu revient à sa place */
+@media (min-width: 861px) {
+  html body > .site-header .shell {
+    grid-template-columns: 246px 84px minmax(0, 1fr) auto !important;
+    column-gap: 0 !important;
+    padding: 0 28px 0 32px !important;
+    align-items: center !important;
+  }
+  html body > .site-header .brand { grid-column: 1 !important; justify-self: start !important; }
+  html body > .site-header .nav-slot { width: 84px !important; flex: 0 0 84px !important; }
+}
+
+@media (max-width: 860px) {
+  html body > .site-header .brand { max-width: calc(100vw - 96px) !important; gap: 10px !important; }
+  html body > .site-header .brand__mark { width: 38px !important; height: 38px !important; }
+  html body > .site-header .brand__name { font-size: 13px !important; }
+  html body > .site-header .brand__tag { display: none !important; }
+  html body > .site-header .brand__text { display: flex !important; }
+}
+
+/* bandeau replié : le médaillon reste net sur fond papier */
+html body > .site-header.is-scrolled .brand__mark { background: var(--paper) !important; }
+
+/* ==========================================================================
+   Bande de contact (au-dessus du menu)
+   ========================================================================== */
+/* le bandeau est en flex : sans direction, bande et barre se posent côte à côte */
+html body > .site-header { --topbar-h: 34px; height: calc(64px + var(--topbar-h)) !important; flex-direction: column !important; flex-wrap: nowrap !important; align-items: stretch !important; }
+html body > .site-header > .topbar { flex: 0 0 var(--topbar-h) !important; }
+html body > .site-header > .shell { flex: 1 1 auto !important; width: 100% !important; }
+
+html body > .site-header .topbar {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: var(--topbar-h);
+  background: #123a3a;
+  background-image: linear-gradient(90deg, #123a3a 0%, #164444 55%, #1a4c59 100%);
+  color: rgba(246, 249, 252, .92);
+  font-family: var(--font-sans);
+  border-bottom: 1px solid rgba(193, 134, 82, .35);
+}
+html body > .site-header .topbar__inner {
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+html body > .site-header .topbar__contact {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+html body > .site-header .topbar__contact li { margin: 0; }
+html body > .site-header .topbar__contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--topbar-h);
+  font-size: 11.5px;
+  letter-spacing: .02em;
+  color: rgba(246, 249, 252, .88);
+  text-decoration: none;
+  transition: color .2s ease;
+}
+html body > .site-header .topbar__contact a:hover,
+html body > .site-header .topbar__contact a:focus-visible { color: #e6c091; outline: none; }
+html body > .site-header .topbar__contact svg {
+  width: 15px; height: 15px; flex: none;
+  color: var(--ochre-soft, #e6c091);
+}
+
+html body > .site-header .topbar__social {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+html body > .site-header .topbar__follow {
+  font-size: 11.5px;
+  color: rgba(246, 249, 252, .72);
+  margin-right: 2px;
+  white-space: nowrap;
+}
+html body > .site-header .topbar__social a {
+  display: grid; place-items: center;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  color: rgba(246, 249, 252, .82);
+  text-decoration: none;
+  transition: color .2s ease, background-color .2s ease, transform .2s ease;
+}
+html body > .site-header .topbar__social a:hover,
+html body > .site-header .topbar__social a:focus-visible {
+  color: #123a3a; background: #e6c091; outline: none; transform: translateY(-1px);
+}
+html body > .site-header .topbar__social svg { width: 15px; height: 15px; }
+
+/* la langue quitte les actions du bandeau : elle est déjà dans la bande de contact */
+/* (le switch existant reste en place ; on ne le replie qu'en dessous de 1180 px via sa règle) */
+
+/* le menu se recale sous la bande */
+html body > nav.site-nav { top: calc(var(--nav-y, 12px) + var(--topbar-h, 34px)) !important; }
+
+@media (max-width: 860px) {
+  html body > .site-header { --topbar-h: 32px; }
+  html body > .site-header .topbar__inner { padding: 0 16px; gap: 12px; }
+  html body > .site-header .topbar__contact { gap: 14px; }
+  html body > .site-header .topbar__contact li:nth-child(2),
+  html body > .site-header .topbar__follow { display: none; }
+  html body > .site-header .topbar__social { gap: 6px; }
+  /* le burger reste dans la barre, sous la bande (il était posé en fixed à 12 px du haut) */
+  html body > .site-header .header__actions .menu-toggle {
+    top: calc(var(--topbar-h) + 10px) !important;
+  }
+  html body > .site-header .topbar__contact a { font-size: 10.5px; }
+  html body > .site-header .topbar__contact a span { max-width: none; overflow: visible; text-overflow: clip; white-space: nowrap; font-size: 10.5px; }
+  html body > .site-header .topbar__social a:nth-child(n+4) { display: none; }
+}
+@media (max-width: 420px) {
+  html body > .site-header .topbar__inner { padding: 0 12px; }
+  html body > .site-header .topbar__contact a span { font-size: 10px; }
+  html body > .site-header .topbar__contact svg { width: 13px; height: 13px; }
+  html body > .site-header .topbar__contact { gap: 10px; }
+  html body > .site-header .topbar__social a:nth-child(n+3) { display: none; }
+}
+@media (max-width: 360px) {
+  html body > .site-header .topbar__contact a span { font-size: 9.5px; letter-spacing: 0; }
+}
+
+/* le menu se place sous le bandeau (46 px calculé pour un bandeau de 64 px seulement) */
+html body > nav.site-nav { top: calc(46px + var(--topbar-h, 34px)) !important; }
+@media (max-width: 860px) { html body > nav.site-nav { top: calc(12px + var(--topbar-h, 32px)) !important; } }
