@@ -194,11 +194,7 @@ def nav_html(current):
                       "Impact": "medium", "Agir": "medium", "Actualités": "standard"}
         panel_size = entry.get("panel") or PANEL_SIZE.get(entry["label"], "medium")
         n_groups = len(entry["groups"])
-        links_cls = "nav__links nav__links--single"
-        if n_groups > 1:
-            # 3 groupes (Programmes) : 2 colonnes + 1 ; 2 groupes (les autres) : 2 colonnes cote a cote
-            GRILLE = {"Programmes": "tri", "La Fondation": "colonne", "Impact": "pair", "Agir": "pair", "Actualités": "pair"}
-            links_cls = "nav__links nav__links--" + GRILLE.get(entry["label"], "pair")
+        links_cls = "nav__links" 
         NAV_SHORT = {"La Fondation": "Fondation"}
         nav_label = NAV_SHORT.get(entry["label"], entry["label"])
         promo = (
