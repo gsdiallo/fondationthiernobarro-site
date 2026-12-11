@@ -26,7 +26,7 @@
 .where-map__dot { fill: #ffd9b5; stroke: #0b242c; stroke-width: 2; }
 .where-map__dot--hollow { fill: none; stroke: var(--ochre-soft); stroke-width: 1.4; }
 .where-map__pulse { fill: none; stroke: rgba(193, 134, 82, .55); stroke-width: 1; }
-.where-map--zoom .where-map__land { stroke-width: .35; }
+.where-map--zoom .where-map__land { stroke-width: .35; fill: rgba(246, 249, 252, .10); }
 .where-map--zoom { background: linear-gradient(160deg, #103440 0%, #0c2830 55%, #0a222a 100%); }
 .where-map--zoom .where-map__land--focus { stroke-width: .9; }
 .where-map__label { font-family: var(--font-sans, Inter, sans-serif); font-size: 21px; font-weight: 600; letter-spacing: .01em; fill: #ffffff; paint-order: stroke; stroke: #0b242c; stroke-width: 4px; stroke-linejoin: round; }

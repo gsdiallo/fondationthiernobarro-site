@@ -107,7 +107,7 @@
   }
   .team-member__media,
   .team-member--open .team-member__media {
-    width: 104px;
+    width: 88px;
     height: 104px;
     aspect-ratio: auto;
     border-radius: 12px;

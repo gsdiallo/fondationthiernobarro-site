@@ -1,4 +1,6 @@
 /* PÔLES DE PROGRAMMES : cartes lisibles sur le bandeau sombre du renouveau. */
+.section--green .section-head__lede,
+.section--green .lead { color: rgba(246, 249, 252, .82); }
 .pole-card {
   display: flex;
   flex-direction: column;
@@ -44,4 +46,6 @@
   color: rgba(246, 249, 252, .86);
 }
 .pole-card__list svg { width: 18px; height: 18px; color: var(--ochre-soft, #e3b892); margin-top: 2px; }
-@media (max-width: 860px) { .pole-card { padding: 22px 20px; } }
+@media (max-width: 860px) { .section--green .section-head__lede,
+.section--green .lead { color: rgba(246, 249, 252, .82); }
+.pole-card { padding: 22px 20px; } }

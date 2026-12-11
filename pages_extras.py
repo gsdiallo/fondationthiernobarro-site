@@ -26,7 +26,7 @@ SITES = [
 def carte_sites():
     """Carte muette : les deux sites sont listés dans l'encadré « Repères »;
     sur le dessin, seuls deux points sans texte figurent (siège en 1, bureau en 2)."""
-    offsets = ((-4.5, -4), (3.5, 6))
+    offsets = ((-2.5, -3.2), (3.4, 5.2))
     nodes = "".join(
         '<g><circle class="where-map__pulse" cx="%.1f" cy="%.1f" r="7"></circle>'
         '<circle class="where-map__dot%s" cx="%.1f" cy="%.1f" r="2.1"></circle>'
