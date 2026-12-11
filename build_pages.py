@@ -193,7 +193,12 @@ def nav_html(current):
         PANEL_SIZE = {"Programmes": "wide", "La Fondation": "medium",
                       "Impact": "medium", "Agir": "medium", "Actualités": "standard"}
         panel_size = entry.get("panel") or PANEL_SIZE.get(entry["label"], "medium")
-        links_cls = "nav__links nav__links--single" if len(entry["groups"]) == 1 else "nav__links"
+        n_groups = len(entry["groups"])
+        links_cls = "nav__links nav__links--single"
+        if n_groups > 1:
+            # 3 groupes (Programmes) : 2 colonnes + 1 ; 2 groupes (les autres) : 2 colonnes cote a cote
+            GRILLE = {"Programmes": "tri", "La Fondation": "colonne", "Impact": "pair", "Agir": "pair", "Actualités": "pair"}
+            links_cls = "nav__links nav__links--" + GRILLE.get(entry["label"], "pair")
         NAV_SHORT = {"La Fondation": "Fondation"}
         nav_label = NAV_SHORT.get(entry["label"], entry["label"])
         promo = (
@@ -408,15 +413,15 @@ def page(filename, title, description, body, current=None, extra_head=""):
 <link rel="preload" href="assets/fonts/Inter-normal-300_700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className = document.documentElement.className.replace("no-js","js");</script>
 <link rel="stylesheet" href="assets/css/fonts.css">
-  <link rel="stylesheet" href="assets/css/styles.css?v=5.28">
-  <link rel="stylesheet" href="assets/css/system.css?v=5.28">
-  <link rel="stylesheet" href="assets/css/header-menu.css?v=5.28">
-<link rel="stylesheet" href="assets/css/docs.css?v=5.28">
-<link rel="stylesheet" href="assets/css/hero-motto.css?v=5.28">
-<link rel="stylesheet" href="assets/css/timeline-mobile.css?v=5.28">
-  <script src="assets/js/header.js?v=5.28" defer></script>
-  <link rel="stylesheet" href="assets/css/assistant.css?v=5.28">
-<link rel="stylesheet" href="assets/css/assistant-bubble.css?v=5.28">
+  <link rel="stylesheet" href="assets/css/styles.css?v=5.29">
+  <link rel="stylesheet" href="assets/css/system.css?v=5.29">
+  <link rel="stylesheet" href="assets/css/header-menu.css?v=5.29">
+<link rel="stylesheet" href="assets/css/docs.css?v=5.29">
+<link rel="stylesheet" href="assets/css/hero-motto.css?v=5.29">
+<link rel="stylesheet" href="assets/css/timeline-mobile.css?v=5.29">
+  <script src="assets/js/header.js?v=5.29" defer></script>
+  <link rel="stylesheet" href="assets/css/assistant.css?v=5.29">
+<link rel="stylesheet" href="assets/css/assistant-bubble.css?v=5.29">
 %(extra)s
 </head>
 <body class="%(bodycls)s">
@@ -428,8 +433,8 @@ def page(filename, title, description, body, current=None, extra_head=""):
 </main>
 %(assistant)s
 %(footer)s
-<script src="assets/js/main.js?v=5.28" defer></script>
-<script src="assets/js/assistant.js?v=5.28" defer></script>
+<script src="assets/js/main.js?v=5.29" defer></script>
+<script src="assets/js/assistant.js?v=5.29" defer></script>
 <script>
   /* Affiche de la video selon la largeur : fichier leger sur telephone. */
   (function () {
