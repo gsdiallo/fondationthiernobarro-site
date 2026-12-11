@@ -534,3 +534,40 @@ html body > .site-header .brand__tag::before { width: 40px !important; height: 1
   html body > nav.site-nav .nav__panel,
   html body > .site-header .site-nav .nav__panel { top: calc(var(--topbar-h, 38px) + 74px) !important; }
 }
+
+/* ==========================================================================
+   Sous-menus : chacun s'ouvre sous SON onglet (CSS pur, mesuré en direct)
+   largeurs réelles : wide 900 · medium 700 · standard 640
+   ========================================================================== */
+@media (min-width: 861px) {
+  html body > nav.site-nav,
+  html body > .site-header .site-nav { z-index: 120 !important; }
+  html body > .site-header { z-index: 100 !important; }
+
+  html body > nav.site-nav .nav__item,
+  html body > .site-header .site-nav .nav__item { position: static !important; }
+
+  html body > nav.site-nav .nav__panel,
+  html body > .site-header .site-nav .nav__panel {
+    position: fixed !important;
+    top: calc(var(--topbar-h, 38px) + 76px) !important;
+    left: auto !important; right: auto !important;
+    max-height: calc(100vh - 132px) !important;
+    z-index: 125 !important;
+  }
+  /* 1er onglet : saut de 1 · 2e : saut de 2,75 · 3e : saut de 4,5 */
+  html body > nav.site-nav .nav__item:nth-of-type(1) .nav__panel { left: calc(50% - 4px) !important; }
+  html body > nav.site-nav .nav__item:nth-of-type(2) .nav__panel { left: calc(50% + calc(2.75 * var(--nav-gap, 105px)) + 2px) !important; }
+  html body > nav.site-nav .nav__item:nth-of-type(3) .nav__panel,
+  html body > nav.site-nav .nav__item:nth-of-type(4) .nav__panel,
+  html body > nav.site-nav .nav__item:nth-of-type(5) .nav__panel,
+  html body > nav.site-nav .nav__item:nth-of-type(n+3) .nav__panel { left: auto !important; right: 16px !important; }
+}
+
+@media (min-width: 861px) {
+  html body > nav.site-nav .nav__item:nth-of-type(1) .nav__panel { left: var(--nav-l1, calc(50% - 4px)) !important; }
+  html body > nav.site-nav .nav__item:nth-of-type(2) .nav__panel { left: var(--nav-l2, auto) !important; }
+  html body > nav.site-nav .nav__item:nth-of-type(3) .nav__panel { left: var(--nav-l3, auto) !important; }
+  html body > nav.site-nav .nav__item:nth-of-type(4) .nav__panel { left: var(--nav-l4, auto) !important; }
+  html body > nav.site-nav .nav__item:nth-of-type(5) .nav__panel { left: var(--nav-l5, auto) !important; }
+}

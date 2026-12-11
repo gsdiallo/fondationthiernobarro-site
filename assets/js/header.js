@@ -33,6 +33,27 @@
     if (acts) {
       var ar = acts.getBoundingClientRect();
       if (ar.width) root.style.setProperty("--actions-w", px(ar.width));
+
+    /* position de chaque onglet, ramenee au repere de la fenetre :
+       chaque panneau s'ouvre exactement sous SON onglet */
+    var _nav = document.querySelector('nav.site-nav');
+    if (_nav) {
+      var _items = _nav.querySelectorAll('.nav__link');
+      for (var _j = 0; _j < _items.length; _j++) {
+        var _r = _items[_j].getBoundingClientRect();
+        root.style.setProperty('--nav-l' + (_j + 1), px(_r.left - 12));
+      }
+    }
+
+    /* ecart moyen entre deux onglets (repli) */
+    var _nav = document.querySelector('nav.site-nav');
+    if (_nav) {
+      var _w = [];
+      for (var _i = 0; _i < _nav.children.length; _i++) { _w.push(_nav.children[_i].offsetWidth || 0); }
+      var _sum = 0, _n = 0;
+      for (var _k = 0; _k < _w.length; _k++) { if (_w[_k]) { _sum += _w[_k]; _n++; } }
+      if (_n) root.style.setProperty("--nav-gap", px(_sum / _n));
+    }
     }
   }
 
@@ -40,12 +61,17 @@
     var panel = item.querySelector(".nav__panel");
     var link = item.querySelector(".nav__link");
     if (!panel || !link) return;
+    /* le menu et le panneau vivent dans le même repère : les deux sont décalés
+       de la même translation ; on ancre donc le panneau sur le bord gauche de
+       son onglet, sans aucun calcul de fenêtre. S'il déborderait à droite,
+       il s'aligne sur le bord droit de l'écran. */
     var l = link.getBoundingClientRect();
-    var w = panel.offsetWidth || 700;
+    var w = panel.getBoundingClientRect().width || panel.offsetWidth || 700;
     var margin = 16;
-    var x = Math.min(l.left, window.innerWidth - w - margin);
-    x = Math.max(margin, x);
-    root.style.setProperty("--panel-x", px(x));
+    var left = l.left - 12;
+    var fits = left + w + margin <= window.innerWidth && left >= margin;
+    /* le placement est fait en CSS (data-panel + --nav-tx) : rien Ã  changer ici */
+  }
   }
 
   /* ------------------------------------------------------ ouverture/fermeture */
@@ -59,12 +85,32 @@
     });
   }
 
+  function placePanel(item) {
+    var panel = item.querySelector(".nav__panel");
+    var link = item.querySelector(".nav__link");
+    if (!panel || !link) return;
+    /* Le panneau est en position:fixed : il est placÃ© dans le repÃ¨re de la fenÃªtre,
+       alors que le lien est dans celui du menu (translatÃ©). On dÃ©duit le dÃ©calage
+       du premier onglet, dont on connaÃ®t la position cible dans le repÃ¨re du menu :
+       il commence Ã  mi-largeur du menu.
+       Si le panneau dÃ©borderait Ã  droite, il s'aligne sur le bord droit de l'Ã©cran. */
+    var nav = document.querySelector("nav.site-nav");
+    var first = nav && nav.querySelector(".nav__item .nav__link");
+    var shift = first ? first.getBoundingClientRect().left - nav.offsetWidth / 2 : 0;
+    var w = panel.getBoundingClientRect().width || panel.offsetWidth || 700;
+    var margin = 16;
+    var desired = link.getBoundingClientRect().left - shift - 12;
+    var fits = desired >= margin && desired + w + margin <= window.innerWidth;
+    var finalLeft = fits ? desired : Math.max(margin, window.innerWidth - w - margin);
+    panel.style.setProperty("left", px(finalLeft), "important");
+    panel.style.setProperty("max-width", px(window.innerWidth - 2 * margin), "important");
+    panel.style.setProperty("right", "auto", "important");
+  }
+
   function openItem(item) {
     closeAll(item);
-    positionPanel(item);
     item.classList.add("is-open");
-    var link = item.querySelector(".nav__link");
-    if (link) link.setAttribute("aria-expanded", "true");
+    placePanel(item);
   }
 
   function closeItem(item) {
