@@ -1,4 +1,4 @@
-ASSET_V = '5.30'
+ASSET_V = '5.32'
 # -*- coding: utf-8 -*-
 """Contenu des pages du site Fondation Thierno Ahmad Barro.
 

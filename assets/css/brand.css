@@ -225,3 +225,145 @@ html body > nav.site-nav { top: calc(var(--nav-y, 12px) + var(--topbar-h, 34px))
 /* le menu se place sous le bandeau (46 px calculé pour un bandeau de 64 px seulement) */
 html body > nav.site-nav { top: calc(46px + var(--topbar-h, 34px)) !important; }
 @media (max-width: 860px) { html body > nav.site-nav { top: calc(12px + var(--topbar-h, 32px)) !important; } }
+
+/* ==========================================================================
+   Bandeau final : une surface verte, contenus centrés
+   bande de contact en haut (plus haute), logo + menu centrés dessous
+   ========================================================================== */
+html body > .site-header {
+  --topbar-h: 40px !important;
+  background:
+    radial-gradient(1200px 260px at 18% -40%, rgba(193, 134, 82, .16), transparent 60%),
+    linear-gradient(180deg, #123a3a 0%, #16474a 46%, #1a4c59 100%) !important;
+  border-bottom: 1px solid rgba(193, 134, 82, .55) !important;
+  box-shadow: 0 10px 30px -18px rgba(9, 40, 44, .55);
+}
+
+html body > .site-header > .topbar {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(246, 249, 252, .12) !important;
+  height: var(--topbar-h) !important;
+  flex: 0 0 var(--topbar-h) !important;
+}
+html body > .site-header .topbar__inner { padding: 0 32px !important; }
+html body > .site-header .topbar__contact a { height: var(--topbar-h); }
+html body > .site-header .topbar__contact a:hover,
+html body > .site-header .topbar__contact a:focus-visible { color: #f0d3b0; }
+html body > .site-header .topbar__social a:hover,
+html body > .site-header .topbar__social a:focus-visible { color: #123a3a; background: #e6c091; }
+
+/* la barre devient transparente sur la même surface */
+html body > .site-header > .shell,
+html body > .site-header .header__inner {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body > .site-header > .shell { min-height: auto !important; }
+
+/* logo : plus de médaillon, il se pose sur la bande */
+html body > .site-header .brand__mark {
+  background: none !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  width: 48px !important;
+  height: 48px !important;
+}
+html body > .site-header .brand__mark img { width: 100% !important; height: 100% !important; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .25)); }
+
+html body > .site-header .brand__name { color: #ffffff !important; }
+html body > .site-header .brand__name small { color: rgba(246, 249, 252, .88) !important; }
+html body > .site-header .brand__tag { color: rgba(230, 192, 145, .92) !important; }
+html body > .site-header .brand__tag::before { background: var(--ochre-soft, #e6c091); width: 46px; }
+
+/* menu : texte clair, centré verticalement sur la barre */
+html body > .site-header .site-nav .nav__link { color: rgba(246, 249, 252, .92) !important; }
+html body > .site-header .site-nav .nav__link:hover,
+html body > .site-header .site-nav .nav__link:focus-visible,
+html body > .site-header .site-nav .nav__item.is-open > .nav__link { color: #ffffff !important; }
+html body > .site-header .site-nav .nav__indicator,
+html body > .site-header .site-nav .nav__link::after { background: var(--ochre-soft, #e6c091) !important; }
+
+/* recherche, langue : surfaces translucides */
+html body > .site-header .header__search {
+  background: rgba(255, 255, 255, .10) !important;
+  border-color: rgba(246, 249, 252, .28) !important;
+  color: rgba(246, 249, 252, .92) !important;
+}
+html body > .site-header .header__search input { color: #ffffff !important; }
+html body > .site-header .header__search input::placeholder { color: rgba(246, 249, 252, .62) !important; }
+html body > .site-header .header__search svg { color: rgba(246, 249, 252, .8) !important; }
+html body > .site-header .lang-switch {
+  border-color: rgba(246, 249, 252, .28) !important;
+  color: rgba(246, 249, 252, .92) !important;
+  background: transparent !important;
+}
+html body > .site-header .lang-switch a { color: rgba(246, 249, 252, .85) !important; }
+html body > .site-header .lang-switch .is-active,
+html body > .site-header .lang-switch [aria-pressed="true"] { background: #ffffff !important; color: #123a3a !important; }
+html body > .site-header .menu-toggle { color: #ffffff !important; border-color: rgba(246, 249, 252, .35) !important; }
+
+/* réglages dimensionnels : hauteur de barre inchangée (64 px), menu centré dessous */
+@media (min-width: 861px) {
+  html body > .site-header > .shell { align-items: center !important; }
+  html body > .site-header > .shell .brand,
+  html body > .site-header > .shell .header__actions { align-self: center !important; }
+  html body > nav.site-nav { top: calc(46px + var(--topbar-h, 40px)) !important; }
+}
+@media (max-width: 860px) {
+  html body > .site-header { --topbar-h: 36px !important; }
+  html body > .site-header > .shell { min-height: 64px !important; display: flex !important; align-items: center !important; }
+  html body > aside, html body > .shell { --x: 0; }
+  html body > .site-header > .shell { padding: 0 16px !important; }
+  html body > .site-header .header__actions .menu-toggle { top: calc(var(--topbar-h) + 10px) !important; }
+}
+
+/* le menu sur la bande verte : il restait blanc sur blanc (règle du site) */
+@media (min-width: 861px) {
+  html body > nav.site-nav,
+  html body > .site-header .site-nav { display: flex !important; visibility: visible !important; opacity: 1 !important; }
+  html body > nav.site-nav .nav__item .nav__link,
+  html body > nav.site-nav .nav__item .nav__toggle,
+  html body > .site-header .site-nav .nav__link,
+  html body > .site-header .site-nav .nav__toggle {
+    color: rgba(246, 249, 252, .93) !important;
+    opacity: 1 !important;
+  }
+  html body > nav.site-nav .nav__link .nav__label,
+  html body > nav.site-nav .nav__link span { color: inherit !important; }
+  html body > nav.site-nav .nav__link svg,
+  html body > nav.site-nav .nav__caret { color: rgba(230, 192, 145, .95) !important; stroke: currentColor !important; }
+}
+
+/* emblème : le carré venait d'un fond hérité sur l'image */
+html body > .site-header .brand__mark,
+html body > .site-header .brand__mark img,
+html body > .site-header .brand__mark img.brand__lockup {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  mix-blend-mode: normal !important;
+}
+html body > .site-header .brand__mark img { object-fit: contain !important; }
+
+/* dernier mot sur l'emblème : carré, l'image remplit le cadre, fond strictement transparent */
+html body > .site-header .brand__mark { width: 48px !important; height: 48px !important; background: transparent !important; box-shadow: none !important; }
+html body > .site-header .brand__mark img,
+html body > .site-header .brand__mark img.brand__lockup {
+  width: 48px !important; height: 48px !important; max-width: 48px !important; max-height: 48px !important;
+  object-fit: contain !important;
+  background: transparent !important; background-color: transparent !important;
+  box-shadow: none !important; border-radius: 0 !important;
+}
+
+/* mobile : médaillon sans fond, texte clair comme sur le bureau */
+@media (max-width: 860px) {
+  html body > .site-header .brand__mark {
+    background: none !important; background-image: none !important;
+    border-radius: 0 !important; box-shadow: none !important;
+    width: 40px !important; height: 40px !important;
+  }
+  html body > .site-header .brand__name { color: #ffffff !important; }
+  html body > .site-header .brand__name small { color: rgba(246, 249, 252, .88) !important; }
+}

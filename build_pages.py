@@ -267,7 +267,7 @@ def header_html(current):
   <div class="shell header__inner">
     <a class="brand" href="index.html" aria-label="{SITE_NAME} — accueil">
       <span class="brand__mark">
-        <img src="assets/img/logo-embleme.png" alt="" width="220" height="176">
+        <img src="assets/img/logo-embleme-blanc.png" alt="" width="160" height="176">
       </span>
       <span class="brand__text">
         <span class="brand__name">Fondation<small>Thierno Ahmad Barro</small></span>
@@ -430,16 +430,16 @@ def page(filename, title, description, body, current=None, extra_head=""):
 <link rel="preload" href="assets/fonts/Inter-normal-300_700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className = document.documentElement.className.replace("no-js","js");</script>
 <link rel="stylesheet" href="assets/css/fonts.css">
-  <link rel="stylesheet" href="assets/css/styles.css?v=5.30">
-  <link rel="stylesheet" href="assets/css/system.css?v=5.30">
-  <link rel="stylesheet" href="assets/css/header-menu.css?v=5.30">
-<link rel="stylesheet" href="assets/css/docs.css?v=5.30">
-<link rel="stylesheet" href="assets/css/hero-motto.css?v=5.30">
-<link rel="stylesheet" href="assets/css/timeline-mobile.css?v=5.30">
-  <script src="assets/js/header.js?v=5.30" defer></script>
-  <link rel="stylesheet" href="assets/css/assistant.css?v=5.30">
-  <link rel="stylesheet" href="assets/css/brand.css?v=5.30">
-<link rel="stylesheet" href="assets/css/assistant-bubble.css?v=5.30">
+  <link rel="stylesheet" href="assets/css/styles.css?v=5.32">
+  <link rel="stylesheet" href="assets/css/system.css?v=5.32">
+  <link rel="stylesheet" href="assets/css/header-menu.css?v=5.32">
+<link rel="stylesheet" href="assets/css/docs.css?v=5.32">
+<link rel="stylesheet" href="assets/css/hero-motto.css?v=5.32">
+<link rel="stylesheet" href="assets/css/timeline-mobile.css?v=5.32">
+  <script src="assets/js/header.js?v=5.32" defer></script>
+  <link rel="stylesheet" href="assets/css/assistant.css?v=5.32">
+  <link rel="stylesheet" href="assets/css/brand.css?v=5.32">
+<link rel="stylesheet" href="assets/css/assistant-bubble.css?v=5.32">
 %(extra)s
 </head>
 <body class="%(bodycls)s">
@@ -451,8 +451,8 @@ def page(filename, title, description, body, current=None, extra_head=""):
 </main>
 %(assistant)s
 %(footer)s
-<script src="assets/js/main.js?v=5.30" defer></script>
-<script src="assets/js/assistant.js?v=5.30" defer></script>
+<script src="assets/js/main.js?v=5.32" defer></script>
+<script src="assets/js/assistant.js?v=5.32" defer></script>
 <script>
   /* Affiche de la video selon la largeur : fichier leger sur telephone. */
   (function () {
