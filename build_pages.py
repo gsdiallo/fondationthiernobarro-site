@@ -65,7 +65,7 @@ NAV = [
     {
         "label": "La Fondation",
         "href": "a-propos.html",
-        "cols": 2,
+        "cols": 3,
         "groups": [
             ("Identité", [
                 ("Qui sommes-nous", "a-propos.html", "Mission, objectifs, statut reconnu d'utilité publique"),
@@ -77,6 +77,11 @@ NAV = [
                 ("Notre équipe", "a-propos.html#equipe", "Les visages du terrain"),
                 ("Nos partenaires", "a-propos.html#partenaires", "Ministères, collectivités, ONG"),
             ]),
+            ("Le renouveau", [
+                ("Diagnostic et expérience", "renouveau.html#diagnostic", "Ce que l'état des lieux a mis au jour"),
+                ("Nouvelles approches", "renouveau.html#approches", "Nourrir, soigner, éduquer, préserver"),
+                ("Réorganisation stratégique", "renouveau.html#gouvernance", "Une gouvernance qui rend compte"),
+            ]),
         ],
         "all": ("Découvrir la Fondation", "a-propos.html"),
         "promo": ("photos/portrait-thierno.jpg", "La Fondation", "Une œuvre<br>familiale", "Mbour · Sénégal"),
@@ -84,7 +89,7 @@ NAV = [
     {
         "label": "Programmes",
         "href": "programmes.html",
-        "cols": 2,
+        "cols": 3,
         "groups": [
             ("Nos domaines", [
                 ("Éducation et formation", "programmes.html#education", "Daaras modernes et qualification professionnelle"),
@@ -98,6 +103,11 @@ NAV = [
                 ("D.E.F.I. Genre", "programmes.html#genre", "Autonomisation des filles et des femmes"),
                 ("Renforcer les capacités", "agir.html#partenaires", "Partenariats et mécénat de compétences"),
             ]),
+            ("Campagnes", [
+                ("Campagne en cours — Ziarra", "campagne.html", "Dépistage de l'hypertension, du diabète et de la prostate"),
+                ("Le parcours de dépistage", "campagne.html#parcours", "Six étapes, un même conseil"),
+                ("Le suivi après campagne", "campagne.html#apres", "Le suivi fait partie de la campagne"),
+            ]),
         ],
         "all": ("Tous les programmes", "programmes.html"),
         "promo": ("photos/gal-formation-plomberie-3.jpg", "Formation", "Apprendre<br>un métier", "Jeunes en qualification"),
@@ -105,7 +115,7 @@ NAV = [
     {
         "label": "Impact",
         "href": "impact.html",
-        "cols": 2,
+        "cols": 3,
         "groups": [
             ("Ce que nous installons", [
                 ("Une mesure avant tout", "impact.html#methode", "Décrire ce que nous faisons, sans promesse"),
@@ -124,7 +134,7 @@ NAV = [
     {
         "label": "Agir",
         "href": "agir.html",
-        "cols": 2,
+        "cols": 3,
         "groups": [
             ("Soutenir", [
                 ("Faire un don", "agir.html#don", "Soutenir les programmes de la Fondation"),
@@ -396,15 +406,15 @@ def page(filename, title, description, body, current=None, extra_head=""):
 <link rel="preload" href="assets/fonts/Inter-normal-300_700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className = document.documentElement.className.replace("no-js","js");</script>
 <link rel="stylesheet" href="assets/css/fonts.css">
-  <link rel="stylesheet" href="assets/css/styles.css?v=5.24">
-  <link rel="stylesheet" href="assets/css/system.css?v=5.24">
-  <link rel="stylesheet" href="assets/css/header-menu.css?v=5.24">
-<link rel="stylesheet" href="assets/css/docs.css?v=5.24">
-<link rel="stylesheet" href="assets/css/hero-motto.css?v=5.24">
-<link rel="stylesheet" href="assets/css/timeline-mobile.css?v=5.24">
-  <script src="assets/js/header.js?v=5.24" defer></script>
-  <link rel="stylesheet" href="assets/css/assistant.css?v=5.24">
-<link rel="stylesheet" href="assets/css/assistant-bubble.css?v=5.24">
+  <link rel="stylesheet" href="assets/css/styles.css?v=5.25">
+  <link rel="stylesheet" href="assets/css/system.css?v=5.25">
+  <link rel="stylesheet" href="assets/css/header-menu.css?v=5.25">
+<link rel="stylesheet" href="assets/css/docs.css?v=5.25">
+<link rel="stylesheet" href="assets/css/hero-motto.css?v=5.25">
+<link rel="stylesheet" href="assets/css/timeline-mobile.css?v=5.25">
+  <script src="assets/js/header.js?v=5.25" defer></script>
+  <link rel="stylesheet" href="assets/css/assistant.css?v=5.25">
+<link rel="stylesheet" href="assets/css/assistant-bubble.css?v=5.25">
 %(extra)s
 </head>
 <body class="%(bodycls)s">
@@ -416,8 +426,21 @@ def page(filename, title, description, body, current=None, extra_head=""):
 </main>
 %(assistant)s
 %(footer)s
-<script src="assets/js/main.js?v=5.24" defer></script>
-<script src="assets/js/assistant.js?v=5.24" defer></script>
+<script src="assets/js/main.js?v=5.25" defer></script>
+<script src="assets/js/assistant.js?v=5.25" defer></script>
+<script>
+  /* Affiche de la video selon la largeur : fichier leger sur telephone. */
+  (function () {
+    var v = document.querySelector('.video-block video');
+    if (!v) return;
+    var maj = function () {
+      var petit = window.matchMedia('(max-width: 640px)').matches;
+      v.setAttribute('poster', petit ? 'assets/img/video-presentation-mobile.jpg' : 'assets/img/video-presentation.jpg');
+    };
+    maj();
+    window.addEventListener('resize', maj);
+  })();
+</script>
 </body>
 </html>
 """ % {
@@ -437,7 +460,8 @@ def page(filename, title, description, body, current=None, extra_head=""):
     return html
 
 
-import pages_content  # noqa: E402  (le module reutilise les helpers définis ci-dessus)
+import pages_content
+import pages_extras  # noqa: E402  (le module reutilise les helpers définis ci-dessus)
 
 pages_content.__dict__.update({
     "page": page,
@@ -448,8 +472,14 @@ pages_content.__dict__.update({
     "SITE_NAME": SITE_NAME,
 })
 
+# Les deux pages annexes réutilisent tous les helpers ci-dessus.
+pages_extras.__dict__.update(pages_content.__dict__)
+for _fn in (pages_extras.render_renouveau, pages_extras.render_campagne):
+    if _fn not in pages_content.BUILD:
+        pages_content.BUILD.append(_fn)
+
 if __name__ == "__main__":
     for _fn in pages_content.BUILD:
         _fn()
-    print("Termine.")
+    print("Termine :", len(pages_content.BUILD), "pages")
 

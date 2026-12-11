@@ -1,0 +1,47 @@
+/* PÔLES DE PROGRAMMES : cartes lisibles sur le bandeau sombre du renouveau. */
+.pole-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: clamp(22px, 2.4vw, 30px);
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(246, 249, 252, .18);
+  border-radius: var(--radius);
+  height: 100%;
+}
+.pole-card__head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pole-card__tag {
+  font-size: .64rem;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: #0b242c;
+  background: var(--ochre-soft, #e3b892);
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+.pole-card__state {
+  font-size: .64rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: rgba(246, 249, 252, .78);
+  border: 1px solid rgba(246, 249, 252, .28);
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+.pole-card h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  line-height: 1.2;
+  color: #f6f9fc;
+}
+.pole-card__list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.pole-card__list li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 10px;
+  font-size: .9rem;
+  line-height: 1.55;
+  color: rgba(246, 249, 252, .86);
+}
+.pole-card__list svg { width: 18px; height: 18px; color: var(--ochre-soft, #e3b892); margin-top: 2px; }
+@media (max-width: 860px) { .pole-card { padding: 22px 20px; } }

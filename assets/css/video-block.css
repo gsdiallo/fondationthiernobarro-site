@@ -1,0 +1,74 @@
+/* LECTEUR VIDEO : affiche, bouton de lecture, fichier servi par le site.
+   Aucun script externe, aucun cookie, aucune iframe. */
+.video-block {
+  display: grid;
+  gap: clamp(20px, 3vw, 34px);
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: center;
+}
+.video-block__player {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #0b242c;
+  box-shadow: 0 26px 60px rgba(11, 27, 51, .18);
+  aspect-ratio: 16 / 9;
+}
+.video-block__player video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  background: #0b242c;
+}
+.video-block__player video::-webkit-media-controls-panel { background-image: linear-gradient(transparent, rgba(11, 36, 44, .82)); }
+.video-block__cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(18px, 3vw, 30px);
+  border: 0;
+  background: linear-gradient(180deg, rgba(11, 36, 44, .06) 30%, rgba(11, 36, 44, .78) 100%), center / cover no-repeat;
+  cursor: pointer;
+  text-align: left;
+  color: #f6f9fc;
+  transition: opacity .35s var(--ease, ease), visibility .35s;
+}
+.video-block__cover[hidden] { display: none; }
+.video-block__cover:focus-visible { outline: 3px solid var(--ochre); outline-offset: -3px; }
+.video-block__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: rgba(246, 249, 252, .95);
+  color: var(--navy, #1e3a5f);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 12px 34px rgba(11, 27, 51, .35);
+  transition: transform .3s var(--ease, ease), background .3s;
+}
+.video-block__play svg { width: 26px; height: 26px; margin-left: 3px; }
+.video-block__cover:hover .video-block__play { transform: translate(-50%, -50%) scale(1.06); background: #fff; }
+.video-block__caption { display: grid; gap: 4px; max-width: 46ch; }
+.video-block__caption strong { font-family: var(--font-display, Georgia, serif); font-weight: 400; font-size: clamp(1.05rem, 1.6vw, 1.3rem); }
+.video-block__caption span { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: rgba(246, 249, 252, .72); }
+.video-block__side h3 { margin-bottom: 12px; }
+.video-block__side p { color: var(--muted); line-height: 1.7; }
+.video-block__side ul { display: grid; gap: 10px; margin-top: 16px; }
+.video-block__side li { display: flex; gap: 10px; font-size: .92rem; color: var(--ink); line-height: 1.55; }
+.video-block__side li svg { width: 16px; height: 16px; flex: none; margin-top: 4px; color: var(--ochre-deep); }
+@media (max-width: 860px) {
+  .video-block { grid-template-columns: 1fr; }
+}
+
+/* Parcours de dépistage : six étapes, la septième carte reste alignée */
+.zi-step { border-top: 3px solid var(--ochre-soft, #e3b892); }
+.zi-step h3 { font-family: var(--font-display, Georgia, serif); font-size: 1.1rem; }
+@media (min-width: 981px) and (max-width: 1200px) {
+  .process--3 .zi-step:last-child { grid-column: span 1; }
+}
