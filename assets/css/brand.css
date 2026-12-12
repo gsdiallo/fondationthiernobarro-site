@@ -734,6 +734,23 @@ html body > #site-nav.nav .nav__list { display: flex !important; justify-content
   html body > #site-nav.nav .nav__item { flex: 0 0 auto !important; }
 }
 html body > #site-nav.nav > .shell > .nav__list { justify-content: center !important; }
+/* Le sous-menu est pose en position fixe : sa mise en page interne est une
+   simple grille (2 colonnes de liens + vignette), jamais la pile verticale
+   heritee des anciennes feuilles. */
+@media (min-width: 861px) {
+  html body > #site-nav.nav .nav__panel .nav__links {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    align-content: start !important;
+    gap: 22px 28px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+  }
+  html body > #site-nav.nav .nav__panel[aria-label="Actualités"] .nav__links { grid-template-columns: 1fr !important; }
+  html body > #site-nav.nav .nav__panel .nav__col,
+  html body > #site-nav.nav .nav__panel .nav__columns { display: block !important; min-width: 0 !important; }
+}
 html body > #site-nav.nav .nav__item {
   position: static !important;     /* un parent positionne deviendrait le repere du panneau fixe */
   top: auto !important; left: auto !important;

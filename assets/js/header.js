@@ -70,9 +70,22 @@
     panel.style.setProperty("left", finalLeft + "px", "important");
 
     /* --- vertical : le haut du panneau = le bas du groupe d'onglets ---
-       Le panneau est fixe : il se pose en coordonnees fenetre. --panel-y,
-       pose sur <html>, porte ce haut ; la feuille de style l'applique. */
-    document.documentElement.style.setProperty("--panel-y", Math.round(groupe.getBoundingClientRect().bottom) + "px");
+       En position fixe, il se pose en coordonnees fenetre (--panel-y lu par la
+       feuille de style). Si un parent transforme fait de l'onglet son repere
+       (Safari), le haut devient relatif a l'onglet : on mesure, on releve,
+       puis on fige (data-placed) pour sortir de la boucle. */
+    var basGroupe = groupe.getBoundingClientRect().bottom;
+    document.documentElement.style.setProperty("--panel-y", Math.round(basGroupe) + "px");
+    /* Le haut pose par la feuille donnait-il deja le bon resultat ? Si oui, ne
+       rien ajouter. Sinon (repere transforme par un ancetre), on releve. */
+    if (panel.getAttribute("data-placed") === "1") return;
+    panel.setAttribute("data-placed", "1");
+    var dedans = item.getBoundingClientRect().top + nav.getBoundingClientRect().top;
+    if (dedans - basGroupe > 8) panel.style.setProperty("--panel-y", Math.round(dedans) + "px", "important");
+    /* le panneau change de place : etat ouvert (mise en page des grilles) remis
+       a jour tout de suite et au tour suivant */
+    panel.offsetWidth;
+    setTimeout(function () { positionPanel(item); }, 50);
   }
 
   /* ------------------------------------------------------ ouverture/fermeture */
