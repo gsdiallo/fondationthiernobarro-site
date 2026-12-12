@@ -817,19 +817,19 @@ html body > #site-nav.nav .nav__panel .nav__col > .nav__list { margin-block-star
 
 /* ==========================================================================
    Menu principal : onglets lisibles sur le bandeau sombre.
-   Le menu est pose sur la bande teal de l'en-tete fixe (et non sur la barre
-   creme) : les onglets prennent donc la couleur creme de la maquette de
-   reference, et la chevron passe en ochre. Ces regles viennent en dernier
-   dans la feuille ; elles remplacent les couleurs sombres definies plus haut
-   (lignes 306 et 378), qui datent de l'epoque ou le menu etait dans la barre
-   creme.
+   Le menu est pose sur la bande teal de l'en-tete fixe (pas sur la barre
+   creme) : les onglets prennent la couleur creme de la maquette de reference
+   et la chevron passe en ochre. Le !important est indispensable : deux regles
+   plus haut (lignes 306 et 378) imposent la couleur sombre pour l'ancienne
+   place du menu dans la barre creme. Ces regles-ci sont les dernieres de la
+   feuille et l'emportent.
    ========================================================================== */
-html body > nav.site-nav .nav__item > .nav__link { color: #f4efe3; opacity: 1; }
-html body > nav.site-nav .nav__item > .nav__link:visited { color: #f4efe3; }
-html body > nav.site-nav .nav__item > .nav__link::after { background: #e2b46f; }
+html body > nav.site-nav .nav__item > .nav__link { color: #f4efe3 !important; }
+html body > nav.site-nav .nav__item > .nav__link:visited { color: #f4efe3 !important; }
+html body > nav.site-nav .nav__item > .nav__link::after { background: #e2b46f !important; }
 html body > nav.site-nav .nav__item > .nav__link svg,
-html body > nav.site-nav .nav__item > .nav__link svg path { stroke: #e2b46f; }
+html body > nav.site-nav .nav__item > .nav__link svg path { stroke: #e2b46f !important; }
 html body > nav.site-nav .nav__item > .nav__link:hover,
-html body > nav.site-nav .nav__item > .nav__link:focus-visible { color: #ffffff; }
+html body > nav.site-nav .nav__item > .nav__link:focus-visible { color: #ffffff !important; }
 html body > nav.site-nav .nav__item.is-current > .nav__link,
-html body > nav.site-nav .nav__item > .nav__link[aria-current="page"] { color: #f2c98e; }
+html body > nav.site-nav .nav__item > .nav__link[aria-current="page"] { color: #f2c98e !important; }
