@@ -932,3 +932,17 @@ html body > #site-nav.nav .nav__panel .nav__col > .nav__list { margin-block-star
   html body > #site-nav.nav .nav__panel .nav__col:nth-of-type(3) > .nav__list { display: grid !important; grid-template-columns: 1fr 1fr 1fr !important; gap: 0 30px !important; }
   html body > #site-nav.nav .nav__panel .nav__links > .nav__all { grid-area: all !important; display: flex !important; align-items: center !important; gap: 10px !important; margin: 0 !important; padding: 14px 0 0 !important; height: auto !important; border-top: 1px solid rgba(26, 76, 89, .12) !important; font-size: 14px !important; font-weight: 700 !important; color: #1a4c59 !important; transform: none !important; }
 }
+
+/* --- Menu lisible sur la bande sombre (accueil et pages a bandeau) ---------
+   Les onglets reprennent la couleur creme tant que la barre n'est pas collante,
+   comme la maquette de reference : ils sont sur le fond sombre. */
+@media (min-width: 861px) {
+  html body.site-chrome-ok .site-header:not(.is-sticky) .site-nav .nav__link,
+  html body.site-chrome-ok .has-hero .site-header:not(.is-sticky) .site-nav .nav__link { color: #f4efe3 !important; }
+  html body.site-chrome-ok .site-header:not(.is-sticky) .site-nav .nav__link:hover,
+  html body.site-chrome-ok .site-header:not(.is-sticky) .site-nav .nav__item.is-open > .nav__link { color: #ffffff !important; }
+  html body.site-chrome-ok .site-header:not(.is-sticky) .site-nav .nav__link svg,
+  html body.site-chrome-ok .site-header:not(.is-sticky) .site-nav .nav__link svg path { stroke: #e2b46f !important; }
+  html body.site-chrome-ok .site-header:not(.is-sticky) .site-nav .nav__item.is-current > .nav__link,
+  html body.site-chrome-ok .site-header:not(.is-sticky) .site-nav .nav__item.has-panel.is-open > .nav__link { color: #ffffff !important; }
+}
