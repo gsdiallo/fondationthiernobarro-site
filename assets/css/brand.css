@@ -775,10 +775,94 @@ html body > #site-nav.nav .nav__item .nav__link {
 }
 html body > .site-header .site-nav.nav .nav__item { height: 40px !important; }
 
+/* (Les anciens decalages --nav-gap ont ete retires : la barre est placee par
+   flexbox, et un transform y faisait referencer le panneau fixe a l'onglet.) */
+
+/* --- Sous-menu : mise en page imposee -----------------------------------
+   Les anciennes feuilles empilaient les liens (margin + listes imbriquees) :
+   dans le panneau pose en position fixe, ces marges ressortaient les liens
+   hors du panneau. On remet une grille plate, entierement bordee. */
 @media (min-width: 861px) {
-  html body > .site-header .site-nav.nav .nav__list,
-  html body > .site-header .site-nav.nav .nav__inner,
-  html body > .site-header .site-nav.nav ul {
-    transform: translateY(var(--nav-gap, 0px)) !important;
+  html body > #site-nav.nav .nav__panel { overflow: hidden !important; }
+  html body > #site-nav.nav .nav__panel .nav__links,
+  html body > #site-nav.nav .nav__panel > ul,
+  html body > #site-nav.nav .nav__panel > .nav__list { transform: none !important; }
+  html body > #site-nav.nav .nav__panel .nav__links {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    align-content: start !important;
+    gap: 26px 30px !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
+  html body > #site-nav.nav .nav__panel .nav__col {
+    display: block !important;
+    position: static !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+  /* Les campaignes forment un bloc a part entiere dans la premiere colonne,
+     pas un element de la liste des domaines. */
+  html body > #site-nav.nav .nav__panel .nav__col > .nav__campaigns {
+    display: block !important;
+    margin: 18px 0 0 !important;
+    padding: 14px 0 0 !important;
+    border-top: 1px solid rgba(26, 76, 89, .12) !important;
+    list-style: none !important;
+  }
+  html body > #site-nav.nav .nav__panel .nav__group {
+    display: block !important;
+    margin: 0 0 10px !important;
+    padding: 0 !important;
+    font-size: 10.5px !important;
+    letter-spacing: .14em !important;
+    text-transform: uppercase !important;
+    color: #b8792f !important;
+  }
+  html body > #site-nav.nav .nav__panel .nav__list {
+    display: block !important;
+    transform: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+  }
+  html body > #site-nav.nav .nav__panel .nav__list > li {
+    display: block !important;
+    margin: 0 0 12px !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+  html body > #site-nav.nav .nav__panel .nav__list > li:last-child { margin-bottom: 0 !important; }
+  html body > #site-nav.nav .nav__panel .nav__link { font-size: 14px !important; line-height: 1.3 !important; }
+  html body > #site-nav.nav .nav__panel .nav__link,
+  html body > #site-nav.nav .nav__panel .nav__link span,
+  html body > #site-nav.nav .nav__panel .nav__all { font-size: 12.5px !important; }
+  html body > #site-nav.nav .nav__panel .nav__link strong { font-size: 14px !important; color: #1a4c59 !important; }
+}
+
+/* Colonne "liste" : le margin-top des anciennes piles verticales (vignette ou
+   en-tete de colonne au-dessus) s'appliquait aussi a ce bloc en grille et
+   tirait les lien vers le haut, hors du panneau. */
+html body > #site-nav.nav .nav__panel .nav__panel .nav__col > .nav__list,
+html body > #site-nav.nav .nav__panel .nav__col > .nav__list { margin-block-start: 0 !important; margin-block-end: 0 !important; }
+
+/* Colonne "liste" : le margin-top des anciennes piles verticales (vignette ou
+   en-tete de colonne au-dessus) s'appliquait aussi a ce bloc en grille et
+   tirait les lien vers le haut, hors du panneau. */
+html body > #site-nav.nav .nav__panel .nav__col > .nav__list { margin-block-start: 0 !important; margin-block-end: 0 !important; }
+@media (min-width: 861px) {
+  html body > #site-nav.nav .nav__panel .nav__link { font-size: 14px !important; line-height: 1.3 !important; }
+  html body > #site-nav.nav .nav__panel { color: #1a4c59 !important; }
+  html body > #site-nav.nav .nav__panel .nav__link,
+  html body > #site-nav.nav .nav__panel .nav__link *,
+  html body > #site-nav.nav .nav__panel .nav__all,
+  html body > #site-nav.nav .nav__panel .nav__group,
+  html body > #site-nav.nav .nav__panel .nav__card * { color: inherit; }
+  html body > #site-nav.nav .nav__panel .nav__link * { color: #4f6b72 !important; }
+  html body > #site-nav.nav .nav__panel .nav__link strong { color: #1a4c59 !important; }
 }
