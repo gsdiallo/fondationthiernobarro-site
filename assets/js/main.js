@@ -82,11 +82,9 @@
     var y = window.scrollY;
     if (header) {
       header.classList.toggle("is-scrolled", y > 24);
-      if (y > 420 && y > lastY + 4 && !body.classList.contains("menu-open")) {
-        header.classList.add("is-hidden");
-      } else if (y < lastY - 4 || y <= 420) {
-        header.classList.remove("is-hidden");
-      }
+      /* Le bandeau et le menu restent visibles en permanence : on n'ajoute plus
+         is-hidden (le menu disparaissait des le premier defilement). */
+      header.classList.remove("is-hidden");
     }
     var top = document.querySelector("[data-to-top]");
     if (top) top.classList.toggle("is-visible", y > 700);

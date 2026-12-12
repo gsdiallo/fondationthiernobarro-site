@@ -1,0 +1,660 @@
+
+/* ==========================================================================
+   Bandeau — logo  (feuille dédiée, chargée en dernier)
+   ========================================================================== */
+html body > .site-header .brand {
+  position: static !important;          /* la règle héritée le posait contre le bord haut */
+  transform: none !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  width: auto !important;
+  max-width: none !important;
+  flex: 0 0 auto !important;
+  overflow: visible !important;
+  text-decoration: none !important;
+}
+
+/* médaillon : anneau cuivré très discret, fond papier, ombre courte */
+html body > .site-header .brand__mark {
+  display: grid !important;
+  place-items: center !important;
+  flex: 0 0 auto !important;
+  width: 46px !important;
+  height: 46px !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle at 50% 38%, #ffffff 0%, #f4f8fb 62%, #e8f1f7 100%) !important;
+  box-shadow:
+    0 0 0 1px rgba(26, 76, 89, .20),
+    0 0 0 4px var(--paper),
+    0 0 0 5px rgba(193, 134, 82, .55),
+    0 2px 6px rgba(20, 64, 76, .10) !important;
+  overflow: hidden !important;
+}
+html body > .site-header .brand__mark img {
+  display: block !important;
+  width: 86% !important;
+  height: auto !important;
+  object-fit: contain !important;
+}
+
+html body > .site-header .brand__text {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+  max-width: none !important;
+  min-width: 0 !important;
+}
+
+html body > .site-header .brand__name {
+  display: flex !important;
+  flex-direction: column !important;
+  font-family: var(--font-display) !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  line-height: 1.08 !important;
+  letter-spacing: .01em !important;
+  text-transform: none !important;
+  color: var(--ink) !important;
+  white-space: nowrap !important;
+}
+html body > .site-header .brand__name small {
+  font-size: .86em !important;
+  font-weight: 500 !important;
+  color: var(--ink-2) !important;
+  letter-spacing: .005em !important;
+}
+
+html body > .site-header .brand__tag {
+  display: block !important;
+  font-family: var(--font-sans) !important;
+  font-size: 8.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: .13em !important;
+  text-transform: uppercase !important;
+  color: var(--muted) !important;
+  white-space: nowrap !important;
+  padding-top: 5px !important;
+  position: relative !important;
+}
+html body > .site-header .brand__tag::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 26px;
+  height: 1px;
+  background: var(--ochre);
+}
+
+/* moins d'espace : le menu revient à sa place */
+@media (min-width: 861px) {
+  html body > .site-header .shell {
+    grid-template-columns: 246px 84px minmax(0, 1fr) auto !important;
+    column-gap: 0 !important;
+    padding: 0 28px 0 32px !important;
+    align-items: center !important;
+  }
+  html body > .site-header .brand { grid-column: 1 !important; justify-self: start !important; }
+  html body > .site-header .nav-slot { width: 84px !important; flex: 0 0 84px !important; }
+}
+
+@media (max-width: 860px) {
+  html body > .site-header .brand { max-width: calc(100vw - 96px) !important; gap: 10px !important; }
+  html body > .site-header .brand__mark { width: 38px !important; height: 38px !important; }
+  html body > .site-header .brand__name { font-size: 13px !important; }
+  html body > .site-header .brand__tag { display: none !important; }
+  html body > .site-header .brand__text { display: flex !important; }
+}
+
+/* bandeau replié : le médaillon reste net sur fond papier */
+html body > .site-header.is-scrolled .brand__mark { background: var(--paper) !important; }
+
+/* ==========================================================================
+   Bande de contact (au-dessus du menu)
+   ========================================================================== */
+/* le bandeau est en flex : sans direction, bande et barre se posent côte à côte */
+html body > .site-header { --topbar-h: 34px; height: calc(64px + var(--topbar-h)) !important; flex-direction: column !important; flex-wrap: nowrap !important; align-items: stretch !important; }
+html body > .site-header > .topbar { flex: 0 0 var(--topbar-h) !important; }
+html body > .site-header > .shell { flex: 1 1 auto !important; width: 100% !important; }
+
+html body > .site-header .topbar {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: var(--topbar-h);
+  background: #123a3a;
+  background-image: linear-gradient(90deg, #123a3a 0%, #164444 55%, #1a4c59 100%);
+  color: rgba(246, 249, 252, .92);
+  font-family: var(--font-sans);
+  border-bottom: 1px solid rgba(193, 134, 82, .35);
+}
+html body > .site-header .topbar__inner {
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+html body > .site-header .topbar__contact {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+html body > .site-header .topbar__contact li { margin: 0; }
+html body > .site-header .topbar__contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--topbar-h);
+  font-size: 11.5px;
+  letter-spacing: .02em;
+  color: rgba(246, 249, 252, .88);
+  text-decoration: none;
+  transition: color .2s ease;
+}
+html body > .site-header .topbar__contact a:hover,
+html body > .site-header .topbar__contact a:focus-visible { color: #e6c091; outline: none; }
+html body > .site-header .topbar__contact svg {
+  width: 15px; height: 15px; flex: none;
+  color: var(--ochre-soft, #e6c091);
+}
+
+html body > .site-header .topbar__social {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+html body > .site-header .topbar__follow {
+  font-size: 11.5px;
+  color: rgba(246, 249, 252, .72);
+  margin-right: 2px;
+  white-space: nowrap;
+}
+html body > .site-header .topbar__social a {
+  display: grid; place-items: center;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  color: rgba(246, 249, 252, .82);
+  text-decoration: none;
+  transition: color .2s ease, background-color .2s ease, transform .2s ease;
+}
+html body > .site-header .topbar__social a:hover,
+html body > .site-header .topbar__social a:focus-visible {
+  color: #123a3a; background: #e6c091; outline: none; transform: translateY(-1px);
+}
+html body > .site-header .topbar__social svg { width: 15px; height: 15px; }
+
+/* la langue quitte les actions du bandeau : elle est déjà dans la bande de contact */
+/* (le switch existant reste en place ; on ne le replie qu'en dessous de 1180 px via sa règle) */
+
+/* le menu se recale sous la bande */
+html body > nav.site-nav { top: calc(var(--nav-y, 12px) + var(--topbar-h, 34px)) !important; }
+
+@media (max-width: 860px) {
+  html body > .site-header { --topbar-h: 32px; }
+  html body > .site-header .topbar__inner { padding: 0 16px; gap: 12px; }
+  html body > .site-header .topbar__contact { gap: 14px; }
+  html body > .site-header .topbar__contact li:nth-child(2),
+  html body > .site-header .topbar__follow { display: none; }
+  html body > .site-header .topbar__social { gap: 6px; }
+  /* le burger reste dans la barre, sous la bande (il était posé en fixed à 12 px du haut) */
+  html body > .site-header .header__actions .menu-toggle {
+    top: calc(var(--topbar-h) + 10px) !important;
+  }
+  html body > .site-header .topbar__contact a { font-size: 10.5px; }
+  html body > .site-header .topbar__contact a span { max-width: none; overflow: visible; text-overflow: clip; white-space: nowrap; font-size: 10.5px; }
+  html body > .site-header .topbar__social a:nth-child(n+4) { display: none; }
+}
+@media (max-width: 420px) {
+  html body > .site-header .topbar__inner { padding: 0 12px; }
+  html body > .site-header .topbar__contact a span { font-size: 10px; }
+  html body > .site-header .topbar__contact svg { width: 13px; height: 13px; }
+  html body > .site-header .topbar__contact { gap: 10px; }
+  html body > .site-header .topbar__social a:nth-child(n+3) { display: none; }
+}
+@media (max-width: 360px) {
+  html body > .site-header .topbar__contact a span { font-size: 9.5px; letter-spacing: 0; }
+}
+
+/* le menu se place sous le bandeau (46 px calculé pour un bandeau de 64 px seulement) */
+html body > nav.site-nav { top: calc(46px + var(--topbar-h, 34px)) !important; }
+@media (max-width: 860px) { html body > nav.site-nav { top: calc(12px + var(--topbar-h, 32px)) !important; } }
+
+/* ==========================================================================
+   Bandeau final : bande crème (logo, menu, recherche, soutien)
+   + bande de contact vert foncé au-dessus, filet cuivre entre les deux
+   ========================================================================== */
+html body > .site-header {
+  --topbar-h: 38px !important;
+  --header-h: 82px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  flex-wrap: nowrap !important;
+  background: var(--paper, #f6f9fc) !important;
+  border-bottom: 1px solid var(--line, rgba(22, 71, 74, .14)) !important;
+  box-shadow: 0 6px 20px -16px rgba(9, 40, 44, .45);
+}
+
+/* ---- bande de contact ---- */
+html body > .site-header > .topbar {
+  background: transparent !important;
+  background-image: none !important;
+  border-bottom: 1px solid rgba(193, 134, 82, .55) !important;
+  height: var(--topbar-h) !important;
+  flex: 0 0 var(--topbar-h) !important;
+}
+html body > .site-header .topbar__inner { padding: 0 32px !important; max-width: none !important; }
+html body > .site-header .topbar,
+html body > .site-header .topbar a,
+html body > .site-header .topbar__follow { color: rgba(246, 249, 252, .92) !important; }
+html body > .site-header .topbar__contact a { height: var(--topbar-h); }
+html body > .site-header .topbar__social a:hover,
+html body > .site-header .topbar__social a:focus-visible { color: #123a3a; background: #e6c091; }
+
+/* ---- barre principale (crème) ---- */
+html body > .site-header > .shell,
+html body > .site-header .header__inner {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body > .site-header > .shell {
+  flex: 0 0 var(--header-h) !important;
+  min-height: var(--header-h) !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+/* ---- logo : emblème de charte, posé sur la bande (aucun médaillon) ---- */
+html body > .site-header,
+html body > .site-header .brand {
+  color: var(--ink, #123a3a) !important;
+}
+html body > .site-header .brand {
+  color: var(--ink, #123a3a) !important;
+  position: static !important;
+  transform: none !important;
+  align-self: center !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+html body > .site-header .brand__mark,
+html body > .site-header .brand__mark img,
+html body > .site-header .brand__mark img.brand__lockup {
+  width: 44px !important; height: 44px !important;
+  min-width: 44px !important; max-width: 44px !important; max-height: 44px !important;
+  background: transparent !important; background-color: transparent !important; background-image: none !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  overflow: visible !important;
+  object-fit: contain !important;
+  mix-blend-mode: normal !important;
+}
+html body > .site-header .brand__text { display: flex !important; flex-direction: column !important; justify-content: center !important; }
+html body > .site-header .brand__name { color: var(--ink, #123a3a) !important; }
+html body > .site-header .brand__name small { color: var(--ink-soft, #16474a) !important; }
+html body > .site-header .brand__tag { color: var(--muted, #5b6b6f) !important; }
+html body > .site-header .brand__tag::before { background: var(--ochre, #b97a3d) !important; width: 46px; }
+
+/* ---- menu : texte sombre, centré verticalement ---- */
+html body > .site-header .site-nav .nav__link { color: var(--ink, #123a3a) !important; }
+html body > .site-header .site-nav .nav__link:hover,
+html body > .site-header .site-nav .nav__link:focus-visible,
+html body > .site-header .site-nav .nav__item.is-open > .nav__link { color: var(--ochre-dark, #8a5524) !important; }
+html body > .site-header .site-nav .nav__indicator,
+html body > .site-header .site-nav .nav__link::after { background: var(--ochre, #b97a3d) !important; }
+
+/* ---- actions : recherche, langue, soutien, centrées ---- */
+html body > .site-header .header__actions {
+  position: relative !important;
+  right: auto !important; top: auto !important;
+  transform: none !important;
+  align-self: center !important;
+  display: flex !important;
+  align-items: center !important;
+}
+html body > .site-header .header__search {
+  background: #ffffff !important;
+  border: 1px solid var(--line, rgba(22, 71, 74, .18)) !important;
+  color: var(--muted, #5b6b6f) !important;
+}
+html body > .site-header .header__search input { color: var(--ink, #123a3a) !important; }
+html body > .site-header .header__search svg { color: var(--muted, #5b6b6f) !important; }
+html body > .site-header .lang-switch {
+  background: transparent !important;
+  border: 1px solid var(--line, rgba(22, 71, 74, .18)) !important;
+  color: var(--ink, #123a3a) !important;
+}
+html body > .site-header .lang-switch a { color: var(--ink-soft, #16474a) !important; }
+html body > .site-header .lang-switch .is-active,
+html body > .site-header .lang-switch [aria-pressed="true"] { background: var(--ink, #123a3a) !important; color: #ffffff !important; }
+html body > .site-header .menu-toggle { color: var(--ink, #123a3a) !important; border-color: var(--line, rgba(22, 71, 74, .2)) !important; background: transparent !important; }
+
+/* ---- menu principal + sous-menus : position d'origine sous la barre ---- */
+/* Le menu reste colle a la bande creme en permanence : dans sa colonne a cote
+   du logo, et juste sous le bandeau. Il ne doit plus etre recalcule a part. */
+/* --nav-y vaut deja 102 px : le haut du bandeau (bandeau d'infos + barre du
+   logo) mesure en direct. On l'utilise tel quel, sans ajouter --header-h. */
+html body > nav.site-nav.nav {
+  position: fixed !important;
+  top: var(--nav-y, 102px) !important;
+  bottom: auto !important;
+  left: auto !important;              /* la colonne du menu : centrage propre au bandeau */
+  transform: none !important;
+}
+/* Quatre regles plus anciennes redonnent un `top` calcule (lignes 197, 226, 532,
+   564 de ce fichier). On les neutralise : un seul emplacement, --nav-y. */
+html body > nav.site-nav.nav,
+html body > .site-header > nav.site-nav.nav {
+  top: var(--nav-y, 102px) !important;
+  bottom: auto !important;
+}
+
+/* Le menu occupe la colonne libre entre le logo et les actions, dans la barre
+   du logo : ses onglets restent a l'interieur et ne debordent plus du bandeau. */
+@media (min-width: 861px) {
+  html body > nav.site-nav.nav {
+    left: calc(50% + 176px - (100vw - 150px) / 2) !important;
+    width: calc(100vw - 150px - 352px) !important;
+    justify-content: center !important;
+  }
+}
+@media (min-width: 861px) {
+  html body > nav.site-nav,
+  html body > .site-header .site-nav {
+    display: flex !important;
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  html body > nav.site-nav .nav__item .nav__link,
+  html body > nav.site-nav .nav__item .nav__toggle,
+  html body > .site-header .site-nav .nav__link { color: var(--ink, #123a3a) !important; opacity: 1 !important; }
+  html body > nav.site-nav .nav__link .nav__label,
+  html body > nav.site-nav .nav__link span { color: inherit !important; }
+  html body > nav.site-nav .nav__link svg,
+  html body > nav.site-nav .nav__caret { color: var(--ochre, #b97a3d) !important; stroke: currentColor !important; }
+}
+
+/* ---- mobile ---- */
+@media (max-width: 860px) {
+  html body > .site-header { --topbar-h: 34px !important; --header-h: 64px !important; }
+  html body > .site-header > .shell { display: flex !important; align-items: center !important; padding: 0 16px !important; }
+  html body > .site-header .header__actions { display: none !important; }
+  html body > .site-header .menu-toggle { display: grid !important; position: static !important; top: auto !important; color: var(--ink, #123a3a) !important; }
+  html body > .site-header .brand__mark,
+  html body .site-header .brand__mark { width: 40px !important; height: 40px !important; }
+  html body > .site-header .brand__mark img { width: 40px !important; height: 40px !important; }
+}
+
+/* couleur crème réellement appliquée + hauteur utile de la barre */
+html body > .site-header,
+html body > .site-header:not(.is-scrolled),
+html body > .site-header.is-scrolled,
+html body.has-hero > .site-header,
+html body.has-hero > .site-header:not(.is-scrolled) {
+  background: #f4f1e9 !important;
+  background-color: #f4f1e9 !important;
+  background-image: none !important;
+  border-bottom: 1px solid rgba(185, 122, 61, .45) !important;
+  box-shadow: 0 1px 0 rgba(18, 58, 58, .06) !important;
+}
+html body > .site-header > .shell,
+html body > .site-header .header__inner {
+  height: 84px !important;
+  min-height: 84px !important;
+  flex: 0 0 84px !important;
+  align-items: center !important;
+}
+html body > .site-header .brand__text { line-height: 1.02 !important; }
+html body > .site-header .brand__name { line-height: 1.04 !important; }
+html body > .site-header .brand__tag { margin-top: 8px !important; line-height: 1 !important; }
+html body > .site-header .topbar { background: #123a3a !important; background-image: linear-gradient(90deg, #123a3a 0%, #164444 55%, #1a4c59 100%) !important; }
+@media (max-width: 860px) {
+  html body > .site-header,
+  html body > .site-header:not(.is-scrolled) { background: #f4f1e9 !important; background-image: none !important; }
+  html body > .site-header > .shell { height: 64px !important; min-height: 64px !important; flex: 0 0 64px !important; }
+  html body > .site-header .brand__tag { margin-top: 4px !important; }
+}
+
+/* menu principal et sous-menus : ancres sous le bas réel du bandeau (bande + barre) */
+html body > nav.site-nav,
+html body > .site-header .site-nav {
+  top: calc(var(--topbar-h, 38px) + 84px) !important;
+}
+@media (max-width: 860px) {
+  html body > nav.site-nav,
+  html body > .site-header .site-nav { top: calc(var(--topbar-h, 34px) + 64px) !important; }
+}
+
+/* centrage vertical strict : logo, menu et bloc recherche sur l'axe de la barre */
+html body > .site-header > .shell { display: flex !important; }
+html body > .site-header > .shell .header__inner {
+  height: 84px !important;
+  align-items: center !important;
+}
+html body > .site-header > .shell .brand,
+html body > .site-header > .shell .header__actions,
+html body > .site-header > .shell .site-nav { margin-top: 0 !important; margin-bottom: 0 !important; align-self: center !important; }
+html body > .site-header .brand__text { transform: none !important; }
+@media (max-width: 860px) {
+  html body > .site-header > .shell .header__inner { height: 64px !important; }
+}
+
+/* menu principal dans la barre crème, centré avec le logo (structure GoHUB) */
+@media (min-width: 861px) {
+  html body > nav.site-nav,
+  html body > .site-header .site-nav {
+    position: absolute !important;
+    top: calc(var(--topbar-h, 38px) + 8px) !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    height: 68px !important;
+    align-items: center !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: 0 !important;
+  }
+  html body > nav.site-nav .nav__item,
+  html body > nav.site-nav .nav__link { height: 68px !important; display: inline-flex !important; align-items: center !important; }
+  html body > nav.site-nav .nav__indicator { bottom: 16px !important; }
+  /* le menu reste au-dessus de la barre, sous la couche « contenu » du site */
+  html body > nav.site-nav,
+  html body > .site-header .site-nav,
+  html body > .site-header .site-nav.nav { z-index: 120 !important; }
+  html body > .site-header { z-index: 100 !important; }
+}
+
+/* sous-menus : ouverts juste sous le bas de la barre crème */
+@media (min-width: 861px) {
+  html body > nav.site-nav .nav__item .nav__panel,
+  html body > nav.site-nav .nav__panel,
+  html body > .site-header .site-nav .nav__panel {
+    top: calc(var(--topbar-h, 38px) + 78px) !important;
+  }
+}
+
+/* le sous-titre ne touche plus le bas de la barre */
+html body > .site-header .brand__tag {
+  display: block !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 100% !important;
+  margin-top: 6px !important;
+  line-height: 1.2 !important;
+}
+html body > .site-header .brand__text { max-width: none !important; overflow: visible !important; }
+
+/* mobile : plus aucun fond sur l'emblème, bouton de menu toujours visible */
+@media (max-width: 860px) {
+  html body > .site-header .brand .brand__mark,
+  html body > .site-header .header__inner .brand .brand__mark,
+  html body .site-header .brand__mark,
+  html body > .site-header img.brand__mark {
+    background: none !important; background-color: transparent !important; background-image: none !important;
+    border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+    outline: 0 !important; overflow: visible !important;
+    width: 42px !important; height: 42px !important; min-width: 42px !important; max-width: 42px !important;
+  }
+  html body .site-header .brand__mark img,
+  html body > .site-header .brand__mark img { background: transparent !important; width: 42px !important; height: 42px !important; }
+  html body > .site-header .shell .header__actions,
+  html body > .site-header .shell .header__inner .header__actions {
+    display: flex !important;
+    position: static !important;
+    margin-left: auto !important;
+  }
+  html body .site-header .menu-toggle,
+  html body > .site-header .menu-toggle,
+  html body > .site-header .header__actions .menu-toggle {
+    display: grid !important; visibility: visible !important; opacity: 1 !important;
+    position: fixed !important; top: calc(var(--topbar-h, 34px) + 10px) !important; right: 16px !important;
+    width: 44px !important; height: 44px !important; z-index: 130 !important;
+    color: var(--ink, #123a3a) !important;
+    background: #ffffff !important;
+    border: 1px solid rgba(22, 74, 74, .22) !important;
+    border-radius: 50% !important;
+  }
+}
+
+/* bloc logo : trois lignes contenues dans la barre */
+html body > .site-header .brand__name { font-size: 15px !important; line-height: 1.02 !important; }
+html body > .site-header .brand__name small { font-size: 12.5px !important; }
+html body > .site-header .brand__tag { font-size: 8.5px !important; letter-spacing: .13em !important; margin-top: 7px !important; }
+html body > .site-header .brand__text { gap: 0 !important; }
+@media (max-width: 860px) {
+  html body > .site-header .brand__name { font-size: 14px !important; }
+  html body > .site-header .brand__name small { font-size: 12px !important; }
+  html body > .site-header .brand__tag { font-size: 7.5px !important; letter-spacing: .1em !important; }
+}
+
+/* --- dernière passe : bloc logo centré, trois lignes contenues, barre calculée --- */
+html body > .site-header { --header-h: 78px !important; }
+html body > .site-header > .shell,
+html body > .site-header .header__inner { height: 78px !important; min-height: 78px !important; flex: 0 0 78px !important; }
+html body > .site-header .brand { display: inline-flex !important; align-items: center !important; line-height: 1 !important; }
+html body > .site-header .brand__text { display: flex !important; flex-direction: column !important; justify-content: center !important; line-height: 1 !important; }
+html body > .site-header .brand__mark { width: 42px !important; height: 42px !important; min-width: 42px !important; max-width: 42px !important; }
+html body > .site-header .brand__mark img { width: 42px !important; height: 42px !important; }
+html body > .site-header .brand__name { font-size: 14.5px !important; line-height: 1.06 !important; letter-spacing: .01em !important; }
+html body > .site-header .brand__name small { font-size: 12px !important; line-height: 1.1 !important; }
+html body > .site-header .brand__tag { font-size: 8px !important; letter-spacing: .12em !important; margin-top: 5px !important; line-height: 1.1 !important; }
+html body > .site-header .brand__tag::before { width: 40px !important; height: 1.5px !important; margin-bottom: 3px !important; display: block !important; content: "" !important; }
+@media (max-width: 860px) {
+  html body > .site-header > .shell, html body > .site-header .header__inner { height: 64px !important; min-height: 64px !important; flex: 0 0 64px !important; }
+  html body > .site-header .brand__mark, html body > .site-header .brand__mark img { width: 38px !important; height: 38px !important; min-width: 38px !important; max-width: 38px !important; }
+  html body > .site-header .brand__name { font-size: 13.5px !important; }
+  html body > .site-header .brand__name small { font-size: 11px !important; }
+  html body > .site-header .brand__tag { font-size: 7px !important; letter-spacing: .08em !important; margin-top: 4px !important; }
+  html body > .site-header .brand__tag::before { width: 28px !important; }
+}
+
+/* ---- logo du bandeau : ecriture agrandie, trait ocre allonge ---- */
+html body > .site-header .brand { gap: 14px !important; }
+html body > .site-header .brand__name { font-size: 17px !important; }
+html body > .site-header .brand__name small { font-size: 17px !important; }
+html body > .site-header .brand__tag { font-size: 9.5px !important; letter-spacing: .11em !important; margin-top: 7px !important; }
+html body > .site-header .brand__tag::before { width: 92px !important; height: 2px !important; margin-bottom: 5px !important; }
+@media (max-width: 860px) {
+  html body > .site-header .brand { gap: 11px !important; }
+  html body > .site-header .brand__name { font-size: 15px !important; }
+  html body > .site-header .brand__name small { font-size: 15px !important; }
+  html body > .site-header .brand__tag { font-size: 8.5px !important; letter-spacing: .08em !important; margin-top: 6px !important; }
+  html body > .site-header .brand__tag::before { width: 64px !important; }
+}
+
+@media (min-width: 861px) {
+  html body > nav.site-nav, html body > .site-header .site-nav { top: calc(var(--topbar-h, 38px) + 5px) !important; height: 68px !important; }
+  html body > nav.site-nav .nav__item .nav__panel,
+  html body > nav.site-nav .nav__panel,
+  html body > .site-header .site-nav .nav__panel { top: calc(var(--topbar-h, 38px) + 74px) !important; }
+}
+
+/* ==========================================================================
+   Sous-menus : chacun s'ouvre sous SON onglet (CSS pur, mesuré en direct)
+   largeurs réelles : wide 900 · medium 700 · standard 640
+   ========================================================================== */
+@media (min-width: 861px) {
+  html body > nav.site-nav,
+  html body > .site-header .site-nav { z-index: 120 !important; }
+  html body > .site-header { z-index: 100 !important; }
+
+  html body > nav.site-nav .nav__item,
+  html body > .site-header .site-nav .nav__item { position: static !important; }
+
+  html body > nav.site-nav .nav__panel,
+  html body > .site-header .site-nav .nav__panel {
+    position: fixed !important;
+    top: calc(var(--topbar-h, 38px) + 76px) !important;
+    left: auto !important; right: auto !important;
+    max-height: calc(100vh - 132px) !important;
+    z-index: 125 !important;
+  }
+  /* 1er onglet : saut de 1 · 2e : saut de 2,75 · 3e : saut de 4,5 */
+  html body > nav.site-nav .nav__item:nth-of-type(1) .nav__panel { left: calc(50% - 4px) !important; }
+  html body > nav.site-nav .nav__item:nth-of-type(2) .nav__panel { left: calc(50% + calc(2.75 * var(--nav-gap, 105px)) + 2px) !important; }
+  html body > nav.site-nav .nav__item:nth-of-type(3) .nav__panel,
+  html body > nav.site-nav .nav__item:nth-of-type(4) .nav__panel,
+  html body > nav.site-nav .nav__item:nth-of-type(5) .nav__panel,
+  html body > nav.site-nav .nav__item:nth-of-type(n+3) .nav__panel { left: auto !important; right: 16px !important; }
+}
+
+@media (min-width: 861px) {
+  html body > nav.site-nav .nav__item:nth-of-type(1) .nav__panel { left: var(--nav-l1, calc(50% - 4px)) !important; }
+  html body > nav.site-nav .nav__item:nth-of-type(2) .nav__panel { left: var(--nav-l2, auto) !important; }
+  html body > nav.site-nav .nav__item:nth-of-type(3) .nav__panel { left: var(--nav-l3, auto) !important; }
+  html body > nav.site-nav .nav__item:nth-of-type(4) .nav__panel { left: var(--nav-l4, auto) !important; }
+  html body > nav.site-nav .nav__item:nth-of-type(5) .nav__panel { left: var(--nav-l5, auto) !important; }
+}
+
+/* panneaux : largeur fixe selon la rubrique, jamais plus large que l'ecran */
+html body > .site-header .site-nav .nav__panel[data-panel="standard"] { width: 640px !important; max-width: calc(100vw - 32px) !important; }
+html body > .site-header .site-nav .nav__panel[data-panel="medium"] { width: 700px !important; max-width: calc(100vw - 32px) !important; }
+
+/* largeurs : Programmes et La Fondation 640, Impact 560, Agir / Actualites 480 */
+html body > .site-header .site-nav .nav__item:nth-child(1) .nav__panel { width: 640px !important; }
+html body > .site-header .site-nav .nav__item:nth-child(2) .nav__panel { width: 640px !important; }
+html body > .site-header .site-nav .nav__item:nth-child(3) .nav__panel { width: 560px !important; }
+html body > .site-header .site-nav .nav__item:nth-child(4) .nav__panel { width: 480px !important; }
+html body > .site-header .site-nav .nav__item:nth-child(5) .nav__panel { width: 480px !important; }
+
+/* largeur par rubrique, quelle que soit la structure du menu */
+html body .site-nav .nav__panel[aria-label="La Fondation"] { width: 640px !important; }
+html body .site-nav .nav__panel[aria-label="Programmes"] { width: 640px !important; }
+html body .site-nav .nav__panel[aria-label="Impact"] { width: 560px !important; }
+html body .site-nav .nav__panel[aria-label="Agir"] { width: 580px !important; }
+html body .site-nav .nav__panel[aria-label="Actualités"] { width: 520px !important; }
+
+/* colonnes du panneau : la vignette garde sa largeur, les listes prennent le
+   reste. Sans cela, les deux colonnes de liens partagent la largeur a parts
+   egales et les textes tombent a quatre mots par ligne. */
+html body .site-nav .nav__panel .nav__links { grid-template-columns: 1fr 1fr !important; }
+html body .site-nav .nav__panel .nav__column { flex: 0 0 150px !important; width: 150px !important; min-width: 150px !important; }
+html body .site-nav .nav__panel[aria-label="Actualités"] .nav__links { grid-template-columns: 1fr !important; }
+html body .site-nav .nav__panel[aria-label="Actualités"] .nav__column { flex: 0 0 160px !important; width: 160px !important; min-width: 160px !important; }
+html body .site-nav .nav__panel { max-width: calc(100vw - 32px) !important; }
+
+@media (min-width: 861px) {
+  html body .site-nav .nav__item:nth-child(1) .nav__panel { left: 445px !important; }
+  html body .site-nav .nav__item:nth-child(2) .nav__panel { left: 549px !important; }
+  html body .site-nav .nav__item:nth-child(3) .nav__panel { left: 670px !important; }
+  html body .site-nav .nav__item:nth-child(4) .nav__panel { left: 754px !important; }
+  html body .site-nav .nav__item:nth-child(5) .nav__panel { left: 822px !important; }
+}
+
+/* Le sous-menu remonte jusqu'au rebord de la barre : le script pose le
+   decalage vertical dans --panel-shift (0 quand il n'y a rien a remonter).
+   Aucun filet de fond n'apparait plus entre le menu et le panneau. */
+@media (min-width: 861px) {
+  html body .site-nav .nav__panel {
+    translate: 0 var(--panel-shift, 0px) !important;
+  }
+}

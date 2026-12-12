@@ -50,15 +50,14 @@
     var panel = item.querySelector(".nav__panel");
     var link = openLinkOf(item);
     if (!panel || !link) return;
-    /* On repart de zero a chaque ouverture : le panneau ne doit garder aucune
-       valeur d'une ouverture precedente ni du chargement de la feuille de style. */
-    panel.style.setProperty("left", "", "important");
-    panel.style.setProperty("right", "", "important");
-    panel.style.setProperty("top", "", "important");
-    panel.style.setProperty("max-width", "", "important");
-    panel.style.setProperty("--panel-shift", "0px");
-    panel.offsetWidth;   /* reflow : la feuille de style est appliquee */
     var margin = 16;
+    var groupe = nav.querySelector(".nav__list--main") || nav.querySelector(".nav__list") || nav.querySelector(".nav__item") || nav;
+
+    /* --- reprise a zero : aucune valeur d'une ouverture precedente --- */
+    panel.style.setProperty("left", "", "important");
+    panel.style.setProperty("--panel-y", "", "important");
+    panel.style.setProperty("--panel-shift", "0px");
+
     /* --- horizontal : le panneau s'ouvre a l'aplomb de son onglet --- */
     var tab = link.getBoundingClientRect().left;
     panel.style.setProperty("left", "0px", "important");
@@ -68,15 +67,12 @@
     var maxLeft = Math.round(window.innerWidth - w - margin);
     if (finalLeft > maxLeft) finalLeft = maxLeft;
     if (finalLeft < margin) finalLeft = margin;
-    panel.style.setProperty("max-width", Math.round(window.innerWidth - 2 * margin) + "px", "important");
     panel.style.setProperty("left", finalLeft + "px", "important");
-    /* --- vertical : le panneau remonte jusqu'au rebord du menu ---
-       top est en position fixe (coordonnees fenetre) : on mesure le haut rendu
-       par la feuille de style, puis on cale le panneau pour que son bord
-       superieur touche le bas de la barre. Le decalage passe par une variable
-       CSS, insensible aux regles !important ecrites sur top. */
-    var rendu = panel.getBoundingClientRect().top;
-    panel.style.setProperty("--panel-shift", Math.round(nav.getBoundingClientRect().bottom - 1 - rendu) + "px");
+
+    /* --- vertical : le haut du panneau = le bas du groupe d'onglets ---
+       Le panneau est fixe : il se pose en coordonnees fenetre. --panel-y,
+       pose sur <html>, porte ce haut ; la feuille de style l'applique. */
+    document.documentElement.style.setProperty("--panel-y", Math.round(groupe.getBoundingClientRect().bottom) + "px");
   }
 
   /* ------------------------------------------------------ ouverture/fermeture */
@@ -202,6 +198,48 @@
 
   positionNav();
   requestAnimationFrame(positionNav);
+  /* ------------------------------------------------------- menu toujours fixe */
+  /* Le menu est colle au bas du bandeau : meme hauteur que la barre du logo,
+     calculee en direct (bandeau d'infos + barre). On ne depend plus d'une
+     variable qui attendait le defilement pour valoir la bonne valeur. */
+  function placeMenu() {
+    var h = header.getBoundingClientRect();
+    if (!h.height) return;
+    root.style.setProperty("--nav-y", Math.round(h.bottom) + "px");
+  }
+
+  /* Le groupe d'onglets, plus court que la barre creme, se cale a hauteur des
+     boutons a droite (Rechercher, Soutenir) : la variable --nav-gap porte ce
+     decalage en px. A appeler APRES placeMenu, une fois la position du menu
+     connue. Si le menu n'a pas encore d'onglets, --nav-gap reste 0. */
+  function placeTabs() {
+    var nav = document.querySelector("nav.site-nav");
+    if (!nav) return;
+    var items = nav.querySelectorAll(".nav__item");
+    if (!items.length) { nav.style.setProperty("--nav-gap", "0px"); return; }
+    var haut = Infinity, bas = -Infinity;
+    for (var i = 0; i < items.length; i++) {
+      var r = items[i].getBoundingClientRect();
+      if (r.height < 1) continue;
+      haut = Math.min(haut, r.top);
+      bas = Math.max(bas, r.bottom);
+    }
+    if (!isFinite(haut)) return;
+    var cyOnglets = (haut + bas) / 2;
+    var acts = document.querySelector(".site-header .header__actions");
+    var cy = cyOnglets;
+    if (acts) { var b = acts.getBoundingClientRect(); if (b.height > 1) cy = b.top + b.height / 2; }
+    nav.style.setProperty("--nav-gap", Math.round(cy - cyOnglets) + "px");
+  }
+
+  function placer() {
+    placeMenu();
+    placeTabs();
+  }
+  window.addEventListener("scroll", placer, { passive: true });
+  window.addEventListener("resize", placer);
+  placer();
+
   setTimeout(refresh, 120);
   setTimeout(refresh, 600);
   window.addEventListener("resize", refresh);

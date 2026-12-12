@@ -197,7 +197,7 @@ body.nav-open .site-header .menu-toggle .icon-close { display: block; }
 /* ============================================================== 2. MENU */
 .site-nav {
   position: fixed;
-  top: 12px;
+  top: var(--nav-y, 12px);   /* pose par header.js : bas du bandeau, et il ne bouge plus au defilement */
   left: var(--nav-x, 430px);
   height: 40px;
   display: flex;
